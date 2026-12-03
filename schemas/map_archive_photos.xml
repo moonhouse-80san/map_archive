@@ -1,0 +1,6 @@
+<table name="map_archive_photos">
+<column name="photo_id" type="varchar" size="32" notnull="notnull" primary_key="primary_key" />
+<column name="file_srl" type="number" size="11" notnull="notnull" unique="idx_file" />
+<column name="module_srl" type="number" size="11" notnull="notnull" index="idx_module" />
+<column name="record_id" type="varchar" size="32" notnull="notnull" index="idx_record" />
+</table>

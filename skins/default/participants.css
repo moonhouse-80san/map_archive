@@ -1,0 +1,32 @@
+.recording-map .ma-participants{position:absolute;left:12px;top:76px;z-index:6;width:min(190px,30%);pointer-events:auto}.recording-map .ma-participants[hidden]{display:none!important}.recording-map .ma-participants-pause{display:flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;margin:0 0 4px 0;border:1px solid #ffffffa6;border-radius:50%;background:#ffffffa6;color:#526071;font:600 11px/1 system-ui;backdrop-filter:blur(8px)}.recording-map .ma-participants-viewport{height:min(var(--ma-list-height,432px),var(--ma-list-desktop-limit,432px),var(--ma-list-available,432px));overflow:hidden;mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}.recording-map .ma-participants-track{animation:ma-participants-scroll var(--ma-list-duration,20s) linear infinite;will-change:transform}.recording-map .ma-participants-group{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}.recording-map button.ma-participant{display:flex;align-items:center;gap:6px;min-height:40px;width:100%;padding:2px 0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:left;cursor:pointer}.recording-map .ma-participant .rm-pin-image{width:24px!important;height:33px!important;flex:0 0 24px!important}.recording-map .ma-participant-tag{min-width:0;max-width:100%;padding:5px 9px;border:1px solid #ffffffa6;border-radius:20px;font:500 12px/1.3 system-ui,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;backdrop-filter:blur(8px);box-shadow:0 2px 5px #0000000c}.recording-map .ma-participants:hover .ma-participants-track,.recording-map .ma-participants:focus-within .ma-participants-track,.recording-map .ma-participants[data-paused=Y] .ma-participants-track{animation-play-state:paused}.recording-map .ma-participants[data-static=Y] .ma-participants-track{animation:none}.recording-map .ma-participants[data-static=Y] .ma-participants-pause{display:none}.recording-map .ma-participants button:focus-visible{outline:2px solid #3479b7;outline-offset:2px}.recording-map.rm-mobile-filters-open .ma-participants{visibility:hidden}
+@keyframes ma-participants-scroll{to{transform:translateY(var(--ma-list-travel,-100px))}}
+@media(max-width:767px){.recording-map .ma-participants{left:10px;width:min(140px,38%)}.recording-map .ma-participants-viewport{height:min(var(--ma-list-height,192px),var(--ma-list-mobile-limit,192px),var(--ma-list-available,192px))}.recording-map .ma-participant-tag{font-size:11px;padding:4px 7px}.recording-map .ma-participant .rm-pin-image{width:22px!important;height:30.25px!important;flex-basis:22px!important}}
+@media(prefers-reduced-motion:reduce){.recording-map .ma-participants-track{animation:none;will-change:auto}.recording-map .ma-participants-viewport{overflow-y:auto;mask-image:none}.recording-map .ma-participants-group[aria-hidden=true]{display:none}.recording-map .ma-participants-pause{display:none}}
+.rm-admin .ma-participant-settings{border-top:1px solid var(--ds-border,#d1d5db);padding-top:20px;margin-top:20px}.rm-admin .ma-participant-search{display:flex;gap:8px;margin-bottom:8px}.rm-admin .ma-participant-search input{min-width:0;flex:1}.rm-admin .ma-participant-results{max-height:200px;overflow:auto}.rm-admin .ma-participant-results label{margin:0!important;padding:6px 0;gap:8px;align-items:flex-start!important}.rm-admin .ma-participant-results span{min-width:0;overflow-wrap:anywhere}.rm-admin .ma-participant-chosen{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rm-admin button.ma-participant-choice{font:inherit;font-size:12px;padding:4px 8px;border:1px solid #c8d6e8;background:#f1f6fd;border-radius:12px;color:#315b8c}.rm-admin [data-participant-count],.rm-admin [data-participant-status]{font-size:12px;color:#64748b}
+
+.recording-map .ma-participants-viewport{overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
+.recording-map .ma-participants-viewport::-webkit-scrollbar{display:none}
+.recording-map .ma-participants-track{animation:none!important;transform:none!important;will-change:auto}
+.recording-map .ma-participants-group{flex-shrink:0}
+
+.recording-map .ma-participants-heading{display:flex;min-width:0;align-items:center;gap:5px;margin-bottom:4px}
+.recording-map .ma-participants-heading .ma-participants-pause{margin:0}
+.recording-map .ma-participants-toggle{display:flex;align-items:center;justify-content:center;min-height:28px;margin:0;padding:4px 9px;border:1px solid #ffffffa6;border-radius:15px;background:#ffffffb3;color:#526071;backdrop-filter:blur(8px);font:500 11px/1.3 system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.recording-map .ma-participants[data-collapsed=Y]{width:auto;max-width:min(190px,38%)}
+.recording-map .ma-participants-viewport[hidden],.recording-map .ma-participants-pause[hidden]{display:none!important}
+
+.recording-map .ma-participant-readable .ma-participant-tag{background:linear-gradient(var(--ma-tag-tint),var(--ma-tag-tint)),#fff!important;backdrop-filter:none}
+
+@media(hover:hover) and (pointer:fine){.recording-map button.ma-participant{transform-origin:left center;transition:transform .22s cubic-bezier(.2,.7,.3,1)}.recording-map button.ma-participant:hover{transform:scale(1.4);position:relative;z-index:1}}
+@media(prefers-reduced-motion:reduce){.recording-map button.ma-participant{transition:none}}
+
+.recording-map .ma-participants[data-touch-center=Y] button.ma-participant{transform-origin:left center;transform:scale(var(--ma-center-scale,1));position:relative;transition:none}
+
+/* Reserve the enlarged horizontal footprint without changing row widths or list height. */
+.recording-map .ma-participants{width:min(304px,48%);overflow:visible}
+.recording-map .ma-participants-viewport{width:100%;padding-right:8px;box-sizing:content-box}
+.recording-map .ma-participants-track,.recording-map .ma-participants-group{width:100%;overflow:visible}
+.recording-map button.ma-participant{width:62.5%}
+.recording-map .ma-participants-heading{max-width:62.5%}
+@media(max-width:767px){.recording-map .ma-participants{width:min(224px,60.8%)}}
+.recording-map .ma-participants[data-collapsed=Y]{width:auto}

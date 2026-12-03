@@ -1,0 +1,10 @@
+.recording-map .ma-rider{position:absolute;left:0;top:0;background:url('rider.png') center/contain no-repeat;pointer-events:none;will-change:transform;filter:drop-shadow(0 1px 1px #fff8)}
+.recording-map .ma-rider[hidden]{display:none}
+.recording-map[data-provider="naver"][data-rm-dark="Y"] .ma-rider{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px #0008)}
+
+.recording-map .ma-rider[data-ma-rider-phase]:not([data-ma-rider-phase=ride]){background-image:url('rider-rest.png');background-size:400% 200%}
+
+.recording-map .ma-rider[data-ma-rider-action=recording][data-ma-rider-phase]{background-image:url('rider-recording.png');background-size:400% 300%}
+
+.recording-map .ma-map-effects button.ma-rider{pointer-events:auto!important;cursor:pointer;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;min-width:0!important;min-height:0!important;background-color:transparent!important;box-shadow:none!important;outline:0!important;line-height:0;font-size:0;color:transparent;touch-action:none}
+.recording-map .ma-map-effects button.ma-rider:is(:hover,:active,:focus,:focus-visible){outline:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}

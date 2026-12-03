@@ -1,0 +1,4 @@
+<table name="map_archive_usage">
+	<column name="usage_day" type="char" size="8" notnull="notnull" primary_key="primary_key" />
+	<column name="load_count" type="number" size="11" notnull="notnull" default="0" />
+</table>

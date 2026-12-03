@@ -1,0 +1,24 @@
+<table name="map_archive_records">
+<column name="record_id" type="varchar" size="32" notnull="notnull" primary_key="primary_key" />
+<column name="module_srl" type="number" size="11" notnull="notnull" index="idx_module" />
+<column name="member_srl" type="number" size="11" default="0" notnull="notnull" />
+<column name="title" type="varchar" size="150" notnull="notnull"  />
+<column name="latitude" type="double" notnull="notnull" index="idx_latitude" />
+<column name="longitude" type="double" notnull="notnull"  />
+<column name="recorded_at" type="varchar" size="19" notnull="notnull"  />
+<column name="environment" type="text" notnull="notnull"  />
+<column name="notes" type="text" notnull="notnull"  />
+<column name="equipment" type="text" notnull="notnull"  />
+<column name="visibility" type="varchar" size="10" notnull="notnull"  />
+<column name="group_ids" type="text" notnull="notnull"  />
+<column name="revision" type="varchar" size="32" notnull="notnull"  />
+<column name="regdate" type="date" notnull="notnull"  />
+<column name="updated_at" type="date" notnull="notnull"  />
+<column name="media_url" type="varchar" size="2048" default="" notnull="notnull" />
+<column name="media_public" type="char" size="1" default="N" notnull="notnull" />
+<column name="pin_style" type="varchar" size="20" default="" notnull="notnull" />
+<column name="pin_color" type="varchar" size="12" default="" notnull="notnull" />
+<column name="address" type="varchar" size="250" default="" notnull="notnull" />
+<column name="photos" type="text" default="" notnull="notnull" />
+<column name="profile_snapshot" type="text" default="" notnull="notnull" />
+</table>

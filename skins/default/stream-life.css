@@ -1,0 +1,25 @@
+.recording-map .ma-stream-scene{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;pointer-events:none!important}
+.recording-map .ma-stream-scene[hidden]{display:none!important}
+.recording-map .ma-stream-credit{position:absolute;z-index:2;left:6px;bottom:30px;padding:1px 4px;border-radius:3px;background:#fffffff0;color:#42566c;font:10px/1.5 system-ui,sans-serif;text-decoration:none}
+.recording-map[data-rm-dark=Y] .ma-stream-credit{background:#202b3bf0;color:#d4dfed}
+.recording-map .ma-stream-animal{stroke:#fff9;stroke-width:.45;paint-order:stroke fill;filter:drop-shadow(0 1px 1px #17384938)}
+.recording-map .ma-stream-fish{opacity:.82}
+.recording-map .ma-fish-tail{transform-origin:-5px 0;animation:ma-life-tail .65s ease-in-out infinite alternate}
+.recording-map .ma-bird-wing{transform-origin:0 0;animation:ma-life-wing .45s ease-in-out infinite alternate}
+.recording-map .ma-bird-wing-alt{animation-direction:alternate-reverse}
+.recording-map .ma-duck-head{transform-origin:3px 1px;animation:ma-life-dive 11s ease-in-out infinite;animation-delay:var(--ma-life-delay)}
+.recording-map .ma-life-ripple{opacity:.55;animation:ma-life-ripple 3s ease-out infinite;transform-origin:0 5px}
+.recording-map .ma-heron-neck{transform-origin:3px -4px;animation:ma-life-hunt 13s ease-in-out infinite;animation-delay:var(--ma-life-delay)}
+.recording-map .ma-heron-splash{opacity:0;animation:ma-life-splash 13s ease-in-out infinite;animation-delay:var(--ma-life-delay)}
+.recording-map .ma-heron-wings{transform-origin:0 -3px;animation:ma-life-heron-wings 19s ease-in-out infinite;animation-delay:var(--ma-life-delay)}
+.recording-map .ma-duckling{animation:ma-life-duckling 2.8s ease-in-out infinite alternate;animation-delay:var(--ma-life-delay)}
+.recording-map .ma-duckling-1{animation-direction:alternate-reverse}
+@keyframes ma-life-heron-wings{0%,38%,55%,100%{transform:scale(.25,.55)}42%,48%{transform:scale(1,1.25)}45%,51%{transform:scale(.6,.2)}}
+@keyframes ma-life-duckling{from{translate:0 -1px}to{translate:0 1px}}
+@keyframes ma-life-tail{from{transform:scaleY(.6)}to{transform:scaleY(1.1)}}
+@keyframes ma-life-wing{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes ma-life-dive{0%,65%,82%,100%{transform:rotate(0)}72%,76%{transform:rotate(85deg)}}
+@keyframes ma-life-ripple{from{transform:scale(.8);opacity:.65}to{transform:scale(1.4);opacity:0}}
+@keyframes ma-life-hunt{0%,67%,80%,100%{transform:rotate(0)}70%,74%{transform:rotate(70deg)}}
+@keyframes ma-life-splash{0%,69%,80%,100%{opacity:0}72%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.recording-map .ma-stream-scene{display:none!important}}

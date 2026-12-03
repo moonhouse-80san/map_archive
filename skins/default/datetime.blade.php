@@ -1,0 +1,7 @@
+<section class="rm-datetime" data-rm-datetime aria-label="기록 날짜와 시간">
+<div class="rm-datetime-title" data-rm-record-label="date">{{ $rm_profile['date'] }}</div>
+<input type="hidden" name="recorded_at" value="{{ $rm_record->recorded_at ?? '' }}">
+<div class="rm-datetime-row"><label class="rm-datetime-cell rm-date-cell"><span>날짜</span><span class="rm-date-shell"><span data-rm-date-display>날짜 선택</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 2v6m10-6v6M3 11h18"></path></svg><input type="date" data-rm-date aria-label="기록 날짜" min="0001-01-01" max="9999-12-31"></span></label><div class="rm-datetime-cell"><span>시</span><button type="button" class="rm-time-trigger" data-rm-hour value="" aria-label="시 선택 (24시간제)" aria-haspopup="dialog">선택</button></div><div class="rm-datetime-cell"><span>분</span><button type="button" class="rm-time-trigger" data-rm-minute value="" aria-label="분 선택" aria-haspopup="dialog">선택</button></div></div>
+<div class="rm-datetime-actions"><button type="button" data-rm-datetime-now>현재 날짜/시간</button><button type="button" data-rm-datetime-clear>지우기</button><input type="text" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" data-rm-datetime-digits aria-label="날짜 시간 숫자 입력" placeholder="202611241522" title="년월일시분 12자리 숫자"></div>
+<p class="rm-datetime-note">시와 분을 눌러 선택합니다. 현재 날짜/시간은 기기의 시간을 사용합니다.</p>
+</section>

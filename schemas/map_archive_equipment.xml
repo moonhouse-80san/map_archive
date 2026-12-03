@@ -1,0 +1,10 @@
+<table name="map_archive_equipment">
+<column name="equipment_id" type="varchar" size="32" notnull="notnull" primary_key="primary_key" />
+<column name="module_srl" type="number" size="11" notnull="notnull" index="idx_module" />
+<column name="kind" type="varchar" size="16" notnull="notnull"  />
+<column name="name" type="varchar" size="150" notnull="notnull"  />
+<column name="manufacturer" type="varchar" size="100" notnull="notnull"  />
+<column name="model" type="varchar" size="100" notnull="notnull"  />
+<column name="memo" type="text" notnull="notnull"  />
+<column name="active" type="char" size="1" notnull="notnull"  />
+</table>

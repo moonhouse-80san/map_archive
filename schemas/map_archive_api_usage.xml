@@ -1,0 +1,9 @@
+<table name="map_archive_api_usage">
+ <column name="usage_id" type="char" size="64" notnull="notnull" primary_key="primary_key" />
+ <column name="provider" type="varchar" size="10" notnull="notnull" />
+ <column name="credential_hash" type="char" size="64" notnull="notnull" index="idx_credential" />
+ <column name="usage_day" type="char" size="8" notnull="notnull" index="idx_usage_day" />
+ <column name="load_count" type="number" size="11" notnull="notnull" default="0" />
+ <column name="first_seen" type="char" size="14" notnull="notnull" />
+ <column name="updated_at" type="char" size="14" notnull="notnull" />
+</table>

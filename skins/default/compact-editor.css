@@ -1,0 +1,161 @@
+.recording-map .rm-compact-editor{padding:16px;font-size:14px;line-height:1.45;scroll-padding-bottom:64px}
+.recording-map .rm-compact-editor .rm-editor-head{top:-16px;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+.recording-map .rm-compact-editor label{margin-bottom:10px;font-weight:500;min-width:0}
+.recording-map .rm-compact-editor input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),.recording-map .rm-compact-editor select{min-width:0;min-height:40px;height:40px;margin-top:4px;padding:7px 9px}
+.recording-map .rm-compact-editor textarea{display:block;width:100%;height:64px;min-height:64px;max-height:none;margin-top:4px;padding:8px 10px;resize:vertical;overflow:auto}
+.recording-map .rm-compact-editor .rm-record-profile{padding:0;border:0;background:none;margin-bottom:10px}
+.recording-map .rm-compact-editor .rm-record-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recording-map .rm-compact-editor .rm-record-profile-grid label{gap:0;font-size:13px}
+.recording-map .rm-compact-editor .rm-record-profile-checks{gap:4px 12px;margin-top:4px}
+.recording-map .rm-compact-editor .rm-record-profile-checks>label{min-height:28px;font-size:12px}
+.recording-map .rm-compact-editor .rm-address-fields,.recording-map .rm-compact-editor .rm-photo-fields,.recording-map .rm-compact-editor .rm-media-fields{margin:0 0 10px}
+.recording-map .rm-compact-editor .rm-address-label{margin-bottom:4px!important}
+.recording-map .rm-compact-editor .rm-address-results:empty{display:none}
+.recording-map .rm-compact-editor .rm-editor-location{padding:0;margin-bottom:10px;background:none}
+.recording-map .rm-compact-editor .rm-editor-location-head{flex-direction:row;align-items:center;margin-bottom:4px}
+.recording-map .rm-compact-editor .rm-editor-location-head button{min-height:32px;padding:4px 10px;font-size:12px;background:#edf4ff;color:#2166a5}
+.recording-map .rm-compact-editor .rm-editor-location>p{display:none;margin:4px 0;font-size:12px}
+.recording-map .rm-compact-editor.is-picking .rm-editor-location>p,.recording-map .rm-compact-editor[data-locating=Y] .rm-editor-location>p,.recording-map .rm-compact-editor .rm-editor-location>p[data-important=Y]{display:block}
+.recording-map .rm-compact-editor .rm-location-grid{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:end;gap:8px}
+.recording-map .rm-compact-editor .rm-location-actions{display:grid;grid-template-columns:1fr;gap:4px;margin:0}
+.recording-map .rm-compact-editor .rm-location-actions button{min-width:0;min-height:40px;padding:4px;font-size:11px}
+.recording-map .rm-compact-editor .rm-editor-columns{gap:8px;min-width:0}
+.recording-map .rm-compact-editor .rm-editor-columns label{font-size:12px}
+.recording-map .rm-compact-editor .rm-editor-columns input{padding:7px 4px!important;font-size:16px!important}
+.recording-map .rm-compact-editor .rm-datetime{margin-bottom:10px}
+.recording-map .rm-compact-editor .rm-datetime-title{margin-bottom:4px;font-size:13px}
+.recording-map .rm-compact-editor .rm-datetime-row{grid-template-columns:minmax(0,1fr) 60px 60px;gap:8px}
+.recording-map .rm-compact-editor .rm-datetime-cell{grid-template-rows:18px 40px;gap:4px}
+.recording-map .rm-compact-editor .rm-date-shell,.recording-map .rm-compact-editor .rm-time-trigger{height:40px;min-height:40px}
+.recording-map .rm-compact-editor .rm-datetime-note{display:none}
+.recording-map .rm-compact-editor .rm-datetime-actions{margin-top:4px;gap:6px}
+.recording-map .rm-compact-editor .rm-datetime-actions button{min-height:28px;padding:3px 8px;font-size:11px}
+.recording-map .rm-compact-editor .rm-editor-equipment{margin:0 0 6px;padding:8px 10px;background:#f7faff}
+.recording-map .rm-compact-editor .rm-editor-equipment summary{font-size:13px}
+.recording-map .rm-compact-editor .rm-equipment-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.recording-map .rm-compact-editor .rm-equipment-chips:empty{display:none}
+.recording-map .rm-compact-editor .rm-equipment-chip{padding:3px 7px;border-radius:5px;background:#edf4ff;color:#245783;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recording-map .rm-compact-editor .rm-media-fields>label{margin-bottom:4px}
+.recording-map .rm-compact-editor .rm-media-options{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.recording-map .rm-compact-editor .rm-media-options label{margin:0}
+.recording-map .rm-compact-editor .rm-media-options button{min-height:30px;padding:3px 10px;font-size:12px}
+.recording-map .rm-compact-editor .rm-media-help{display:none}
+.recording-map .rm-compact-editor .rm-photo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.recording-map .rm-compact-editor .rm-photo-heading [data-rm-photo-count]{font-size:12px;color:#64748b}
+.recording-map .rm-compact-editor .rm-photo-add{position:relative;display:flex;align-items:center;justify-content:center;min-height:32px;padding:4px 10px;margin:0;border:1px solid #bdd7f0;border-radius:6px;background:#edf4ff;color:#2166a5;font-size:12px;overflow:hidden}
+.recording-map .rm-compact-editor .rm-photo-actions{display:flex;align-items:center;gap:6px}
+.recording-map .rm-compact-editor .rm-photo-camera{white-space:nowrap}
+.recording-map .rm-compact-editor .rm-photo-add:focus-within{outline:2px solid #2166a5;outline-offset:2px}
+.recording-map .rm-compact-editor .rm-photo-add input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0;padding:0;min-height:0}
+.recording-map .rm-compact-editor .rm-photo-edit-list{gap:6px;margin-top:6px}
+.recording-map .rm-compact-editor .rm-photo-edit-list:empty{display:none}
+.recording-map .rm-compact-editor .rm-photo-edit-item{width:56px}
+.recording-map .rm-compact-editor .rm-photo-edit-item img{width:56px;height:56px}
+.recording-map .rm-compact-editor .rm-photo-edit-item button{position:absolute;right:2px;top:2px;width:24px;height:24px;min-height:24px;padding:0;font-size:0;background:#fff;line-height:1}
+.recording-map .rm-compact-editor .rm-photo-edit-item button:after{content:'×';font-size:18px}
+.recording-map .rm-compact-editor .rm-compact-bottom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start;margin-bottom:10px;position:relative}
+.recording-map .rm-compact-editor .rm-compact-bottom>label{margin:0}
+.recording-map .rm-compact-editor .rm-pin-section{margin:0;min-width:0}
+.recording-map .rm-compact-editor .rm-pin-section>summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:64px;padding:0;border:0;font-size:14px;font-weight:500;list-style:none;cursor:pointer}
+.recording-map .rm-compact-editor .rm-pin-section>summary::-webkit-details-marker{display:none}
+.recording-map .rm-compact-editor .rm-pin-section>summary>span:first-child{align-self:flex-start}
+.recording-map .rm-compact-editor [data-rm-compact-pin]{display:flex;align-items:center;justify-content:center;height:40px;align-self:end;flex:1;border:1px solid #d1d5db;border-radius:6px}
+.recording-map .rm-compact-editor [data-rm-compact-pin] .rm-pin-image{width:22px!important;height:30px!important;flex-basis:22px}
+.recording-map .rm-compact-editor .rm-pin-section>summary>span:last-child{align-self:end;line-height:40px}
+.recording-map .rm-compact-editor .rm-pin-section[open]{grid-column:1/-1}
+.recording-map .rm-compact-editor .rm-compact-bottom:has(.rm-pin-section[open])>label{grid-column:1/-1}
+.recording-map .rm-compact-editor .rm-pin-section[open]>summary{min-height:40px}
+.recording-map .rm-compact-editor .rm-pin-section[open]>summary>span:first-child{align-self:center}
+.recording-map .rm-compact-editor .rm-editor-actions{position:sticky;bottom:-16px;z-index:2;background:#fff;margin:10px -16px -16px;padding:8px 16px;border-top:1px solid #d1d5db}
+.recording-map .rm-compact-editor .rm-editor-actions button{min-height:36px;padding:6px 16px}
+@media(max-width:380px){.recording-map .rm-compact-editor .rm-location-grid{grid-template-columns:1fr}.recording-map .rm-compact-editor .rm-location-actions{grid-template-columns:1fr}.recording-map .rm-compact-editor .rm-datetime-row{grid-template-columns:minmax(0,1fr) 50px 50px}}
+@media(pointer:coarse){.recording-map .rm-compact-editor .rm-editor-actions button{min-height:44px}}
+
+.recording-map .rm-compact-editor .rm-media-fields{padding:0;border:0;background:none}
+.recording-map .rm-editor.rm-compact-editor .rm-editor-head{padding-top:4px;padding-bottom:4px;margin-bottom:8px}.recording-map .rm-editor.rm-compact-editor textarea{max-height:none!important}
+
+.recording-map .rm-compact-editor .rm-location-actions [data-rm-use-current]{display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;padding:0;color:#4b80dc}.recording-map .rm-compact-editor .rm-pick-actions [data-rm-use-current]{display:flex;align-items:center;justify-content:center;color:#4b80dc}@media(max-width:380px){.recording-map .rm-compact-editor .rm-location-grid{grid-template-columns:40px minmax(0,1fr)}}
+.recording-map .rm-compact-editor .rm-editor-actions [data-rm-delete]{margin-right:auto;color:#b42318;border-color:#e6b9b5;background:#fff}.recording-map .rm-compact-editor [data-rm-delete][hidden]{display:none!important}
+
+.recording-map .rm-editor.rm-compact-editor:not(.is-picking){display:flex;flex-direction:column;overflow:hidden}
+.recording-map .rm-editor.rm-compact-editor:not(.is-picking)>.rm-editor-head{position:relative;top:auto;flex:none}
+.recording-map .rm-editor.rm-compact-editor>form{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.recording-map .rm-editor.rm-compact-editor [data-rm-editor-fields]{display:flex;flex-direction:column;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 2px;scroll-padding:12px}
+.recording-map .rm-editor.rm-compact-editor [data-rm-editor-fields]>*{flex-shrink:0}
+.recording-map .rm-editor.rm-compact-editor .rm-editor-actions{position:static;flex:none;margin:8px 0 0;padding:8px 0 0}
+
+.recording-map .rm-editor.rm-compact-editor:not(.is-picking)>.rm-editor-head{margin-top:0}
+
+.recording-map .rm-editor.rm-compact-editor .rm-editor-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding:12px;padding:0 2px}
+.recording-map .rm-editor.rm-compact-editor [data-rm-editor-fields]{display:block;overflow:visible;padding:0}
+
+.recording-map .rm-header-usage .rm-editor-head h2{display:none}
+.recording-map .rm-header-usage .rm-editor-head{gap:8px;align-items:center}
+.recording-map .rm-header-usage .rm-editor-head .rm-usage-buttons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex:1;min-width:0;margin:0}
+.recording-map .rm-header-usage .rm-editor-head .rm-usage-buttons button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;min-height:44px;padding:4px 2px;font-size:10px;line-height:1.2}
+.recording-map .rm-header-usage .rm-editor-head .rm-usage-icon svg{width:20px;height:20px}
+.recording-map .rm-header-usage .rm-editor-head>[data-rm-close]{flex:none;padding:4px 8px;font-size:12px}
+
+.recording-map .rm-header-usage .rm-editor-head .rm-usage-buttons{display:flex;flex:0 1 auto;justify-content:flex-start;gap:4px}
+.recording-map .rm-header-usage .rm-editor-head .rm-usage-buttons button{flex:0 1 44px;width:44px;height:auto;aspect-ratio:1;min-height:0;padding:3px 1px}
+.recording-map .rm-header-usage .rm-editor-head>[data-rm-close]{margin-left:auto}
+
+.recording-map .rm-editor.rm-compact-editor.rm-header-usage:not(.is-picking){padding-top:6px}
+.recording-map .rm-editor.rm-compact-editor.rm-header-usage:not(.is-picking)>.rm-editor-head{padding-top:0;margin-top:0}
+
+.recording-map .rm-compact-editor .rm-datetime .rm-datetime-cell{grid-template-rows:44px;gap:0;margin:0}.recording-map .rm-compact-editor .rm-datetime-actions{margin-top:4px}.recording-map .rm-compact-editor .rm-datetime-actions input{margin-top:0}
+
+
+.recording-map .rm-tag-hint-field input::placeholder{font-size:12px;letter-spacing:-.2px}
+
+/* Draw focus inside controls so scroll clipping cannot cut off the ring. */
+.recording-map .rm-editor.rm-compact-editor :focus-visible,.recording-map .rm-editor.rm-compact-editor .rm-date-shell:focus-within,.recording-map .rm-editor.rm-compact-editor .rm-photo-add:focus-within{outline:2px solid #2166a5;outline-offset:-2px}
+
+/* Improve contrast without changing control heights or vertical spacing. */
+.recording-map .rm-editor.rm-compact-editor{color:#263445}
+.recording-map .rm-editor.rm-compact-editor label,.recording-map .rm-editor.rm-compact-editor h3,.recording-map .rm-editor.rm-compact-editor .rm-datetime-title{color:#344256;font-weight:500}
+.recording-map .rm-editor.rm-compact-editor input:not([type=checkbox]):not([type=hidden]),.recording-map .rm-editor.rm-compact-editor textarea,.recording-map .rm-editor.rm-compact-editor select,.recording-map .rm-editor.rm-compact-editor .rm-date-shell,.recording-map .rm-editor.rm-compact-editor .rm-time-trigger{border-color:#aebac9;color:#263445}
+.recording-map .rm-editor.rm-compact-editor input::placeholder,.recording-map .rm-editor.rm-compact-editor textarea::placeholder{color:#657184;opacity:1}
+.recording-map .rm-editor.rm-compact-editor .rm-tag-hint-field input::placeholder{font-size:14px;letter-spacing:-.2px}
+.recording-map .rm-editor.rm-compact-editor button{font-weight:500}
+.recording-map .rm-editor.rm-compact-editor .rm-pin-change,.recording-map .rm-editor.rm-compact-editor .rm-datetime-actions button,.recording-map .rm-editor.rm-compact-editor .rm-editor-location-head button{font-size:13px!important;padding-left:7px!important;padding-right:7px!important;color:#285b94;border-color:#abbdd2}
+.recording-map .rm-header-usage .rm-editor-head .rm-usage-buttons button{color:#344256}
+.recording-map .rm-header-usage .rm-editor-head .rm-usage-buttons button[aria-pressed=true]{color:#205da4;border-color:#4d83c4;background:#e8f1ff;font-weight:600}
+.recording-map .rm-header-usage .rm-editor-head .rm-usage-icon svg{stroke-width:1.9}
+.recording-map .rm-editor.rm-compact-editor .rm-editor-actions button[type=submit]{background:#3267af;color:#fff;border-color:#3267af;font-weight:600}
+.recording-map .rm-editor.rm-compact-editor .rm-editor-actions button[type=submit]:hover{background:#285891}
+.recording-map .rm-editor.rm-compact-editor .rm-tag-hint-field{position:relative}
+.recording-map .rm-editor.rm-compact-editor .rm-tag-hint-field:focus-within::after{content:'쉼표로 구분';position:absolute;right:8px;top:4px;font-size:11px;line-height:16px;color:#53657b;background:#fff;padding:0 3px;pointer-events:none}
+
+.recording-map .rm-editor.rm-compact-editor .rm-input-control{display:block;position:relative;min-width:0;margin-top:4px}
+.recording-map .rm-editor.rm-compact-editor .rm-input-control>input,.recording-map .rm-editor.rm-compact-editor .rm-input-control>textarea{margin-top:0;padding-right:32px}
+.recording-map .rm-editor.rm-compact-editor button.rm-input-clear{position:absolute;right:0;top:0;display:flex;align-items:center;justify-content:center;width:32px;height:40px;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;color:#64748b;z-index:2}
+.recording-map .rm-editor.rm-compact-editor button.rm-input-clear[hidden],.recording-map .rm-editor.rm-compact-editor button[data-rm-media-clear][hidden],.recording-map .rm-editor.rm-compact-editor button[data-rm-original-clear][hidden],.recording-map .rm-editor.rm-compact-editor button[data-rm-address-clear][hidden]{display:none!important}
+.recording-map .rm-editor.rm-compact-editor .rm-input-caption{position:absolute;left:10px;top:7px;bottom:7px;width:76px;border-right:1px solid #c4cedb;display:flex;align-items:center;color:#53657b;font-size:14px;pointer-events:none;white-space:nowrap}
+.recording-map .rm-editor.rm-compact-editor .rm-input-split>input{padding-left:96px}
+.recording-map .rm-editor.rm-compact-editor .rm-input-coordinate .rm-input-caption{width:28px;left:5px;font-size:10px}
+.recording-map .rm-editor.rm-compact-editor .rm-input-coordinate>input{padding-left:38px;font-size:14px}
+.recording-map .rm-editor.rm-compact-editor .rm-tag-hint-field:focus-within::after{display:none}
+.recording-map .rm-editor.rm-compact-editor .rm-date-shell>.rm-input-clear{right:28px;width:28px;height:100%}
+.recording-map .rm-editor.rm-compact-editor .rm-datetime-actions>.rm-input-control{flex:1;min-width:0;margin:0}
+.recording-map .rm-editor.rm-compact-editor .rm-input-control>input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.recording-map .rm-editor.rm-compact-editor .rm-input-control>input[type=number]::-webkit-inner-spin-button{appearance:none}
+.recording-map .rm-editor.rm-compact-editor .rm-input-control>input,.recording-map .rm-editor.rm-compact-editor .rm-input-control>textarea{padding-right:32px!important;margin-top:0!important}.recording-map .rm-editor.rm-compact-editor .rm-input-split>input{padding-left:96px!important}.recording-map .rm-editor.rm-compact-editor .rm-input-coordinate>input{padding-left:38px!important}
+
+.recording-map .rm-editor.rm-compact-editor .rm-input-coordinate .rm-input-caption{font-size:10px!important;letter-spacing:-.3px}.recording-map .rm-editor.rm-compact-editor .rm-input-coordinate>input{font-size:13px!important;letter-spacing:-.2px}
+.recording-map .rm-editor .rm-editor-head{cursor:move}
+.recording-map .rm-editor .rm-editor-head button{cursor:pointer}
+.recording-map .rm-editor.rm-compact-editor .rm-datetime .rm-datetime-row .rm-datetime-cell{grid-template-rows:auto 40px;gap:2px;line-height:16px}
+.recording-map .rm-editor.rm-compact-editor .rm-datetime-title{margin-bottom:2px}
+@media (min-width:601px){
+  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row{flex-wrap:nowrap;align-items:center}
+  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row>.rm-privacy-section{flex:0 0 auto}
+  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row>.rm-pin-apply-row{flex:1 1 0!important;min-width:0;gap:6px}
+  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-usage-applied{gap:6px;padding:5px 6px}
+}
+@media (min-width:601px){
+  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-usage-applied{font-size:11px;gap:4px}
+  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-usage-applied>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-usage-applied .rm-pin-image{width:15px!important;height:20.6px!important;flex-basis:15px}
+  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-pin-change{font-size:12px!important;padding-left:6px!important;padding-right:6px!important}
+}

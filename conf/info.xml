@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module version="0.2">
+<title xml:lang="ko">지도 아카이브</title>
+<description xml:lang="ko">위치와 주소, 사진, 미디어를 지도 기록으로 관리합니다.</description>
+<version>1.60.26</version>
+<date>2026-12-02</date>
+<category>service</category>
+<author link="https://www.sotheb.co.kr"><name xml:lang="ko">SOTHEB</name></author>
+</module>

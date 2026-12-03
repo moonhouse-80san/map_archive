@@ -1,0 +1,10 @@
+.rm-admin .rmv-map-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px 20px;padding:20px 0}
+.rm-admin .rmv-map-metrics>div{min-width:0;height:auto;white-space:nowrap}
+.rm-admin .rmv-map-metrics>.rmv-provider-cell{white-space:normal}
+.rm-admin .rmv-provider-cell select{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:6px 0 0;font-weight:600;font-size:13px}
+.rm-admin .rmv-provider-status{display:block;min-height:0;margin:2px 0 0;font-size:12px;line-height:1.2;color:var(--ds-muted,#667085)}
+.rm-admin .rmv-provider-status:empty{display:none}
+@media (max-width:360px){.rm-admin .rmv-map-metrics{grid-template-columns:minmax(0,1fr)}}
+.rm-admin.rmv-maps .rmv-map-grid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));align-items:start}
+.rm-admin.rmv-maps .rmv-map-card{max-width:none}
+@media (max-width:480px){.rm-admin.rmv-maps .rmv-map-grid{grid-template-columns:minmax(0,1fr)}}

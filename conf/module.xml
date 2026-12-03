@@ -1,0 +1,102 @@
+<module><actions>
+<action name="procMap_archiveDriving" class="Controllers\Driving" method="POST" />
+<action name="procMap_archiveSearch" class="Controllers\Search" method="POST" />
+<action name="dispMap_archiveAdminManual" class="Controllers\Manual" permission="root" />
+<action name="dispMap_archiveAdminMapView" class="Controllers\MapView" permission="root" />
+<action name="procMap_archiveAdminSaveMapView" class="Controllers\MapView" permission="root" method="POST" />
+<action name="dispMap_archiveAdminBanner" class="Controllers\Banner" permission="root" />
+<action name="procMap_archiveAdminSaveBanner" class="Controllers\Banner" permission="root" method="POST" />
+<action name="dispMap_archiveBannerImage" class="Controllers\BannerImage" />
+<action name="procMap_archiveAdminSaveProvider" class="Controllers\Admin" permission="root" method="POST" />
+<action name="procMap_archiveAdminSaveDefaultVisibility" class="Controllers\Admin" permission="root" method="POST" />
+<action name="dispMap_archiveAdminEffects" class="Controllers\Effects" permission="root" />
+<action name="procMap_archiveAdminSaveEffects" class="Controllers\Effects" permission="root" method="POST" />
+<action name="dispMap_archiveAdminFileProtection" class="Controllers\FileProtection" permission="root" />
+<action name="procMap_archiveAdminCheckFileProtection" class="Controllers\FileProtection" permission="root" method="POST" />
+<action name="procMap_archiveAdminDownloadRecords" class="Controllers\ExportRecords" permission="root" method="POST" />
+<action name="dispMap_archiveAdminImport" class="Controllers\Backup" permission="root" />
+<action name="dispMap_archiveAdminBackup" class="Controllers\Backup" permission="root" />
+<action name="dispMap_archiveAdminImportPreview" class="Controllers\Backup" permission="root" />
+<action name="procMap_archiveAdminPrepareBackup" class="Controllers\Backup" permission="root" />
+<action name="procMap_archiveAdminDownloadBackup" class="Controllers\Backup" permission="root" />
+<action name="procMap_archiveAdminPreviewImport" class="Controllers\Backup" permission="root" />
+<action name="procMap_archiveAdminStartImport" class="Controllers\Backup" permission="root" />
+<action name="procMap_archiveAdminImportStep" class="Controllers\Backup" permission="root" />
+<action name="procMap_archiveAdminCloseImport" class="Controllers\Backup" permission="root" />
+<action name="procMap_archiveAdminMigrate" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAddressReserve" class="Controllers\Editor" permission="member" />
+<action name="procMap_archiveAdminSaveCover" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveAdminTrashStatus" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveAdminTrash" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminRestoreRecord" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminEmptyTrash" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archivePhoto" class="Controllers\Index" />
+<action name="dispMap_archiveAdminProfile" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminSaveRegistration" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminSaveProfile" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveAudio" class="Controllers\Index" />
+<action name="dispMap_archiveEditorData" class="Controllers\Editor" permission="member" />
+<action name="procMap_archiveEditorSave" class="Controllers\Editor" permission="member" />
+<action name="procMap_archiveEditorDelete" class="Controllers\Editor" permission="member" />
+<action name="procMap_archiveEditorMove" class="Controllers\Editor" permission="member" />
+<action name="dispMap_archiveAdminApiUsage" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveIndex" class="Controllers\Index" index="true" />
+<action name="dispMap_archivePoints" class="Controllers\Index"  />
+<action name="dispMap_archiveDetail" class="Controllers\Index"  />
+<action name="dispMap_archiveAdminMaps" class="Controllers\Admin" permission="root" admin-index="true" menu-name="map_archive" />
+<action name="dispMap_archiveAdminConfig" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveAdminRecords" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveAdminForm" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveAdminEquipment" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveAdminExport" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminSaveMap" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminSaveConfig" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminSaveRecord" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminDeleteRecord" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminSaveEquipment" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminDeleteEquipment" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminExportPdf" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminPrepareExport" class="Controllers\Admin" permission="root" />
+<action name="dispMap_archiveAdminDeleteMap" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminDeleteMap" class="Controllers\Admin" permission="root" />
+
+<action name="procRecording_mapAddressReserve" class="Controllers\Editor" permission="member" />
+<action name="procRecording_mapAdminSaveCover" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAdminTrashStatus" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAdminTrash" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminRestoreRecord" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminEmptyTrash" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapPhoto" class="Controllers\Index" />
+<action name="dispRecording_mapAdminProfile" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminSaveRegistration" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminSaveProfile" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAudio" class="Controllers\Index" />
+<action name="dispRecording_mapEditorData" class="Controllers\Editor" permission="member" />
+<action name="procRecording_mapEditorSave" class="Controllers\Editor" permission="member" />
+<action name="dispRecording_mapAdminApiUsage" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapIndex" class="Controllers\Index" />
+<action name="dispRecording_mapPoints" class="Controllers\Index" />
+<action name="dispRecording_mapDetail" class="Controllers\Index" />
+<action name="dispRecording_mapAdminMaps" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAdminConfig" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAdminRecords" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAdminForm" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAdminEquipment" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAdminExport" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminSaveMap" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminSaveConfig" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminSaveRecord" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminDeleteRecord" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminSaveEquipment" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminDeleteEquipment" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminExportPdf" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminPrepareExport" class="Controllers\Admin" permission="root" />
+<action name="dispRecording_mapAdminDeleteMap" class="Controllers\Admin" permission="root" />
+<action name="procRecording_mapAdminDeleteMap" class="Controllers\Admin" permission="root" />
+<action name="procMap_archiveAdminBatchSettings" class="Controllers\Batch" permission="root" method="POST" />
+</actions><eventHandlers>
+<eventHandler after="menu.getModuleListInSitemap" class="Controllers\EventHandlers" method="afterMenuList" />
+<eventHandler after="file.deleteFile" class="Controllers\EventHandlers" method="afterPhotoDelete" />
+<eventHandler before="file.downloadFile" class="Controllers\EventHandlers" method="beforePhotoDownload" />
+<eventHandler after="moduleHandler.proc" class="Controllers\EventHandlers" method="afterFileAdminList" />
+</eventHandlers><menus><menu name="map_archive" type="all"><title xml:lang="ko">지도 아카이브</title></menu></menus></module>

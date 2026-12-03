@@ -1,0 +1,9 @@
+<table name="map_archive_trash">
+<column name="record_id" type="varchar" size="32" notnull="notnull" primary_key="primary_key" />
+<column name="module_srl" type="number" size="11" notnull="notnull" index="idx_module" />
+<column name="snapshot" type="bigtext" notnull="notnull" />
+<column name="deleted_at" type="date" notnull="notnull" />
+<column name="deleted_by" type="number" size="11" notnull="notnull" />
+<column name="revision" type="varchar" size="32" notnull="notnull" />
+<column name="purging" type="char" size="1" default="N" notnull="notnull" />
+</table>

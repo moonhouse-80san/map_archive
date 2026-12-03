@@ -1,0 +1,5 @@
+.rmv-records .rm-record-row-actions{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.rmv-records button.rm-record-delete{color:#a23e3e;border-color:#d9bcbc;background:#fff}
+.rmv-records button.rm-record-delete:hover{color:#8e2727;background:#fff3f3;border-color:#be8585}
+.rmv-records button.rm-record-delete:disabled{opacity:.45;cursor:default}
+.rmv-records .rm-table th,.rmv-records .rm-table td{padding-left:14px;padding-right:14px}

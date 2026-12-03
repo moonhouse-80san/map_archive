@@ -1,0 +1,12 @@
+.rm-admin.ma-protection .ma-protection-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:16px;padding:16px 0;border-bottom:1px solid #d7dfeb}
+.rm-admin.ma-protection code{display:block;margin-top:4px;overflow-wrap:anywhere;background:transparent;color:inherit}
+.rm-admin.ma-protection p{margin:8px 0}
+.rm-admin.ma-protection .ma-protection-status[data-state=protected]{color:#28725c}
+.rm-admin.ma-protection .ma-protection-status[data-state=exposed]{color:#b3261e}
+.rm-admin.ma-protection .ma-protection-status[data-state=unknown]{color:#866314}
+.rm-admin.ma-protection .ma-protection-check{margin:16px 0 0}
+.rm-admin.ma-protection .x_btn{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.rm-admin.ma-protection details{padding:12px 0;border-bottom:1px solid #d7dfeb}
+.rm-admin.ma-protection summary{cursor:pointer;font-weight:600;padding:8px 0}
+.rm-admin.ma-protection pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f4f7fb;border:1px solid #d7dfeb;border-radius:4px}
+@media(max-width:600px){.rm-admin.ma-protection .ma-protection-row{grid-template-columns:minmax(0,1fr);gap:8px}}

@@ -1,0 +1,19 @@
+.recording-map .ma-map-effects{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none!important;contain:layout paint}
+.recording-map>.rm-canvas{isolation:isolate;z-index:0}
+.recording-map .ma-map-effects *{pointer-events:none!important;box-sizing:border-box}
+.recording-map .ma-map-effects[hidden],.recording-map .ma-effect-sprite[hidden]{display:block!important;visibility:hidden!important}
+.recording-map .ma-effect-sprite{position:absolute;left:0;top:0;display:block;width:20px;height:30px;will-change:transform}
+.recording-map .ma-effect-plane{width:30px;height:20px}
+.recording-map .ma-effect-shape,.recording-map .ma-effect-shape svg{display:block;width:100%;height:100%;max-width:none!important;max-height:none!important}
+.recording-map .ma-effect-shape{filter:drop-shadow(0 2px 2px #16273838)}
+.recording-map .ma-effect-balloon .ma-effect-shape{animation:ma-balloon-float 5s ease-in-out infinite}
+.recording-map .ma-effect-propeller{transform-origin:33px 12px;animation:ma-propeller-spin .16s linear infinite}
+.recording-map .ma-map-effects[data-paused=Y] *{animation-play-state:paused!important}
+.recording-map .ma-effect-burst{position:absolute;display:block;width:0;height:0;overflow:visible;--ma-burst-duration:1.4s}
+.recording-map .ma-effect-burst::before{content:"";position:absolute;display:block;left:-14px;top:-14px;width:28px;height:28px;border:2px solid #f09124;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 10px #f8b43e;animation:ma-burst-ring var(--ma-burst-duration) ease-out both}
+.recording-map .ma-effect-burst i{position:absolute;display:block;left:-3px;top:-3px;width:6px;height:6px;min-width:6px;min-height:6px;margin:0;padding:0;border:1px solid #fff;border-radius:50%;box-shadow:0 0 2px 1px #61401a99;animation:ma-spark-burst var(--ma-burst-duration) ease-out both}
+@keyframes ma-balloon-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes ma-propeller-spin{0%{transform:scaleY(1)}50%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
+@keyframes ma-burst-ring{0%{transform:scale(.5);opacity:1}35%{opacity:.9}100%{transform:scale(2);opacity:0}}
+@keyframes ma-spark-burst{0%{transform:translate(0,0) scale(.8);opacity:1}15%{opacity:1}70%{transform:translate(var(--ma-spark-x),var(--ma-spark-y)) scale(1);opacity:1}100%{transform:translate(var(--ma-spark-x),calc(var(--ma-spark-y) + 10px)) scale(.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.recording-map .ma-map-effects{display:none!important}}
