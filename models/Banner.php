@@ -59,7 +59,7 @@ class Banner
 			}
 			if($value['enabled'] && (($value['mode']==='image' && !$value['image']) || ($value['mode']==='text' && !$value['title'])))throw new \InvalidArgumentException('이미지형은 배너 이미지, 텍스트형은 행사명을 입력해 주세요.');
 			$config=(object)(array)\ModuleModel::getModuleConfig('map_archive');$config->map_banners=(array)($config->map_banners ?? []);$config->map_banners[(string)$map]=$value;
-			$output=\ModuleController::getInstance()->insertModuleConfig('map_archive',$config);
+			$output=\Rhymix\Modules\Map_archive\Models\Config::persist($config);
 			if(!$output->toBool())throw new \RuntimeException($output->getMessage());
 			return $output;
 		}catch(\Throwable $e){foreach($created as $name)@unlink(self::directory($map).$name);throw $e;}

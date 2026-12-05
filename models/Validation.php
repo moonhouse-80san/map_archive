@@ -6,7 +6,7 @@ class Validation
 	public static function pin($value, string $field, bool $inherit = true): string
 	{
 		if (!is_string($value)) throw new \InvalidArgumentException('핀 설정을 확인해 주세요.');
-		$allowed = $field === 'style' ? ['original','drop','slim','wave','microphone','record','headphones','outline','dot','video','play_outline','camera','photo','photo_outline','photo_square','photo_circle','calendar_pin','palette_pin','shopping_pin','movie_pin','coffee_pin','mic_pin','dining_pin'] : ['coral','blue','green','amber','purple','pink','mint'];
+		$allowed = $field === 'style' ? ['original','drop','slim','wave','microphone','binaural','record','headphones','outline','dot','video','play_outline','camera','photo','photo_outline','photo_square','photo_circle','calendar_pin','palette_pin','shopping_pin','movie_pin','coffee_pin','mic_pin','dining_pin'] : ['coral','blue','green','amber','purple','pink','mint'];
 		if (($value === '' && $inherit) || in_array($value, $allowed, true)) return $value;
 		throw new \InvalidArgumentException('핀 디자인과 색상을 확인해 주세요.');
 	}
@@ -37,7 +37,7 @@ class Validation
 	public static function record(object $vars, array $equipment, array $groups, array $profile = [], bool $defaultDate = false): array
 	{
 		$visibility = (string)($vars->visibility ?? 'private');
-		if (!in_array($visibility, ['public', 'member', 'group', 'private'], true)) throw new \InvalidArgumentException('공개 범위를 확인해 주세요.');
+		if (!in_array($visibility, ['public', 'member', 'group', 'admin', 'private'], true)) throw new \InvalidArgumentException('공개 범위를 확인해 주세요.');
 		$selected = array_values(array_unique(array_map('intval', (array)($vars->group_ids ?? []))));
 		$selected = array_values(array_intersect($selected, array_map('intval', array_keys($groups))));
 		if ($visibility === 'group' && !$selected) throw new \InvalidArgumentException('공개할 그룹을 선택해 주세요.');

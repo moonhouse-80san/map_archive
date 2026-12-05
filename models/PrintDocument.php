@@ -26,7 +26,7 @@ class PrintDocument
 			$fields[$label] = implode(', ', array_column(array_filter($equipment, static fn($item) => $item['kind'] === $key), 'name'));
 		}
 		if ($profile['fields']['notes']) $fields[$profile['notes']] = $record->notes;
-		$fields['공개 범위'] = ['public'=>'전체 공개', 'member'=>'로그인 사용자 공개', 'group'=>'선택 그룹 공개', 'private'=>'비공개'][$record->visibility] ?? '';
+		$fields['공개 범위'] = ['public'=>'전체 공개', 'member'=>'로그인 사용자 공개', 'group'=>'선택 그룹 공개', 'admin'=>'관리자 공개', 'private'=>'비공개'][$record->visibility] ?? '';
 		$html = '<article class="ma-print-record"><div class="ma-print-heading">' . $escape($profile['heading']) . '</div>';
 		if ($profile['fields']['title']) $html .= '<h1>' . $escape($record->title) . '</h1>';
 		$images = '';

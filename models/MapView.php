@@ -24,6 +24,6 @@ class MapView
 	{
 		$current=Config::forMap($map);$value=self::normalize($vars,$current->provider);
 		$config=self::freeze(Config::get());$config->map_views[(string)$map]=$value;
-		return \ModuleController::getInstance()->insertModuleConfig('map_archive',$config);
+		return \Rhymix\Modules\Map_archive\Models\Config::persist($config);
 	}
 }

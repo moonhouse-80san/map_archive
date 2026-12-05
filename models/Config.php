@@ -3,6 +3,27 @@ namespace Rhymix\Modules\Map_archive\Models;
 
 class Config
 {
+	public static function persist(object $config): object
+	{
+		$current = self::get();
+		if (self::canonical($current) === self::canonical($config)) return new \BaseObject();
+		return \ModuleController::getInstance()->insertModuleConfig('map_archive', $config);
+	}
+
+	private static function canonical($value): string
+	{
+		$normalize = static function ($item) use (&$normalize) {
+			if (is_object($item)) $item = (array)$item;
+			if (is_array($item))
+			{
+				if ($item && array_keys($item) !== range(0, count($item) - 1)) ksort($item);
+				foreach ($item as $key => $child) $item[$key] = $normalize($child);
+			}
+			return $item;
+		};
+		return serialize($normalize($value));
+	}
+
 	public static function markerSizes(): array
 	{
 		return ['smaller2'=>['label'=>'작게 2 (60%)','scale'=>0.6], 'smaller1'=>['label'=>'작게 1 (80%)','scale'=>0.8], 'normal'=>['label'=>'기본 (100%)','scale'=>1], 'larger1'=>['label'=>'크게 1 (120%)','scale'=>1.2], 'larger2'=>['label'=>'크게 2 (140%)','scale'=>1.4], 'larger3'=>['label'=>'크게 3 (160%)','scale'=>1.6], 'larger4'=>['label'=>'크게 4 (180%)','scale'=>1.8], 'larger5'=>['label'=>'크게 5 (200%)','scale'=>2.0], 'larger6'=>['label'=>'크게 6 (220%)','scale'=>2.2], 'larger7'=>['label'=>'크게 7 (240%)','scale'=>2.4], 'larger8'=>['label'=>'크게 8 (260%)','scale'=>2.6], 'larger9'=>['label'=>'크게 9 (280%)','scale'=>2.8], 'larger10'=>['label'=>'크게 10 (300%)','scale'=>3.0]];
@@ -15,7 +36,7 @@ class Config
 	}
 	public static function get(): object
 	{
-		return (object)array_merge(['kakao_route_enabled'=>'N','kakao_route_key'=>'','kakao_route_modes'=>['car','trn','wlk','bik'],'driving_enabled'=>'N', 'driving_secret'=>'', 'naver_address_enabled'=>'N', 'naver_search_enabled'=>'N', 'naver_search_id'=>'', 'naver_search_secret'=>'', 'kakao_search_enabled'=>'N', 'google_search_enabled'=>'N', 'google_address_enabled'=>'N', 'naver_gray_style'=>'', 'naver_dark_style'=>'', 'naver_client_id'=>'', 'naver_zoom'=>10, 'naver_daily_limit'=>190000, 'naver_monthly_limit'=>5890000, 'pin_size' => 'normal', 'cluster_size' => 'normal', 'pin_style' => 'original', 'pin_color' => 'coral', 'provider' => 'google', 'kakao_key' => '', 'kakao_level' => 12, 'kakao_daily_limit'=>300000, 'kakao_monthly_limit'=>3000000, 'google_daily_limit' => 300, 'google_monthly_limit' => 10000, 'api_key' => '', 'map_id' => '', 'latitude' => 36.4, 'longitude' => 127.8, 'zoom' => 7, 'height' => 760], (array)\ModuleModel::getModuleConfig('map_archive'));
+		return (object)array_merge(['freesound_api_key'=>'','kakao_route_enabled'=>'N','kakao_route_key'=>'','kakao_route_modes'=>['car','trn','wlk','bik'],'driving_enabled'=>'N', 'driving_secret'=>'', 'naver_address_enabled'=>'N', 'naver_search_enabled'=>'N', 'naver_search_id'=>'', 'naver_search_secret'=>'', 'kakao_search_enabled'=>'N', 'google_search_enabled'=>'N', 'google_address_enabled'=>'N', 'naver_gray_style'=>'', 'naver_dark_style'=>'', 'naver_client_id'=>'', 'naver_zoom'=>10, 'naver_daily_limit'=>190000, 'naver_monthly_limit'=>5890000, 'pin_size' => 'normal', 'cluster_size' => 'normal', 'pin_style' => 'original', 'pin_color' => 'coral', 'provider' => 'google', 'kakao_key' => '', 'kakao_level' => 12, 'kakao_daily_limit'=>300000, 'kakao_monthly_limit'=>3000000, 'google_daily_limit' => 300, 'google_monthly_limit' => 10000, 'api_key' => '', 'map_id' => '', 'latitude' => 36.4, 'longitude' => 127.8, 'zoom' => 7, 'height' => 760], (array)\ModuleModel::getModuleConfig('map_archive'));
 	}
 
 	public static function limit($value): int
@@ -48,7 +69,7 @@ class Config
 		}
 		$config->map_providers = (array)($config->map_providers ?? []);
 		$config->map_providers[(string)$map] = $provider;
-		return \ModuleController::getInstance()->insertModuleConfig('map_archive', $config);
+		return \Rhymix\Modules\Map_archive\Models\Config::persist($config);
 	}
 
 	public static function save(object $vars): object
@@ -58,7 +79,10 @@ class Config
 		$modes=array_values(array_intersect(['car','trn','wlk','bik'],(array)($vars->kakao_route_modes ?? [])));
         $routeKey=trim((string)($vars->kakao_route_key ?? '')) ?: $current->kakao_route_key;
         if($routeKey!=='' && !preg_match('/^[a-f0-9]{32}$/Di',$routeKey)) throw new \InvalidArgumentException('카카오 길찾기 REST API 키를 확인해 주세요.');
+        $freeKey=trim((string)($vars->freesound_api_key ?? '')) ?: $current->freesound_api_key;
+        if(!preg_match('/^[A-Za-z0-9_-]{0,200}$/D',$freeKey)) throw new \InvalidArgumentException('프리사운드 API 키를 확인해 주세요.');
         $data = (object)[
+            'freesound_api_key'=>$freeKey,
             'kakao_route_enabled'=>(($vars->kakao_route_enabled ?? 'N')==='Y'?'Y':'N'),
             'kakao_route_key'=>$routeKey,'kakao_route_modes'=>$modes,
 			'driving_enabled'=>(($vars->driving_enabled ?? 'N')==='Y'?'Y':'N'),
@@ -134,7 +158,7 @@ class Config
 		{
 			$data->map_providers[(string)$map->module_srl] ??= $current->provider;
 		}
-		return \ModuleController::getInstance()->insertModuleConfig('map_archive', $data);
+		return \Rhymix\Modules\Map_archive\Models\Config::persist($data);
 	}
 }
 

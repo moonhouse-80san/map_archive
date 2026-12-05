@@ -75,7 +75,7 @@ class Profile
 	public static function recordDefaults(int $map): array
 	{
 		$stored=(array)(((array)(Config::get()->record_defaults ?? []))[(string)$map] ?? []);
-		$visibility=in_array($stored['visibility'] ?? '',['public','member','group','private'],true) ? $stored['visibility'] : 'public';
+		$visibility=in_array($stored['visibility'] ?? '',['public','member','group','admin','private'],true) ? $stored['visibility'] : 'public';
 		$groups=array_values(array_intersect(array_map('intval',(array)($stored['groups'] ?? [])),array_map('intval',array_keys((array)\MemberModel::getGroups()))));
 		if ($visibility==='group' && !$groups) $visibility='private';
 		return ['visibility'=>$visibility,'groups'=>$visibility==='group' ? $groups : []];
@@ -268,7 +268,7 @@ class Profile
 		if (isset($vars->default_visibility))
 		{
 			$visibility=(string)$vars->default_visibility;
-			if (!in_array($visibility,['public','member','group','private'],true)) throw new \InvalidArgumentException('기본 공개 범위를 확인해 주세요.');
+			if (!in_array($visibility,['public','member','group','admin','private'],true)) throw new \InvalidArgumentException('기본 공개 범위를 확인해 주세요.');
 			$selected=array_values(array_unique(array_map('intval',(array)($vars->default_visibility_groups ?? []))));
 			$groups=array_values(array_intersect($selected,array_map('intval',array_keys((array)\MemberModel::getGroups()))));
 			if ($visibility==='group' && (!$groups || array_diff($selected,$groups))) throw new \InvalidArgumentException('기본 공개 대상 그룹을 선택해 주세요.');
@@ -276,13 +276,13 @@ class Profile
 			$config->record_defaults[(string)$map]=['visibility'=>$visibility,'groups'=>$visibility==='group' ? $groups : []];
 		}
 		$config->profiles = (array)($config->profiles ?? []); $config->profiles[(string)$map] = $profile;
-		return \ModuleController::getInstance()->insertModuleConfig('map_archive', $config);
+		return \Rhymix\Modules\Map_archive\Models\Config::persist($config);
 	}
 
 	public static function saveRecordDefaults(int $map, object $vars): object
 	{
 		$visibility = (string)($vars->default_visibility ?? '');
-		if (!in_array($visibility, ['public', 'member', 'group', 'private'], true)) throw new \InvalidArgumentException('기본 공개 범위를 확인해 주세요.');
+		if (!in_array($visibility, ['public', 'member', 'group', 'admin', 'private'], true)) throw new \InvalidArgumentException('기본 공개 범위를 확인해 주세요.');
 		$current = self::recordDefaults($map);
 		$selected = array_values(array_unique(array_map('intval', (array)($vars->default_visibility_groups ?? $current['groups']))));
 		$groups = array_values(array_intersect($selected, array_map('intval', array_keys((array)\MemberModel::getGroups()))));
@@ -290,7 +290,7 @@ class Profile
 		$config = (object)(array)\ModuleModel::getModuleConfig('map_archive');
 		$config->record_defaults = (array)($config->record_defaults ?? []);
 		$config->record_defaults[(string)$map] = ['visibility' => $visibility, 'groups' => $visibility === 'group' ? $groups : []];
-		return \ModuleController::getInstance()->insertModuleConfig('map_archive', $config);
+		return \Rhymix\Modules\Map_archive\Models\Config::persist($config);
 	}
 
 }

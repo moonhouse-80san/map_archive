@@ -20,7 +20,7 @@ class Repository
 		$params = [];
 		if ($member > 0)
 		{
-			$sql .= " OR visibility = 'member' OR member_srl = ?";
+			$sql .= " OR visibility = 'member' OR (member_srl = ? AND visibility <> 'admin')";
 			$params[]=$member;
 			$parts = [];
 			foreach (array_unique(array_map('intval', $groups)) as $id)
@@ -74,7 +74,7 @@ class Repository
 				$params[] = '%' . $keyword . '%';
 			}
 		}
-		if (in_array($visibility, ['public', 'member', 'group', 'private'], true))
+		if (in_array($visibility, ['public', 'member', 'group', 'admin', 'private'], true))
 		{
 			$where .= ' AND visibility = ?';
 			$params[] = $visibility;

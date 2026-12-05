@@ -97,7 +97,7 @@
                         if(original && record.media?.playable && !record.media.locked && (record.profile || data.profile).media && /^https?:\/\//i.test(original)){
                             const link=document.createElement('a');link.className='rm-original-download';link.href=original;link.textContent='원본 파일 다운로드';link.download='';link.target='_blank';link.rel='noopener noreferrer';article.append(link);
                         }
-                        if((record.profile || data.profile).media)article.append(window.recordingMapMedia.create(record.media, record.title));
+                        if((record.profile || data.profile).media)article.append(window.recordingMapMedia.create({...record.media,photo:(record.profile || data.profile).fields?.photos!==false ? record.photos?.[0]?.src || record.photos?.[0]?.thumb || '' : ''}, record.title));
                         const title = document.createElement('h3');
                         title.textContent = record.title;
                         article.append(title);

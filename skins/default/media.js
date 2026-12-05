@@ -1,11 +1,11 @@
 (() => {
-    let activeAudio = null, floating = null, floatingOwner = null, releasePosition = null, returnFocus = null, releaseScroll = null;
+    let activeAudio = null, floating = null, floatingOwner = null, releasePosition = null, returnFocus = null, releaseScroll = null, releaseEmbed = null;
     const playIcon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
     const pauseIcon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>';
     const closeFloating = (restore = true) => {
         if (!floating) return;
         if (activeAudio && floating.contains(activeAudio)) { activeAudio.pause(); activeAudio = null; }
-        releasePosition?.(); releasePosition = null;
+        releasePosition?.(); releasePosition = null; releaseEmbed?.(); releaseEmbed=null;
         floating.remove(); floating = null; floatingOwner = null;
         releaseScroll?.(); releaseScroll = null;
         if (restore && returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
@@ -29,6 +29,17 @@
             if (key) { if (!/^[A-Za-z0-9_-]{1,200}$/.test(key)) throw new Error('구글 드라이브 공유 링크를 확인해 주세요.'); query.set('resourcekey',key); }
             return {type:'drive',src:'https://drive.google.com/file/d/'+id+'/preview'+(key?'?resourcekey='+encodeURIComponent(key):''),playable:true,locked:false};
         }
+        if (['freesound.org','www.freesound.org'].includes(host)) {
+            const id=path.match(/^\/(?:people\/[^/]+\/sounds\/|s\/|embed\/sound\/iframe\/)([1-9][0-9]{0,11})(?:\/(?:simple\/(?:small|medium|large)\/?)?)?$/)?.[1];
+            if(!id)throw new Error('프리사운드 사운드 링크를 확인해 주세요.');
+            return {type:'freesound',id,src:'https://freesound.org/embed/sound/iframe/'+id+'/simple/large/',playable:true,locked:false};
+        }
+        if(['soundcloud.com','www.soundcloud.com','m.soundcloud.com','api.soundcloud.com'].includes(host)){
+            const valid=host==='api.soundcloud.com'?/^\/tracks\/[1-9][0-9]*\/?$/.test(path):/^\/[A-Za-z0-9_-]+\/(?:sets\/)?[A-Za-z0-9_-]+(?:\/s-[A-Za-z0-9]+)?\/?$/.test(path);
+            if(!valid)throw new Error('사운드클라우드 곡 또는 재생목록의 전체 주소를 입력해 주세요.');
+            return {type:'soundcloud',src:url.href,playable:true,locked:false};
+        }
+        if(['on.soundcloud.com','soundcloud.app.goo.gl'].includes(host))throw new Error('단축 주소 대신 사운드클라우드 곡 페이지의 전체 주소를 입력해 주세요.');
         return {type:'direct',src:url.href,playable:true,locked:false};
     };
     const anchorWindow = (panel, owner) => {
@@ -43,7 +54,7 @@
             panel.style.left = Math.max(left, Math.min(bounds.left, left + width - 32 - panel.getBoundingClientRect().width)) + 'px';
             const panelHeight = panel.getBoundingClientRect().height;
             const above = bounds.top - panelHeight - 8;
-            const minimumTop = top + (panel.dataset.kind === 'drive' ? 34 : 0);
+            const minimumTop = top + (['drive','freesound','soundcloud'].includes(panel.dataset.kind) ? 34 : 0);
             panel.style.top = Math.max(minimumTop, Math.min(above >= minimumTop ? above : bounds.top + 56, top + height - 32 - panelHeight)) + 'px';
         };
         const observer = new ResizeObserver(position); observer.observe(owner); observer.observe(panel);
@@ -66,6 +77,20 @@
             const iframe = document.createElement('iframe'); iframe.src = source.preview || source.src;
             iframe.title = title || '구글 드라이브 음원'; iframe.allow = 'autoplay'; iframe.referrerPolicy = 'strict-origin-when-cross-origin';
             panel.append(iframe);
+        } else if (source.type === 'freesound') {
+            heading.hidden=true;close.textContent='×';close.title='재생 창 닫기';
+            const status=document.createElement('p');status.className='rm-freesound-status';status.textContent='프리사운드 음원을 불러오는 중입니다.';status.setAttribute('role','status');panel.append(status);
+            const url=source.resolve?new URL(source.resolve,location.href):new URL(location.href);
+            if(!source.resolve){url.searchParams.set('act','dispMap_archiveAudio');url.searchParams.set('media_url','https://freesound.org/s/'+source.id+'/');}
+            const request=new AbortController();releaseEmbed=()=>request.abort();
+            fetch(url,{credentials:'same-origin',cache:'no-store',signal:request.signal,headers:{Accept:'application/json'}}).then(response=>response.json()).then(data=>{
+                if(!panel.isConnected)return;if(data.error||!data.src)throw new Error(data.message || '음원을 불러오지 못했습니다.');status.remove();
+                const player=create({...data,locked:source.locked,freesoundNative:true},title);panel.append(player);mountVisuals(panel,player,data.visuals,source.photo);
+            }).catch(error=>{if(error.name!=='AbortError'&&panel.isConnected)status.textContent=error.message || '프리사운드 연결을 확인해 주세요.';});
+        } else if(source.type==='soundcloud'){
+            heading.hidden=true;close.textContent='×';close.title='재생 창 닫기';
+            const iframe=document.createElement('iframe'),query=new URLSearchParams({url:source.src,auto_play:'false',hide_related:'true',show_comments:'false',show_reposts:'false',show_teaser:'false',visual:'false',show_artwork:'false',show_user:'false',show_playcount:'false',sharing:'false',buying:'false',download:'false',color:'#3479b7'});
+            iframe.src='https://w.soundcloud.com/player/?'+query.toString();iframe.title=title || '사운드클라우드 음원';iframe.allow='autoplay';iframe.setAttribute('scrolling','no');iframe.referrerPolicy='strict-origin-when-cross-origin';panel.append(iframe);
         } else if (source.type === 'youtube') {
             const iframe = document.createElement('iframe'); iframe.src = 'https://www.youtube.com/embed/'+source.id+'?autoplay=1&playsinline=1&rel=0';
             iframe.title = title || '유튜브 영상'; iframe.allow = 'autoplay; encrypted-media; picture-in-picture'; iframe.allowFullscreen = true; iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -78,6 +103,18 @@
         releaseScroll=window.recordingMapOverlay.acquire(panel);
         if (owner) anchorWindow(panel,owner);
         close.focus({preventScroll:true}); return panel;
+    };
+    const mountVisuals=(panel,player,visuals={},photo='')=>{
+        const choices=[['waveform','파형',visuals?.waveform],['spectrum','스펙트럼',visuals?.spectrum],['photo','사진',photo]].filter(item=>item[2]);
+        if(!choices.length)return;
+        const box=document.createElement('div');box.className='rm-player-visuals';
+        const image=document.createElement('img');image.alt=choices[0][1];
+        const tabs=document.createElement('div');tabs.className='rm-player-visual-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','재생창 이미지 선택');
+        const choose=item=>{image.src=item[2];image.alt=item[1];box.dataset.view=item[0];for(const button of tabs.children)button.setAttribute('aria-pressed',String(button.dataset.view===item[0]));};
+        for(const item of choices){const button=document.createElement('button');button.type='button';button.textContent=item[1];button.dataset.view=item[0];button.addEventListener('click',()=>choose(item));tabs.append(button);}
+        image.addEventListener('error',()=>{box.hidden=true;panel.classList.remove('rm-player-has-visual');});
+        image.addEventListener('load',()=>{box.hidden=false;panel.classList.add('rm-player-has-visual');});
+        box.append(image,tabs);player.before(box);choose(choices[0]);
     };
     const format = value => {
         if (!Number.isFinite(value) || value < 0) return '0:00';
@@ -93,10 +130,11 @@
         lock.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/>'+(locked?'<path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>':'<path d="M8 10V6a4 4 0 0 1 7-2.65l2 2.3M12 14v3"/>')+'</svg>';
         const feedback = document.createElement('p'); feedback.className = 'rm-audio-feedback'; feedback.setAttribute('role','status');
         row.append(play,progress,lock); wrapper.append(row,feedback);
+        const timestamp=document.createElement('span');timestamp.className='rm-freesound-time';if(source.freesoundNative){timestamp.textContent='0:00 / 0:00';wrapper.append(timestamp);}
         play.disabled = !source.playable; play.setAttribute('aria-label',source.playable ? '미디어 재생' : '미디어 재생, 잠김');
         if (!source.playable) { play.title = '음원이 없거나 공개되지 않았습니다.'; return wrapper; }
-        if (source.type === 'youtube' || source.type === 'drive') {
-            play.title = source.type === 'drive' ? '별도 창에서 구글 드라이브 음원 재생' : '별도 창에서 유튜브 영상 재생'; progress.title = '별도 재생 창에서 조작해 주세요.';
+        if (['youtube','drive','freesound','soundcloud'].includes(source.type)) {
+            play.title = source.type === 'soundcloud' ? '별도 창에서 사운드클라우드 음원 재생' : source.type === 'freesound' ? '별도 창에서 프리사운드 음원 재생' : source.type === 'drive' ? '별도 창에서 구글 드라이브 음원 재생' : '별도 창에서 유튜브 영상 재생'; progress.title = '별도 재생 창에서 조작해 주세요.';
             play.addEventListener('click',()=>openWindow(source,title,false,play.closest('.rm-kakao-popup') || play.closest('.rm-map-popup'))); return wrapper;
         }
         const audio = document.createElement('audio'); audio.preload = 'none'; audio.hidden = true; row.append(audio);
@@ -105,7 +143,7 @@
             const duration = audio.duration;
             progress.disabled = !Number.isFinite(duration) || duration <= 0;
             if (!progress.disabled) { progress.max = String(duration); if (!scrubbing) progress.value = String(audio.currentTime); }
-            progress.title = format(audio.currentTime)+' / '+format(duration);
+            progress.title = format(audio.currentTime)+' / '+format(duration);if(source.freesoundNative)timestamp.textContent=progress.title;
             play.innerHTML = audio.paused ? playIcon : pauseIcon; play.setAttribute('aria-label',audio.paused ? '미디어 재생' : '미디어 일시정지'); play.setAttribute('aria-pressed',String(!audio.paused));
         };
         play.addEventListener('click',()=>{
@@ -142,7 +180,7 @@
         input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));
         const status=button.closest('.rm-media-fields')?.querySelector('.rm-media-preview-status');if(status)status.textContent='';
         input.focus({preventScroll:true});
-    });
+    },true);
     document.addEventListener('pointerdown',event=>{if(floating && !floating.contains(event.target))closeFloating(false);},true);
     window.addEventListener('pagehide',stopAll);
     window.recordingMapMedia = {create,parse,stopPopup,stopAll};

@@ -7,7 +7,7 @@
         const trigger=node('button',null,'rm-visibility-trigger');trigger.type='button';trigger.setAttribute('aria-haspopup','dialog');const privacySection=node('section',null,'rm-privacy-section'),caption=node('div','공개 범위','rm-usage-caption');privacySection.append(caption,trigger);location.closest('.rm-usage-section').after(privacySection);
         location.parentElement.querySelector('.rm-usage-caption').textContent='위치 입력 기준';
         const row=node('div',null,'rm-pin-apply-row');note.before(row);const change=node('button','변경','rm-pin-change');change.type='button';change.setAttribute('aria-label','기록 핀 변경');change.setAttribute('aria-haspopup','dialog');row.append(note,change);const optionsRow=node('div',null,'rm-privacy-pin-row');privacySection.before(optionsRow);optionsRow.append(privacySection,row);
-        const labels={public:'전체 공개',member:'로그인 사용자',group:'선택 그룹',private:'비공개'};
+        const labels={public:'전체 공개',member:'로그인 사용자',group:'선택 그룹',admin:'관리자 공개',private:'비공개'};
         let active=null,opener=null;
         const dialog=(title,kind)=>{
             const popup=node('dialog',null,'rm-editor-option-dialog '+kind);popup.setAttribute('aria-label',title);

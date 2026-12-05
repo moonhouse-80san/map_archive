@@ -52,6 +52,6 @@ class Registration
 		$config = (object)(array)\ModuleModel::getModuleConfig('map_archive');
 		$config->registration = (array)($config->registration ?? []);
 		$config->registration[(string)$map] = ['mode' => $mode, 'groups' => $mode === 'group' ? $groups : []];
-		return \ModuleController::getInstance()->insertModuleConfig('map_archive', $config);
+		return \Rhymix\Modules\Map_archive\Models\Config::persist($config);
 	}
 }

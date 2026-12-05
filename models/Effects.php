@@ -45,6 +45,6 @@ class Effects
 		$config = (object)(array)\ModuleModel::getModuleConfig('map_archive');
 		$config->map_effects = (array)($config->map_effects ?? []);
 		$config->map_effects[(string)$map] = $value;
-		return \ModuleController::getInstance()->insertModuleConfig('map_archive', $config);
+		return \Rhymix\Modules\Map_archive\Models\Config::persist($config);
 	}
 }

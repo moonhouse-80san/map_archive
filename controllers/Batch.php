@@ -23,7 +23,7 @@ class Batch extends Admin
 			if ($size!=='keep') { if (!is_string($size) || ($size!=='' && !isset(Config::markerSizes()[$size]))) throw new \InvalidArgumentException('핀 크기를 확인해 주세요.'); $changes['pin_size']=$size; }
 			$visibility=\Context::get('batch_visibility') ?? 'keep'; $groups='';
 			if ($visibility!=='keep') {
-				if (!in_array($visibility,['public','member','group','private'],true)) throw new \InvalidArgumentException('공개 범위를 확인해 주세요.');
+				if (!in_array($visibility,['public','member','group','admin','private'],true)) throw new \InvalidArgumentException('공개 범위를 확인해 주세요.');
 				if ($visibility==='group') {
 					$chosen=array_values(array_unique(array_map('intval',(array)\Context::get('batch_group_ids'))));
 					$allowed=array_map('intval',array_keys(\MemberModel::getGroups()));

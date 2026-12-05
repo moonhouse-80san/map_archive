@@ -32,6 +32,18 @@ class AudioSource
 			}
 			return ['type' => 'drive', 'preview' => 'https://drive.google.com/file/d/' . $id . '/preview' . ($key !== '' ? '?resourcekey=' . rawurlencode($key) : ''), 'src' => 'https://drive.usercontent.google.com/download?' . http_build_query($args, '', '&', PHP_QUERY_RFC3986)];
 		}
+        if (in_array($host, ['freesound.org','www.freesound.org'], true))
+        {
+            if (!preg_match('~^/(?:people/[^/]+/sounds/|s/|embed/sound/iframe/)([1-9][0-9]{0,11})(?:/(?:simple/(?:small|medium|large)/?)?)?$~D', $path, $match)) throw new \InvalidArgumentException('프리사운드 사운드 링크를 확인해 주세요.');
+            return ['type'=>'freesound','id'=>$match[1],'src'=>'https://freesound.org/embed/sound/iframe/'.$match[1].'/simple/large/'];
+        }
+        if (in_array($host,['soundcloud.com','www.soundcloud.com','m.soundcloud.com','api.soundcloud.com'],true))
+        {
+            $valid=$host==='api.soundcloud.com' ? preg_match('~^/tracks/[1-9][0-9]*/?$~D',$path) : preg_match('~^/[A-Za-z0-9_-]+/(?:sets/)?[A-Za-z0-9_-]+(?:/s-[A-Za-z0-9]+)?/?$~D',$path);
+            if(!$valid)throw new \InvalidArgumentException('사운드클라우드 곡 또는 재생목록의 전체 주소를 입력해 주세요.');
+            return ['type'=>'soundcloud','src'=>$url];
+        }
+        if(in_array($host,['on.soundcloud.com','soundcloud.app.goo.gl'],true))throw new \InvalidArgumentException('단축 주소 대신 사운드클라우드 곡 페이지의 전체 주소를 입력해 주세요.');
 		return ['type' => 'direct', 'src' => $url];
 	}
 
@@ -40,7 +52,11 @@ class AudioSource
 		$url = (string)($row->media_url ?? '');
 		$locked = ($row->media_public ?? 'N') !== 'Y';
 		if ($url === '' || ($locked && !$admin)) return ['type' => 'none', 'playable' => false, 'locked' => true];
-		try { return array_merge(self::parse($url), ['playable' => true, 'locked' => $locked]); }
+		try {
+            $source=self::parse($url);
+            if($source['type']==='freesound')$source['resolve']=getNotEncodedUrl('','module','map_archive','act','dispMap_archiveAudio','map_srl',$row->module_srl,'record_id',$row->record_id);
+            return array_merge($source,['playable'=>true,'locked'=>$locked]);
+        }
 		catch (\InvalidArgumentException $e) { return ['type' => 'none', 'playable' => false, 'locked' => true]; }
 	}
 }

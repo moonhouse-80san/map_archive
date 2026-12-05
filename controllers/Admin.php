@@ -17,7 +17,7 @@ class Admin extends Base
 		\Context::set('rm_popup', \Context::get('rm_popup') === 'Y' && in_array($this->act, ['dispMap_archiveAdminRecords','dispMap_archiveAdminForm','procMap_archiveAdminSaveRecord','procMap_archiveAdminDeleteRecord','dispMap_archiveAdminTrash','procMap_archiveAdminRestoreRecord','procMap_archiveAdminEmptyTrash','procMap_archiveAdminBatchSettings'], true) ? 'Y' : 'N');
 		$this->setTemplatePath($this->module_path . 'views/admin/');
 		\Context::set('rm_maps', Repository::maps());
-		\Context::set('rm_labels', ['public' => '전체 공개', 'member' => '로그인 사용자 공개', 'group' => '선택 그룹 공개', 'private' => '비공개']);
+		\Context::set('rm_labels', ['public' => '전체 공개', 'member' => '로그인 사용자 공개', 'group' => '선택 그룹 공개', 'admin' => '관리자 공개', 'private' => '비공개']);
 		\Context::set('rm_kinds', \Rhymix\Modules\Map_archive\Models\Profile::kinds());
 		\Context::set('rm_current_act', $this->act);
 	}
@@ -175,7 +175,7 @@ class Admin extends Base
 			$config = (object)(array)\ModuleModel::getModuleConfig('map_archive');
 			$config->map_covers = (array)($config->map_covers ?? []);
 			$config->map_covers[(string)$map->module_srl] = $icon;
-			return \ModuleController::getInstance()->insertModuleConfig('map_archive', $config);
+			return \Rhymix\Modules\Map_archive\Models\Config::persist($config);
 		});
 	}
 

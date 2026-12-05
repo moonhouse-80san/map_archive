@@ -145,7 +145,7 @@ class BackupArchive
         }
         $vars=(object)$row;$vars->equipment_ids=$selected;$vars->group_ids=[];
         $visibility=(string)($row['visibility'] ?? 'private');
-        if(!in_array($visibility,['public','member','group','private'],true))throw new \InvalidArgumentException('백업 공개 범위가 올바르지 않습니다.');
+        if(!in_array($visibility,['public','member','group','admin','private'],true))throw new \InvalidArgumentException('백업 공개 범위가 올바르지 않습니다.');
         $vars->visibility='private';
         $data=Validation::record($vars,$equipment,[],$profile);
         $data['address']=Validation::text($row['address'] ?? '',250);

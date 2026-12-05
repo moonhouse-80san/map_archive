@@ -110,6 +110,10 @@ class Index extends Base
 			if (!$row || !\Rhymix\Modules\Map_archive\Models\Profile::forRecord($row)['media'] || (($row->media_public ?? 'N') !== 'Y' && !$admin)) throw new \Rhymix\Framework\Exceptions\NotPermitted;
 			$source = \Rhymix\Modules\Map_archive\Models\AudioSource::parse((string)$row->media_url);
 		}
+        if ($source['type']==='freesound') {
+            try {$this->_json(\Rhymix\Modules\Map_archive\Models\Freesound::resolve($source['id']));}
+            catch(\RuntimeException $e){$this->_json(['error'=>1,'message'=>$e->getMessage()]);}
+        }
 		if ($source['type'] !== 'drive') throw new \InvalidArgumentException('구글 드라이브 음원만 전달할 수 있습니다.');
 		header('Cache-Control: private, no-store');
 		header('Location: ' . $source['preview'], true, 302);

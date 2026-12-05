@@ -30,7 +30,7 @@
 <section class="rm-media-fields"><input type="hidden" name="media_form" value="Y">
 <label>파일 링크<span class="rm-media-input"><input type="url" name="media_url" maxlength="2048" placeholder="https://" ><button type="button" data-rm-media-clear aria-label="파일 링크 지우기" title="파일 링크 지우기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></span></label>
 <div class="rm-media-options"><label class="rm-media-switch"><input type="checkbox" name="media_public" value="Y" aria-label="음원 링크 공개" ><span class="rm-media-switch-track"><span class="rm-media-switch-thumb"></span></span></label><button type="button" data-rm-media-preview>재생 확인</button></div>
-<p class="rm-media-help">MP3 직접 링크, 구글 드라이브 공개 파일 또는 유튜브 영상을 연결합니다. 공개하면 핀 보기 권한 있는 사용자도 재생할 수 있습니다.</p></section>
+<p class="rm-media-help">MP3 직접 링크, 구글 드라이브 공개 파일, 유튜브 영상, 프리사운드 또는 사운드클라우드 음원을 연결합니다. 공개하면 핀 보기 권한 있는 사용자도 재생할 수 있습니다.</p></section>
 <section class="rm-original-file-field"><label>Original recording file<span class="rm-media-input"><input type="url" name="original_file_url" maxlength="2048" placeholder="https://"><button type="button" data-rm-original-clear aria-label="원본 파일 링크 지우기" title="원본 파일 링크 지우기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></span></label></section>
 <section class="rm-photo-fields" data-rm-photos data-storage-ready="{{ \Rhymix\Modules\Map_archive\Models\Photos::ready() ? 'Y' : 'N' }}" data-existing="{{ json_encode($rm_photos ?? [], JSON_UNESCAPED_UNICODE) }}">
 <input type="hidden" name="photo_form" value="Y">
@@ -39,7 +39,7 @@
 <div class="rm-photo-edit-list" data-rm-photo-list></div><p class="rm-extra-status" data-rm-photo-status role="status"></p>
 </section>
 <label><span data-rm-record-label="notes">{{ $rm_profile['notes'] }}</span><textarea name="notes" rows="2" maxlength="2000"></textarea></label>
-<div class="rm-compact-bottom"><label>공개 범위<select name="visibility"><option value="public" selected>전체 공개</option><option value="member">로그인 사용자 공개</option><option value="group">선택 그룹 공개</option><option value="private">비공개</option></select></label>
+<div class="rm-compact-bottom"><label>공개 범위<select name="visibility"><option value="public" selected>전체 공개</option><option value="member">로그인 사용자 공개</option><option value="group">선택 그룹 공개</option><option value="admin">관리자 공개</option><option value="private">비공개</option></select></label>
 <details class="rm-pin-section"><summary><span>기록 핀</span><span data-rm-compact-pin aria-label="선택한 기록 핀"></span><span aria-hidden="true">⌄</span></summary><div data-rm-pin-picker data-record-size="Y" data-default-scale="{{ \Rhymix\Modules\Map_archive\Models\Config::markerScale($rm_config->pin_size) }}" data-compact="Y" data-default-style="{{ $rm_config->pin_style }}" data-default-color="{{ $rm_config->pin_color }}"></div></details></div>
 <fieldset data-rm-editor-groups hidden><legend>공개 그룹</legend><div data-rm-groups-list></div></fieldset>
 </fieldset></div>

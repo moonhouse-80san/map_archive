@@ -30,3 +30,6 @@
 .rm-map-popup .rm-card-heading>.rm-visibility-icon{flex:0 0 26px;align-self:center;margin:0}
 
 .rm-map-popup .rm-food-heading{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-right:32px;min-height:24px}.rm-map-popup .rm-food-heading>.rm-visibility-icon{flex:0 0 26px}.rm-map-popup [data-card-kind=place]:not(.rm-card-expanded) .rm-card-hero{min-height:120px}.rm-map-popup [data-card-kind=place]:not(.rm-card-expanded) .rm-card-copy{justify-content:flex-start}.rm-map-popup [data-card-kind=place]:not(.rm-card-expanded)>.rm-card-actions{display:flex;min-height:32px}@media(max-width:600px){.rm-map-popup [data-card-kind=place]:not(.rm-card-expanded) .rm-card-hero{min-height:110px}}
+
+.rm-record-card .rm-card-visual.rm-card-binaural img{width:90%;height:90%;object-fit:contain}
+.rm-map-popup .rm-visibility-icon[data-visibility=admin]{color:#b45309;background:#fff4e0;border-color:#f6dcb0}

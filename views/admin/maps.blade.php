@@ -36,6 +36,7 @@
 <option value="public" @selected($rm_vis === 'public')>전체 공개</option>
 <option value="member" @selected($rm_vis === 'member')>로그인 사용자 공개</option>
 <option value="group" @selected($rm_vis === 'group')>선택 그룹 공개</option>
+<option value="admin" @selected($rm_vis === 'admin')>관리자 공개</option>
 <option value="private" @selected($rm_vis === 'private')>비공개</option>
 </select>
 <button type="submit" class="x_btn">저장</button>

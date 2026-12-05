@@ -6,3 +6,4 @@
 @media(pointer:coarse),(max-width:1024px){.rm-admin .rm-admin-pin-change,.rm-admin .rm-admin-pin-dialog>button,.rm-admin .rm-admin-record-form .rm-location-buttons button{min-height:44px}}
 
 @media(pointer:coarse),(max-width:1024px){.rm-admin .rm-admin-record-form .rm-location-buttons button{min-height:44px!important}}
+.rm-admin .rm-badge[data-state=admin]{background:#fdeee0;color:#9a4a12}

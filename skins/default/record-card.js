@@ -14,7 +14,7 @@
         return {photos,info,note,date:enabled('date')?record.recorded_at:'',title:record.title || profile.name};
     };
     const decorate=(article,record,profile,refresh)=>{
-        const data=summary(record,profile);
+        const data=summary(record,profile),binaural=(profile.pin_style || record.pin_style)==='binaural';
         article.classList.add('rm-record-card');
         for(const node of article.children)if(!node.classList.contains('rm-record-media'))node.classList.add('rm-card-detail');
         if(!record.media?.playable)article.classList.add('rm-card-no-media');
@@ -25,7 +25,11 @@
             const image=document.createElement('img'),style={recording:'microphone',daily:'original',photo:'photo',video:'video',food:'drop',place:'slim'}[profile.preset] || 'original';
             image.src=window.recordingMapPins.marker(style,profile.pin_color || 'blue').src;image.alt=profile.name || '기록';visual.append(image);
         };
-        if(data.photos.length){
+        if(binaural){
+            visual.classList.add('rm-card-placeholder','rm-card-binaural');
+            const pins=window.recordingMapPins,color=profile.pin_color || record.pin_color || 'coral';
+            const image=document.createElement('img');image.alt='바이뉴럴 배지';image.src=pins.marker('binaural',color).src;visual.append(image);
+        }else if(data.photos.length){
             const button=document.createElement('button'),image=document.createElement('img');button.type='button';button.className='rm-card-photo';button.setAttribute('aria-label',data.title+' 대표 사진 확대');
             image.src=data.photos[0].thumb || data.photos[0].src;image.alt='';image.addEventListener('error',fallback,{once:true});image.addEventListener('load',refresh,{once:true});
             button.append(image);button.addEventListener('click',()=>article.querySelector('.rm-record-photos button')?.click());visual.append(button);
@@ -50,7 +54,7 @@
             }else if(profile.preset==='photo'){
                 if(strip.children.length)body.append(strip);
             }else if(profile.preset==='daily'){
-                const privacy={public:'전체 공개',member:'회원 공개',group:'그룹 공개',private:'비공개'}[record.visibility];
+                const privacy={public:'전체 공개',member:'회원 공개',group:'그룹 공개',admin:'관리자 공개',private:'비공개'}[record.visibility];
                 
                 hero.replaceChildren(body);
                 if(strip.children.length)hero.append(strip);else if(!data.photos.length)hero.append(visual);
@@ -79,7 +83,7 @@
             svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');head.setAttribute('cx','12');head.setAttribute('cy','7');head.setAttribute('r','4');body.setAttribute('d','M4 21v-3a8 8 0 0 1 16 0v3Z');svg.append(head,body);badge.append(svg);article.append(badge);
         }
         article.append(actions);placeToggle(false);
-        const privacyModes={public:['전체 공개','<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/>'],private:['비공개','<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'],member:['로그인 공개','<circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/>'],group:['그룹 공개','<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3ZM16 4a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 5v3"/>']};
+        const privacyModes={public:['전체 공개','<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/>'],private:['비공개','<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'],member:['로그인 공개','<circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/>'],admin:['관리자 공개','<path d=\"M12 3 4 6v6c0 4.6 3.2 7.8 8 9 4.8-1.2 8-4.4 8-9V6Z\"/><path d=\"m9 12 2 2 4-4\"/>'],group:['그룹 공개','<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3ZM16 4a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 5v3"/>']};
         if(privacyModes[record.admin_visibility]){
             const [label,path]=privacyModes[record.admin_visibility],badge=document.createElement('span');badge.className='rm-visibility-icon';badge.dataset.visibility=record.admin_visibility;badge.title=label;badge.tabIndex=0;badge.setAttribute('role','img');badge.setAttribute('aria-label',label);badge.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'+path+'</svg>';article.classList.add('rm-has-visibility-icon');article.append(badge);
             const alignBadge=()=>{if(!article.isConnected)return;const heading=article.querySelector(profile.preset==='food'?'.rm-food-heading':'.rm-card-heading');if((profile.preset==='daily'||profile.preset==='food')&&!article.classList.contains('rm-card-expanded')&&heading){heading.append(badge);badge.style.position='static';return;}if(badge.parentElement!==article)article.append(badge);badge.style.position='absolute';const a=article.getBoundingClientRect(),t=toggle.getBoundingClientRect();badge.style.top=(t.top+t.height/2-a.top-12)+'px';badge.style.left=profile.preset==='photo'&&!article.classList.contains('rm-card-expanded')?(body.getBoundingClientRect().left-a.left)+'px':'0px';};
