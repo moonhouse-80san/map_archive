@@ -127,12 +127,39 @@
         return list;
     };
     const states=new WeakMap();
+    const sortable = (box,list,item) => {
+        item.addEventListener('pointerdown',event=>{
+            if(event.button!==0 || event.target.closest('button') || list.children.length<2)return;
+            const rectOf=()=>{const saved=item.style.transform;item.style.transform='';const rect=item.getBoundingClientRect();item.style.transform=saved;return rect;};
+            const start=rectOf(),grabX=event.clientX-start.left,grabY=event.clientY-start.top,startX=event.clientX,startY=event.clientY;let dragging=false;
+            const move=e=>{
+                if(!dragging){if(Math.hypot(e.clientX-startX,e.clientY-startY)<5)return;dragging=true;item.classList.add('rm-photo-dragging');}
+                e.preventDefault();item.style.transform='';
+                const items=Array.from(list.children),over=items.find(el=>{if(el===item)return false;const r=el.getBoundingClientRect();return e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;});
+                if(over)list.insertBefore(item,items.indexOf(over)>items.indexOf(item)?over.nextSibling:over);
+                const rect=item.getBoundingClientRect();item.style.transform=`translate(${e.clientX-grabX-rect.left}px,${e.clientY-grabY-rect.top}px)`;
+            };
+            const end=()=>{
+                list.removeEventListener('pointermove',move);list.removeEventListener('pointerup',end);list.removeEventListener('pointercancel',end);
+                try{list.releasePointerCapture(event.pointerId);}catch(error){}
+                if(!dragging)return;
+                const state=states.get(box);state.order=Array.from(list.children).map(el=>el._photoRow);renderPhotos(box);
+            };
+            list.setPointerCapture(event.pointerId);list.addEventListener('pointermove',move);list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);
+        });
+    };
     const renderPhotos = box => {
         const state=states.get(box),list=box.querySelector('[data-rm-photo-list]');list.replaceChildren();
-        for(const [kind,rows] of [['old',state.old],['new',state.files]]) rows.forEach((row,index)=>{
-            const item=document.createElement('div');item.className='rm-photo-edit-item';const image=document.createElement('img');image.alt=kind==='old' ? row.name : row.name;image.src=kind==='old'?row.thumb:URL.createObjectURL(row);if(kind==='new')image.addEventListener('load',()=>URL.revokeObjectURL(image.src),{once:true});item.append(image);
+        const rows=(state.order || []).filter(row=>state.old.includes(row) || state.files.includes(row));
+        for(const row of [...state.old,...state.files])if(!rows.includes(row))rows.push(row);
+        state.order=rows;
+        rows.forEach(row=>{
+            const kind=state.old.includes(row)?'old':'new';
+            const item=document.createElement('div');item.className='rm-photo-edit-item';item._photoRow=row;const image=document.createElement('img');image.alt=row.name;image.draggable=false;image.src=kind==='old'?row.thumb:URL.createObjectURL(row);if(kind==='new')image.addEventListener('load',()=>URL.revokeObjectURL(image.src),{once:true});item.append(image);
             if(kind==='old'){const keep=document.createElement('input');keep.type='hidden';keep.name='photo_keep[]';keep.value=row.id;item.append(keep);}
-            const remove=document.createElement('button');remove.type='button';remove.textContent='제거';remove.setAttribute('aria-label',`${row.name || '사진'} 제거`);remove.addEventListener('click',()=>{if(kind==='old')state.old.splice(index,1);else{state.files.splice(index,1);const transfer=new DataTransfer();state.files.forEach(file=>transfer.items.add(file));box.querySelector('[data-rm-photo-input]').files=transfer.files;}renderPhotos(box);});item.append(remove);list.append(item);
+            const order=document.createElement('input');order.type='hidden';order.name='photo_order[]';order.value=kind==='old'?'o:'+row.id:'n:'+state.files.indexOf(row);item.append(order);
+            const remove=document.createElement('button');remove.type='button';remove.textContent='제거';remove.setAttribute('aria-label',`${row.name || '사진'} 제거`);remove.addEventListener('click',()=>{if(kind==='old')state.old.splice(state.old.indexOf(row),1);else{state.files.splice(state.files.indexOf(row),1);const transfer=new DataTransfer();state.files.forEach(file=>transfer.items.add(file));box.querySelector('[data-rm-photo-input]').files=transfer.files;}renderPhotos(box);});item.append(remove);list.append(item);
+            sortable(box,list,item);
         });
         box.closest('form').dispatchEvent(new CustomEvent('recording-map-photos-updated'));
     };

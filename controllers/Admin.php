@@ -378,7 +378,7 @@ class Admin extends Base
 		$data['member_srl']=$old ? (int)($old->member_srl ?? 0) : (int)(\Context::get('logged_info')->member_srl ?? 0);
 		$data['address']=Validation::text($v->address ?? '',250);
 		$photos=\Rhymix\Modules\Map_archive\Models\Photos::decode($old->photos ?? '');
-		if (isset($v->photo_form)) { $plan=\Rhymix\Modules\Map_archive\Models\Photos::prepare($photos,Validation::ids($v->photo_keep ?? []),$_FILES['photos'] ?? [], (int)$map->module_srl); $photos=$plan['rows'];$this->photoCreated=$plan['created'];$this->photoRemoved=$plan['removed']; }
+		if (isset($v->photo_form)) { $plan=\Rhymix\Modules\Map_archive\Models\Photos::prepare($photos,Validation::ids($v->photo_keep ?? []),$_FILES['photos'] ?? [], (int)$map->module_srl, array_values(array_filter(array_map('strval',(array)($v->photo_order ?? [])), static fn($token)=>preg_match('/^(o:[a-f0-9]{32}|n:[0-9]{1,3})$/D',$token)))); $photos=$plan['rows'];$this->photoCreated=$plan['created'];$this->photoRemoved=$plan['removed']; }
 		$data['photos']=json_encode($photos,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
 		$saved = Repository::save((int)$map->module_srl, $id, $data, (string)($v->revision ?? ''));
 		\Rhymix\Modules\Map_archive\Models\Photos::bind((int)$map->module_srl, $saved, $photos);

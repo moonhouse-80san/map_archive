@@ -36,7 +36,7 @@
 <input type="hidden" name="photo_form" value="Y">
 <div class="rm-photo-heading"><span>사진 <span data-rm-photo-count>0/5</span></span><span class="rm-photo-actions"><label class="rm-photo-add rm-photo-camera">사진찍기<input type="file" accept="image/*" capture="environment" data-rm-photo-camera aria-label="사진찍기 (카메라 촬영)"></label><label class="rm-photo-add">+ 사진 추가<input type="file" name="photos[]" accept="image/*" multiple data-rm-photo-input aria-label="사진 추가 (최대 5장)"></label></span></div>
 @if (!\Rhymix\Modules\Map_archive\Models\Photos::ready())<p class="rm-extra-status" role="alert">사진 저장 폴더 권한 또는 GD 이미지 처리 설정을 확인해 주세요.</p>@endif
-<div class="rm-photo-edit-list" data-rm-photo-list></div><p class="rm-extra-status" data-rm-photo-status role="status"></p>
+<div class="rm-photo-edit-list" data-rm-photo-list title="사진을 끌어서 순서를 바꿀 수 있습니다."></div><p class="rm-extra-status" data-rm-photo-status role="status"></p>
 </section>
 <label><span data-rm-record-label="notes">{{ $rm_profile['notes'] }}</span><textarea name="notes" rows="2" maxlength="2000"></textarea></label>
 <div class="rm-compact-bottom"><label>공개 범위<select name="visibility"><option value="public" selected>전체 공개</option><option value="member">로그인 사용자 공개</option><option value="group">선택 그룹 공개</option><option value="admin">관리자 공개</option><option value="private">비공개</option></select></label>

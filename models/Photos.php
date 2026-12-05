@@ -131,11 +131,11 @@ class Photos
 		}
 	}
 
-	public static function prepare(array $old, array $keep, array $upload, int $map = 0): array
+	public static function prepare(array $old, array $keep, array $upload, int $map = 0, array $order = []): array
 	{
 		$ids=array_column($old,'id');
 		if (array_diff($keep,$ids)) throw new \InvalidArgumentException('기존 사진 선택을 확인해 주세요.');
-		$retained=array_values(array_filter($old,static fn($row)=>in_array($row['id'],$keep,true)));
+		$byId=[];foreach($old as $row)$byId[$row['id']]=$row;$retained=[];foreach(array_unique($keep) as $keptId)if(isset($byId[$keptId]))$retained[]=$byId[$keptId];
 		$removed=array_values(array_filter($old,static fn($row)=>!in_array($row['id'],$keep,true)));
 		$errors=$upload['error'] ?? [];if (!is_array($errors)) throw new \InvalidArgumentException('사진 업로드 형식이 올바르지 않습니다.');
 		$pending=array_filter(array_keys($errors),static fn($key)=>$errors[$key] !== UPLOAD_ERR_NO_FILE);
@@ -156,7 +156,15 @@ class Photos
 			}
 		}
 		catch (\Throwable $e) { self::discard($created); throw $e; }
-		$rows=array_merge($retained,array_map(static fn($row)=>array_intersect_key($row,array_flip(['id','name','file_srl'])),$created));
+		$createdRows=array_map(static fn($row)=>array_intersect_key($row,array_flip(['id','name','file_srl'])),$created);
+		$rows=array_merge($retained,$createdRows);
+		if ($order)
+		{
+			$slots=[];foreach($retained as $row)$slots['o:'.$row['id']]=$row;
+			$pendingKeys=array_values($pending);foreach($createdRows as $index=>$row)$slots['n:'.$pendingKeys[$index]]=$row;
+			$rows=[];foreach(array_unique($order) as $token)if(isset($slots[$token])){$rows[]=$slots[$token];unset($slots[$token]);}
+			$rows=array_merge($rows,array_values($slots));
+		}
 		return compact('rows','created','removed');
 	}
 

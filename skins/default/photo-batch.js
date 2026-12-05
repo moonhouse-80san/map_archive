@@ -87,7 +87,7 @@
                 if(stopping)break;const row=pending[index];row.state='saving';row.message='사진 최적화 및 저장 중';render();status.textContent=(index+1)+' / '+pending.length+' 처리 중';
                 try{
                     const optimized=row.file,body=new FormData();
-                    for(const [key,value] of common)if(!['photos[]','photo_keep[]','equipment_ids[]','record_id','revision','photo_equipment[camera]','photo_equipment[lens]'].includes(key))body.append(key,value);
+                    for(const [key,value] of common)if(!['photos[]','photo_keep[]','photo_order[]','equipment_ids[]','record_id','revision','photo_equipment[camera]','photo_equipment[lens]'].includes(key))body.append(key,value);
                     for(const [key,value] of Object.entries({record_id:'',revision:'',record_preset:'photo',title:row.title,recorded_at:row.date,latitude:row.lat,longitude:row.lng,address:row.address,media_url:'',photo_batch_token:row.token,photo_form:'Y'}))body.set(key,value);
                     for(const kind of ['camera','lens'])if(row[kind].trim())body.set('photo_equipment['+kind+']',row[kind].trim());
                     if(row.overrides){for(const key of ['visibility','pin_style','pin_color','pin_size','pin_front'])body.set(key,row.overrides[key]);body.delete('group_ids[]');row.overrides.groups.forEach(value=>body.append('group_ids[]',value));}
