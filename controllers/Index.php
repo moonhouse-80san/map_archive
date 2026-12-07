@@ -51,6 +51,7 @@ class Index extends Base
 		\Context::set('rm_can_create', \Rhymix\Modules\Map_archive\Models\Registration::allowed($map, \Context::get('logged_info') ?: null));
 		\Context::set('rm_create_url', $this->_url('dispMap_archiveAdminForm', (int)$map->module_srl));
 		\Context::set('rm_manage_url', $this->_url('dispMap_archiveAdminRecords', (int)$map->module_srl));
+		\Context::set('rm_settings_url', $this->_url('dispMap_archiveAdminMaps', (int)$map->module_srl));
 		$this->setTemplatePath($this->module_path . 'skins/default/');
 		$this->setTemplateFile('index');
 	}

@@ -1,18 +1,19 @@
 (() => {
     window.recordingMapManage = (root, actions) => {
-        const link = root.querySelector('[data-rm-manage]');
-        if (!link) return;
+        const links = root.querySelectorAll('[data-rm-manage],[data-rm-settings]');
+        if (!links.length) return;
         let dialog, frame, release, timer;
         const close = () => dialog?.close();
-        link.addEventListener('click', event => {
+        links.forEach(link => link.addEventListener('click', event => {
             event.preventDefault();
             if (dialog?.open) return;
             actions.beforeOpen();
-            dialog = document.createElement('dialog'); dialog.className = 'rm-manage-dialog'; dialog.setAttribute('aria-label','기록 관리');
+            const settings = link.hasAttribute('data-rm-settings'), label = settings ? '지도 설정' : '기록 관리';
+            dialog = document.createElement('dialog'); dialog.className = 'rm-manage-dialog'; dialog.setAttribute('aria-label',label);
             const header = document.createElement('div'); header.className = 'rm-manage-head';
-            const title = document.createElement('h2'); title.textContent = '기록 관리';
-            const button = document.createElement('button'); button.type = 'button'; button.textContent = '닫기'; button.setAttribute('aria-label','기록 관리창 닫기'); button.addEventListener('click', close);
-            const status = document.createElement('p'); status.className = 'rm-manage-state'; status.setAttribute('role','status'); status.textContent = '기록 목록을 불러오는 중입니다.';
+            const title = document.createElement('h2'); title.textContent = label;
+            const button = document.createElement('button'); button.type = 'button'; button.textContent = '닫기'; button.setAttribute('aria-label',label + '창 닫기'); button.addEventListener('click', close);
+            const status = document.createElement('p'); status.className = 'rm-manage-state'; status.setAttribute('role','status'); status.textContent = settings ? '설정 화면을 불러오는 중입니다.' : '기록 목록을 불러오는 중입니다.';
             frame = document.createElement('iframe'); frame.title = '지도 아카이브'; frame.referrerPolicy = 'same-origin';
             const url = new URL(link.href, location.href); url.searchParams.set('rm_popup','Y');
             const load = () => { clearTimeout(timer); status.hidden = false; status.textContent = '응답이 없습니다. 닫은 후 다시 열어 주세요.'; };
@@ -39,7 +40,7 @@
             dialog.addEventListener('close',()=>{window.visualViewport?.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('scroll',resize);window.removeEventListener('resize',resize);},{once:true});
             dialog.showModal(); resize(); release = window.recordingMapOverlay.acquire(dialog); frame.src = url.href;
             timer = setTimeout(load,20000); button.focus({preventScroll:true});
-        });
+        }));
         window.addEventListener('pagehide', () => { clearTimeout(timer); if (dialog?.open) close(); });
     };
 })();

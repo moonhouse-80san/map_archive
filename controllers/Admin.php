@@ -14,7 +14,7 @@ class Admin extends Base
 	public function init(): void
 	{
 		$this->_requireAdmin();
-		\Context::set('rm_popup', \Context::get('rm_popup') === 'Y' && in_array($this->act, ['dispMap_archiveAdminRecords','dispMap_archiveAdminForm','procMap_archiveAdminSaveRecord','procMap_archiveAdminDeleteRecord','dispMap_archiveAdminTrash','procMap_archiveAdminRestoreRecord','procMap_archiveAdminEmptyTrash','procMap_archiveAdminBatchSettings'], true) ? 'Y' : 'N');
+		\Context::set('rm_popup', \Context::get('rm_popup') === 'Y' && preg_match('/^(disp|proc)Map_archiveAdmin/', (string) $this->act) === 1 ? 'Y' : 'N');
 		$this->setTemplatePath($this->module_path . 'views/admin/');
 		\Context::set('rm_maps', Repository::maps());
 		\Context::set('rm_labels', ['public' => '전체 공개', 'member' => '로그인 사용자 공개', 'group' => '선택 그룹 공개', 'admin' => '관리자 공개', 'private' => '비공개']);
@@ -36,7 +36,7 @@ class Admin extends Base
 
 	protected function _url(string $act, int $map = 0, array $extra = []): string
 	{
-		if (\Context::get('rm_popup') === 'Y' && in_array($act, ['dispMap_archiveAdminRecords','dispMap_archiveAdminForm','dispMap_archiveAdminTrash'], true)) $extra['rm_popup'] = 'Y';
+		if (\Context::get('rm_popup') === 'Y') $extra['rm_popup'] = 'Y';
 		return parent::_url($act, $map, $extra);
 	}
 
