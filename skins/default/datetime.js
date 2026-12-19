@@ -8,15 +8,18 @@
         const date = box.querySelector('[data-rm-date]'), display = box.querySelector('[data-rm-date-display]');
         const hour = box.querySelector('[data-rm-hour]'), minute = box.querySelector('[data-rm-minute]');
         const digits=box.querySelector('[data-rm-datetime-digits]');let typingDigits=false;
+        const omit=box.querySelector('[data-rm-date-omit]'),controls=[date,hour,minute,digits,box.querySelector('[data-rm-datetime-now]')].filter(Boolean);
+        const applyOmit=()=>{for(const input of controls)input.disabled=Boolean(omit?.checked)||box.hidden;box.classList.toggle('is-date-omitted',Boolean(omit?.checked));if(omit?.checked){hidden.value='';date.setCustomValidity('');digits?.setCustomValidity('');picker?.close();}};
         let picker;
         const render = () => {
             display.textContent = date.value || '날짜 선택';
-            hour.textContent = hour.value || '선택'; minute.textContent = minute.value || '선택';
+            hour.textContent = hour.value || '시'; minute.textContent = minute.value || '분';
             hour.setAttribute('aria-label', '시 선택 (24시간제)' + (hour.value ? ', ' + hour.value + '시' : ''));
             minute.setAttribute('aria-label', '분 선택' + (minute.value ? ', ' + minute.value + '분' : ''));
             if(digits&&!typingDigits){digits.value=date.value&&hour.value&&minute.value?date.value.replaceAll('-','')+hour.value+minute.value:'';digits.setCustomValidity('');}
         };
         const validate = () => {
+            if(omit?.checked){hidden.value='';date.setCustomValidity('');digits?.setCustomValidity('');return true;}
             date.setCustomValidity(''); hidden.value = ''; render();
             if (!date.value && !hour.value && !minute.value) return true;
             if (!date.value) date.setCustomValidity('날짜를 선택해 주세요.');
@@ -24,9 +27,10 @@
             if (!date.checkValidity()) return false;
             hidden.value = date.value + 'T' + hour.value + ':' + minute.value; return true;
         };
-        const sync = value => {
+        const sync = (value,omitted) => {
+            if(omit&&typeof omitted==='boolean')omit.checked=omitted;
             const match = String(value).match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})$/);
-            date.value = match?.[1] || ''; hour.value = match?.[2] || ''; minute.value = match?.[3] || ''; validate();
+            date.value = match?.[1] || ''; hour.value = match?.[2] || ''; minute.value = match?.[3] || '';render();applyOmit();validate();
         };
         const changed = () => {
             if (!date.value) { hour.value = ''; minute.value = ''; }
@@ -49,7 +53,7 @@
             picker = document.createElement('dialog'); picker.className = 'rm-time-picker'; picker.setAttribute('aria-label', title);
             const head = document.createElement('div'); head.className = 'rm-time-picker-head';
             const heading = document.createElement('h2'); heading.textContent = title;
-            const close = document.createElement('button'); close.type = 'button'; close.textContent = '닫기'; close.setAttribute('aria-label', title + ' 닫기'); close.addEventListener('click', () => picker.close());
+            const close = document.createElement('button'); close.type = 'button'; close.textContent = '×'; close.classList.add('rm-close-icon'); close.setAttribute('aria-label', title + ' 닫기'); close.addEventListener('click', () => picker.close());
             const grid = document.createElement('div'); grid.className = 'rm-time-grid'; grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', title + ' 목록');
             const buttons = [];
             for (let i = 0; i < count; i++) {
@@ -74,13 +78,15 @@
         box.querySelector('[data-rm-datetime-now]').addEventListener('click', () => {
             const now = new Date(); date.value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()); hour.value = pad(now.getHours()); minute.value = pad(now.getMinutes()); validate();
         });
-        box.querySelector('[data-rm-datetime-clear]').addEventListener('click', () => { sync(''); date.focus({preventScroll:true}); });
+
+        omit?.addEventListener('change',()=>{applyOmit();validate();});
+        form.addEventListener('recording-map-profile-updated',applyOmit);
         form.addEventListener('submit', event => { if(digits&&!digits.checkValidity()){event.preventDefault();event.stopImmediatePropagation();digits.reportValidity();return;} if (!validate()) { event.preventDefault(); event.stopImmediatePropagation(); form.reportValidity(); } }, true);
-        form.addEventListener('reset', () => { picker?.close(); setTimeout(() => sync(hidden.value), 0); });
+        form.addEventListener('reset', () => { picker?.close(); setTimeout(() => sync(hidden.value,Boolean(omit?.checked)), 0); });
         form.addEventListener('recording-map-editor-closed', () => picker?.close());
-        const state = {sync}; states.set(box, state); sync(hidden.value); return state;
+        const state = {sync}; states.set(box, state); sync(hidden.value,Boolean(omit?.checked)); return state;
     };
-    window.recordingMapDateTime = {sync:(form,value)=>{ const box = form.querySelector('[data-rm-datetime]'); if (box) mount(box).sync(value); }};
+    window.recordingMapDateTime = {sync:(form,value,omitted)=>{ const box = form.querySelector('[data-rm-datetime]'); if (box) mount(box).sync(value,omitted); }};
     const init = () => document.querySelectorAll('[data-rm-datetime]').forEach(mount);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     window.addEventListener('pagehide', () => closeActive?.());

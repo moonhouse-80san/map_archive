@@ -1,9 +1,9 @@
 (() => {
-    window.recordingMapSearch = (root, adapter) => {
-        const box = root.querySelector('[data-rm-search]');
+    window.recordingMapPlaceSearch = (root, adapter) => {
+        const box = root.querySelector('[data-rm-psearch]');
         if (!box) return;
-        const toggle = box.querySelector('[data-rm-search-toggle]'), form = box.querySelector('[data-rm-search-form]'), input = form.elements.rm_search_text;
-        const list = box.querySelector('[data-rm-search-results]'), note = box.querySelector('[data-rm-search-note]');
+        const toggle = box.querySelector('[data-rm-psearch-toggle]'), form = box.querySelector('[data-rm-psearch-form]'), input = form.elements.rm_search_text;
+        const list = box.querySelector('[data-rm-psearch-results]'), note = box.querySelector('[data-rm-psearch-note]');
         let marker = null, sequence = 0;
         const message = text => { note.textContent = text; note.hidden = !text; };
         const clearResults = () => { list.replaceChildren(); list.hidden = true; };
@@ -115,7 +115,7 @@
         box.hidden = false;
         box.addEventListener('click', event => event.stopPropagation());
         toggle.addEventListener('click', () => { toggle.hidden = true; form.hidden = false; toggle.setAttribute('aria-expanded', 'true'); input.focus(); });
-        box.querySelector('[data-rm-search-close]').addEventListener('click', close);
+        box.querySelector('[data-rm-psearch-close]').addEventListener('click', close);
         form.addEventListener('submit', event => { event.preventDefault(); const query = input.value.trim(); if (query) run(query); });
         input.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
         input.addEventListener('input', () => { if (!input.value.trim()) { sequence++; clearResults(); message(''); } });

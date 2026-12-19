@@ -84,30 +84,6 @@ class Editor extends Admin
 		});
 	}
 
-	public function procMap_archiveEditorMove(): object
-	{
-		$this->_requireRegistration(true);
-		return $this->_write(function () {
-			$map = $this->_map();
-			$id = (string)\Context::get('record_id');
-			$revision = (string)\Context::get('revision');
-			$target = (int)\Context::get('target_srl');
-			if ((\Context::get('logged_info')->is_admin ?? 'N') !== 'Y') throw new \InvalidArgumentException('관리자만 기록을 다른 지도로 옮길 수 있습니다.');
-			if (!preg_match('/^[a-f0-9]{32}$/D', $id) || !preg_match('/^[a-f0-9]{32}$/D', $revision)) throw new \InvalidArgumentException('이동할 기록과 버전을 확인해 주세요.');
-			$source = (int)$map->module_srl;
-			$destination = \ModuleModel::getModuleInfoByModuleSrl($target);
-			if ($target === $source || !$destination || $destination->module !== 'map_archive') throw new \InvalidArgumentException('이동할 지도를 확인해 주세요.');
-			$db = \Rhymix\Modules\Map_archive\Models\Repository::db();
-			$db->query('SELECT module_srl FROM modules WHERE module_srl = ? FOR UPDATE', $target)->fetchAll();
-			$files = $db->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('SELECT file_srl FROM map_archive_photos WHERE module_srl = ? AND record_id = ?'), $source, $id)->fetchAll(\PDO::FETCH_COLUMN);
-			$moved = $db->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('UPDATE map_archive_records SET module_srl = ?, equipment = ?, revision = ?, updated_at = ? WHERE module_srl = ? AND record_id = ? AND revision = ?'), $target, '[]', bin2hex(random_bytes(16)), date('YmdHis'), $source, $id, $revision);
-			if ($moved->rowCount() !== 1) throw new \InvalidArgumentException('기록이 변경되었거나 삭제되었습니다. 화면을 다시 열어 주세요.');
-			$db->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('UPDATE map_archive_photos SET module_srl = ? WHERE module_srl = ? AND record_id = ?'), $target, $source, $id);
-			if ($files) $db->query("UPDATE files SET module_srl = ? WHERE module_srl = ? AND upload_target_type = 'map_archive' AND file_srl IN (" . implode(',', array_fill(0, count($files), '?')) . ')', array_merge([$target, $source], array_map('intval', $files)));
-			return new \BaseObject();
-		});
-	}
-
 	public function procRecording_mapAddressReserve(): void
 	{
 		$this->act = 'procMap_archiveAddressReserve';
@@ -130,5 +106,29 @@ class Editor extends Admin
 		\Context::set('act', $this->act);
 		\Context::set('rm_current_act', $this->act);
 		return $this->procMap_archiveEditorSave();
+	}
+
+	public function procMap_archiveEditorMove(): object
+	{
+		$this->_requireRegistration(true);
+		return $this->_write(function () {
+			$map = $this->_map();
+			$id = (string)\Context::get('record_id');
+			$revision = (string)\Context::get('revision');
+			$target = (int)\Context::get('target_srl');
+			if ((\Context::get('logged_info')->is_admin ?? 'N') !== 'Y') throw new \InvalidArgumentException('관리자만 기록을 다른 지도로 옮길 수 있습니다.');
+			if (!preg_match('/^[a-f0-9]{32}$/D', $id) || !preg_match('/^[a-f0-9]{32}$/D', $revision)) throw new \InvalidArgumentException('이동할 기록과 버전을 확인해 주세요.');
+			$source = (int)$map->module_srl;
+			$destination = \ModuleModel::getModuleInfoByModuleSrl($target);
+			if ($target === $source || !$destination || $destination->module !== 'map_archive') throw new \InvalidArgumentException('이동할 지도를 확인해 주세요.');
+			$db = \Rhymix\Modules\Map_archive\Models\Repository::db();
+			$db->query('SELECT module_srl FROM modules WHERE module_srl = ? FOR UPDATE', $target)->fetchAll();
+			$files = $db->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('SELECT file_srl FROM map_archive_photos WHERE module_srl = ? AND record_id = ?'), $source, $id)->fetchAll(\PDO::FETCH_COLUMN);
+			$moved = $db->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('UPDATE map_archive_records SET module_srl = ?, equipment = ?, revision = ?, updated_at = ? WHERE module_srl = ? AND record_id = ? AND revision = ?'), $target, '[]', bin2hex(random_bytes(16)), date('YmdHis'), $source, $id, $revision);
+			if ($moved->rowCount() !== 1) throw new \InvalidArgumentException('기록이 변경되었거나 삭제되었습니다. 화면을 다시 열어 주세요.');
+			$db->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('UPDATE map_archive_photos SET module_srl = ? WHERE module_srl = ? AND record_id = ?'), $target, $source, $id);
+			if ($files) $db->query("UPDATE files SET module_srl = ? WHERE module_srl = ? AND upload_target_type = 'map_archive' AND file_srl IN (" . implode(',', array_fill(0, count($files), '?')) . ')', array_merge([$target, $source], array_map('intval', $files)));
+			return new \BaseObject();
+		});
 	}
 }

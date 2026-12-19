@@ -59,6 +59,13 @@ class Index extends Base
 	public function dispMap_archivePoints(): void
 	{
 		$map = $this->_map();
+		if (!\ModuleModel::getGrant($map,\Context::get('logged_info'))->access) throw new \Rhymix\Framework\Exceptions\NotPermitted;
+        $keyword=\Rhymix\Modules\Map_archive\Models\Search::keyword(\Context::get('q'));
+        if ($keyword!=='' && !\Rhymix\Modules\Map_archive\Models\Search::config((int)$map->module_srl)['enabled']) throw new \Rhymix\Framework\Exceptions\NotPermitted;
+        if (\Context::get('rm_search_list')==='Y') {
+            if($keyword===''){$this->_json(['records'=>[],'total'=>0,'page'=>1,'more'=>false,'bounds'=>null]);return;}
+            $this->_json(\Rhymix\Modules\Map_archive\Models\Search::results($map,$keyword,$this->_access(),\Context::get('usage_filter'),(int)\Context::get('page')));return;
+        }
 		$south = Validation::coordinate(\Context::get('south'), 90);
 		$north = Validation::coordinate(\Context::get('north'), 90);
 		$west = Validation::coordinate(\Context::get('west'), 180);
@@ -74,6 +81,7 @@ class Index extends Base
 		$args = array_merge([$map->module_srl, $south, $north, $west, $east], $values);
 		[$filter,$filterArgs]=\Rhymix\Modules\Map_archive\Models\Profile::filterWhere((int)$map->module_srl,\Context::get('usage_filter'));
 		$where.=$filter; $args=array_merge($args,$filterArgs);
+        [$searchWhere,$searchArgs]=\Rhymix\Modules\Map_archive\Models\Search::where(\Rhymix\Modules\Map_archive\Models\Search::keyword(\Context::get('q')));$where.=$searchWhere;$args=array_merge($args,$searchArgs);
 		$sql = \Rhymix\Modules\Map_archive\Models\StorageMigration::sql('SELECT MIN(record_id) AS record_id, MIN(title) AS title, MIN(pin_style) AS pin_style, MIN(pin_color) AS pin_color, MIN(profile_snapshot) AS pin_profile, MIN(photos) AS pin_photos, COUNT(*) AS count, AVG(latitude) AS latitude, AVG(longitude) AS longitude, MIN(latitude) AS south, MAX(latitude) AS north, MIN(longitude) AS west, MAX(longitude) AS east, FLOOR(latitude / ?) AS cy, FLOOR(longitude / ?) AS cx FROM map_archive_records WHERE ') . $where . ' GROUP BY cy, cx';
 		$points = Repository::db()->query($sql, array_merge([$latitudeCell, $longitudeCell], $args))->fetchAll(\PDO::FETCH_OBJ);
 		foreach ($points as $point) { if ((int)$point->count === 1) { $fixed=\Rhymix\Modules\Map_archive\Models\Profile::recordPin((object)['pin_style'=>$point->pin_style,'pin_color'=>$point->pin_color,'profile_snapshot'=>$point->pin_profile]); $point->pin_style=$fixed['pin_style']; $point->pin_color=$fixed['pin_color']; } $profile=json_decode($point->pin_profile ?? '',true); $point->text_tags=(int)$point->count===1 && ($profile['fields']['tags'] ?? true) ? ($profile['text_tags'] ?? '') : ''; $point->pin_size=$profile['pin_size'] ?? ''; $point->pin_front=(int)$point->count===1 && in_array($profile['pin_front'] ?? false,[true,'Y',1,'1'],true); if ((int)$point->count===1 && in_array($point->pin_style,['photo_square','photo_circle'],true)) { $photos=\Rhymix\Modules\Map_archive\Models\Photos::urls((object)['record_id'=>$point->record_id,'photos'=>$point->pin_photos],$map->mid); $point->pin_thumbnail=$photos[0]['thumb'] ?? ''; } unset($point->pin_profile,$point->pin_photos); }
@@ -124,6 +132,7 @@ class Index extends Base
 	public function dispMap_archiveDetail(): void
 	{
 		$map = $this->_map();
+        if (!\ModuleModel::getGrant($map,\Context::get('logged_info'))->access) throw new \Rhymix\Framework\Exceptions\NotPermitted;
 		$access = $this->_access();
 		if (\Context::get('record_id'))
 		{
@@ -141,9 +150,11 @@ class Index extends Base
 			$args = array_merge([$map->module_srl, $south, $north, $west, $east], $access[1]);
 			[$filter,$filterArgs]=\Rhymix\Modules\Map_archive\Models\Profile::filterWhere((int)$map->module_srl,\Context::get('usage_filter'));
 			$where.=$filter; $args=array_merge($args,$filterArgs);
+        [$searchWhere,$searchArgs]=\Rhymix\Modules\Map_archive\Models\Search::where(\Rhymix\Modules\Map_archive\Models\Search::keyword(\Context::get('q')));$where.=$searchWhere;$args=array_merge($args,$searchArgs);
 			$total = (int)Repository::db()->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('SELECT COUNT(*) FROM map_archive_records WHERE ') . $where, $args)->fetchColumn();
-			$page = max(1, min(max(1, (int)ceil($total / 10)), (int)\Context::get('page')));
-			$rows = Repository::db()->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('SELECT * FROM map_archive_records WHERE ') . $where . ' ORDER BY recorded_at DESC, record_id LIMIT 10 OFFSET ' . (($page - 1) * 10), $args)->fetchAll(\PDO::FETCH_OBJ);
+			$pageSize = (string)\Context::get('page_size') === '9' ? 9 : 10;
+			$page = max(1, min(max(1, (int)ceil($total / $pageSize)), (int)\Context::get('page')));
+			$rows = Repository::db()->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('SELECT * FROM map_archive_records WHERE ') . $where . ' ORDER BY recorded_at DESC, record_id LIMIT ' . $pageSize . ' OFFSET ' . (($page - 1) * $pageSize), $args)->fetchAll(\PDO::FETCH_OBJ);
 		}
 		$data = [];
 		foreach ($rows as $row)
@@ -154,7 +165,7 @@ class Index extends Base
 			if ($media['type'] === 'drive') $media['src'] = $media['preview'];
 			$data[] = ['view_id'=>$row->record_id, 'admin_visibility'=>(\Context::get('logged_info')->is_admin ?? 'N')==='Y' ? $row->visibility : '', 'author_nickname'=>\Rhymix\Modules\Map_archive\Models\Registration::authorNickname($row,\Context::get('logged_info') ?: null), 'visibility'=>$row->visibility, 'profile'=>$profile, 'media' => $media, 'record_id' => \Rhymix\Modules\Map_archive\Models\Registration::editable($map,\Context::get('logged_info') ?: null,$row) ? $row->record_id : '', 'photos'=>\Rhymix\Modules\Map_archive\Models\Photos::urls($row,$map->mid), 'address'=>$row->address ?? '', 'title' => $row->title, 'latitude' => (float)$row->latitude, 'longitude' => (float)$row->longitude, 'recorded_at' => $row->recorded_at, 'environment' => $row->environment, 'notes' => $row->notes, 'equipment' => $profile['equipment'] ? (json_decode($row->equipment, true) ?: []) : []];
 		}
-		$this->_json(['profile'=>\Rhymix\Modules\Map_archive\Models\Profile::get((int)$map->module_srl), 'records' => $data, 'total' => $total, 'page' => $page ?? 1]);
+		$this->_json(['profile'=>\Rhymix\Modules\Map_archive\Models\Profile::get((int)$map->module_srl), 'records' => $data, 'total' => $total, 'page' => $page ?? 1, 'page_size'=>$pageSize ?? 1]);
 	}
 
 	public function dispRecording_mapPhoto(): void

@@ -1,6 +1,8 @@
 <module><actions>
-<action name="procMap_archiveDriving" class="Controllers\Driving" method="POST" />
+<action name="procMap_archiveEditorMove" class="Controllers\Editor" permission="member" />
+<action name="procMap_archiveAdminSaveDefaultVisibility" class="Controllers\Admin" permission="root" method="POST" />
 <action name="procMap_archiveSearch" class="Controllers\Search" method="POST" />
+<action name="procMap_archiveDriving" class="Controllers\Driving" method="POST" />
 <action name="dispMap_archiveAdminManual" class="Controllers\Manual" permission="root" />
 <action name="dispMap_archiveAdminMapView" class="Controllers\MapView" permission="root" />
 <action name="procMap_archiveAdminSaveMapView" class="Controllers\MapView" permission="root" method="POST" />
@@ -8,7 +10,6 @@
 <action name="procMap_archiveAdminSaveBanner" class="Controllers\Banner" permission="root" method="POST" />
 <action name="dispMap_archiveBannerImage" class="Controllers\BannerImage" />
 <action name="procMap_archiveAdminSaveProvider" class="Controllers\Admin" permission="root" method="POST" />
-<action name="procMap_archiveAdminSaveDefaultVisibility" class="Controllers\Admin" permission="root" method="POST" />
 <action name="dispMap_archiveAdminEffects" class="Controllers\Effects" permission="root" />
 <action name="procMap_archiveAdminSaveEffects" class="Controllers\Effects" permission="root" method="POST" />
 <action name="dispMap_archiveAdminFileProtection" class="Controllers\FileProtection" permission="root" />
@@ -38,7 +39,6 @@
 <action name="dispMap_archiveEditorData" class="Controllers\Editor" permission="member" />
 <action name="procMap_archiveEditorSave" class="Controllers\Editor" permission="member" />
 <action name="procMap_archiveEditorDelete" class="Controllers\Editor" permission="member" />
-<action name="procMap_archiveEditorMove" class="Controllers\Editor" permission="member" />
 <action name="dispMap_archiveAdminApiUsage" class="Controllers\Admin" permission="root" />
 <action name="dispMap_archiveIndex" class="Controllers\Index" index="true" />
 <action name="dispMap_archivePoints" class="Controllers\Index"  />

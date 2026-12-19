@@ -151,6 +151,9 @@ class Admin extends Base
 
 	public function dispMap_archiveAdminMaps(): void
 	{
+		$defaults = [];
+		foreach (Repository::maps() as $map) $defaults[(int)$map->module_srl] = \Rhymix\Modules\Map_archive\Models\Profile::recordDefaults((int)$map->module_srl);
+		\Context::set('rm_map_record_defaults', $defaults);
 		\Context::set('rm_rename_pending', \Rhymix\Modules\Map_archive\Models\Rename::pending());
 		\Context::set('rm_storage_pending', \Rhymix\Modules\Map_archive\Models\StorageMigration::pending());
 		$stats = [];
@@ -160,9 +163,6 @@ class Admin extends Base
 		\Context::set('rm_map_covers', (array)(Config::get()->map_covers ?? []));
 		\Context::set('rm_cover_choices', ['recording'=>'녹음','daily'=>'일상','photo'=>'사진','video'=>'영상','food'=>'맛집','place'=>'장소']);
 		\Context::set('rm_map_providers', array_map(static fn($map) => Config::forMap((int)$map->module_srl)->provider, array_column(Repository::maps(), null, 'module_srl')));
-		$defaults = [];
-		foreach (Repository::maps() as $map) $defaults[(int)$map->module_srl] = \Rhymix\Modules\Map_archive\Models\Profile::recordDefaults((int)$map->module_srl);
-		\Context::set('rm_map_record_defaults', $defaults);
 		$this->_view('maps', false);
 	}
 
@@ -186,17 +186,6 @@ class Admin extends Base
 			$result = Config::saveProvider((int)$map->module_srl, (string)\Context::get('map_provider'));
 			if (!$result->toBool()) return $result;
 			$this->setMessage('지도 제공자를 저장했습니다.');
-			$this->setRedirectUrl($this->_url('dispMap_archiveAdminMaps'));
-		});
-	}
-
-	public function procMap_archiveAdminSaveDefaultVisibility(): object
-	{
-		return $this->_write(function () {
-			$map = $this->_map();
-			$result = \Rhymix\Modules\Map_archive\Models\Profile::saveRecordDefaults((int)$map->module_srl, \Context::getRequestVars());
-			if (!$result->toBool()) return $result;
-			$this->setMessage('기본 공개 범위를 저장했습니다.');
 			$this->setRedirectUrl($this->_url('dispMap_archiveAdminMaps'));
 		});
 	}
@@ -372,6 +361,7 @@ class Admin extends Base
 		if (!isset($v->location_form)) $v->address=$old->address ?? '';
 		if ($profile['preset']!=='recording' && Validation::text($v->address ?? '',250)==='') $v->address='위치 ' . Validation::coordinate($v->latitude ?? '',90) . ', ' . Validation::coordinate($v->longitude ?? '',180);
 		if (Validation::text($v->address ?? '',250)==='') throw new \InvalidArgumentException('주소를 입력하고 위치를 선택해 주세요.');
+		if($old && empty($profile['fields']['date']) && $old->recorded_at==='') $v->record_date_omitted='Y';
 		$data = Validation::record($v, $available, (array)\MemberModel::getGroups(), $profile, true);
 		$profile['pin_style']=$data['pin_style']; $profile['pin_color']=$data['pin_color'];
 		$data['profile_snapshot']=json_encode($profile,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
@@ -787,5 +777,16 @@ class Admin extends Base
 		\Context::set('act', $this->act);
 		\Context::set('rm_current_act', $this->act);
 		return $this->procMap_archiveAdminDeleteMap();
+	}
+
+	public function procMap_archiveAdminSaveDefaultVisibility(): object
+	{
+		return $this->_write(function () {
+			$map = $this->_map();
+			$result = \Rhymix\Modules\Map_archive\Models\Profile::saveRecordDefaults((int)$map->module_srl, \Context::getRequestVars());
+			if (!$result->toBool()) return $result;
+			$this->setMessage('기본 공개 범위를 저장했습니다.');
+			$this->setRedirectUrl($this->_url('dispMap_archiveAdminMaps'));
+		});
 	}
 }

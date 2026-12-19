@@ -13,7 +13,7 @@ class AudioStream
 		return [$start, $end];
 	}
 
-	public static function send(string $url)
+	public static function send(string $url): void
 	{
 		if (strpos($url, 'https://drive.usercontent.google.com/download?') !== 0 || !function_exists('curl_init'))
 		{

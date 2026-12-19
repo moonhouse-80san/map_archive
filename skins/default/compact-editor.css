@@ -43,8 +43,6 @@
 .recording-map .rm-compact-editor .rm-photo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .recording-map .rm-compact-editor .rm-photo-heading [data-rm-photo-count]{font-size:12px;color:#64748b}
 .recording-map .rm-compact-editor .rm-photo-add{position:relative;display:flex;align-items:center;justify-content:center;min-height:32px;padding:4px 10px;margin:0;border:1px solid #bdd7f0;border-radius:6px;background:#edf4ff;color:#2166a5;font-size:12px;overflow:hidden}
-.recording-map .rm-compact-editor .rm-photo-actions{display:flex;align-items:center;gap:6px}
-.recording-map .rm-compact-editor .rm-photo-camera{white-space:nowrap}
 .recording-map .rm-compact-editor .rm-photo-add:focus-within{outline:2px solid #2166a5;outline-offset:2px}
 .recording-map .rm-compact-editor .rm-photo-add input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0;padding:0;min-height:0}
 .recording-map .rm-compact-editor .rm-photo-edit-list{gap:6px;margin-top:6px}
@@ -143,19 +141,9 @@
 .recording-map .rm-editor.rm-compact-editor .rm-input-control>input,.recording-map .rm-editor.rm-compact-editor .rm-input-control>textarea{padding-right:32px!important;margin-top:0!important}.recording-map .rm-editor.rm-compact-editor .rm-input-split>input{padding-left:96px!important}.recording-map .rm-editor.rm-compact-editor .rm-input-coordinate>input{padding-left:38px!important}
 
 .recording-map .rm-editor.rm-compact-editor .rm-input-coordinate .rm-input-caption{font-size:10px!important;letter-spacing:-.3px}.recording-map .rm-editor.rm-compact-editor .rm-input-coordinate>input{font-size:13px!important;letter-spacing:-.2px}
+
+/* 7.4 확장 기능 */
+.recording-map .rm-compact-editor .rm-photo-actions{display:flex;align-items:center;gap:6px}
+.recording-map .rm-compact-editor .rm-photo-camera{white-space:nowrap}
 .recording-map .rm-editor .rm-editor-head{cursor:move}
 .recording-map .rm-editor .rm-editor-head button{cursor:pointer}
-.recording-map .rm-editor.rm-compact-editor .rm-datetime .rm-datetime-row .rm-datetime-cell{grid-template-rows:auto 40px;gap:2px;line-height:16px}
-.recording-map .rm-editor.rm-compact-editor .rm-datetime-title{margin-bottom:2px}
-@media (min-width:601px){
-  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row{flex-wrap:nowrap;align-items:center}
-  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row>.rm-privacy-section{flex:0 0 auto}
-  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row>.rm-pin-apply-row{flex:1 1 0!important;min-width:0;gap:6px}
-  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-usage-applied{gap:6px;padding:5px 6px}
-}
-@media (min-width:601px){
-  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-usage-applied{font-size:11px;gap:4px}
-  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-usage-applied>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
-  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-usage-applied .rm-pin-image{width:15px!important;height:20.6px!important;flex-basis:15px}
-  .recording-map .rm-editor.rm-compact-editor .rm-privacy-pin-row .rm-pin-change{font-size:12px!important;padding-left:6px!important;padding-right:6px!important}
-}

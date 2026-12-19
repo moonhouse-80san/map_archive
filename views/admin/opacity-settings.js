@@ -1,0 +1,19 @@
+(()=>{
+const paint=range=>range.style.setProperty('--rm-range-value',range.value+'%');
+const init=()=>document.querySelectorAll('[data-rm-opacity-settings]').forEach(root=>{
+const preview=document.createElement('section');preview.className='rm-opacity-preview';preview.setAttribute('aria-label','팝업 불투명도 미리보기');
+preview.innerHTML='<div class="rm-opacity-preview-head"><strong>불투명도 미리보기</strong><div role="group" aria-label="미리보기 배경"><button type="button" class="x_btn" data-opacity-theme="light" aria-pressed="true">라이트</button><button type="button" class="x_btn" data-opacity-theme="dark" aria-pressed="false">다크</button></div></div><div class="rm-opacity-preview-grid"></div><p class="rm-form-note">슬라이더와 숫자를 조절하면 즉시 반영됩니다. 표시 예시이며, 실제 적용은 설정 저장 후 반영됩니다.</p>';
+const entries=[['popup_compact_opacity','핀 간단보기','<div class="rm-op-photo">♪</div><div><b>녹음 기록</b><small>2026-12-11 12:00</small><span>▶ ━━━━━</span></div>'],['popup_detail_opacity','핀 자세히 보기','<b>녹음 기록 상세</b><small>기록 위치, 장비와 녹음 환경</small><span>산책길에서 기록한 주변 소리입니다.</span>'],['youtube_opacity','유튜브 재생 프레임','<div class="rm-op-heading"><b>영상 기록</b><span>×</span></div><div class="rm-op-video">▶<small>YouTube</small></div>'],['sound_opacity','사운드 재생창','<div class="rm-op-sound"><b>▶</b><span>▂▆▃█▅▂▇▃▅▂</span><small>0:00 / 3:28</small></div>']];
+for(const [key,title,body] of entries){const item=document.createElement('div');item.className='rm-op-item';const caption=document.createElement('div');caption.className='rm-op-caption';const label=document.createElement('strong');label.textContent=title;const value=document.createElement('span');value.dataset.opacityValue=key;caption.append(label,value);const stage=document.createElement('div');stage.className='rm-op-stage';stage.innerHTML='<span class="rm-op-map-label">공원</span><span class="rm-op-map-label rm-op-map-label-alt">녹음길</span>';const card=document.createElement('div');card.className='rm-op-card';card.dataset.opacitySample=key;card.innerHTML=body;stage.append(card);item.append(caption,stage);preview.querySelector('.rm-opacity-preview-grid').append(item);}
+root.append(preview);
+const update=()=>{for(const [key] of entries){const number=root.querySelector('[name="'+key+'"]');if(!number.validity.valid||number.value==='')continue;preview.querySelector('[data-opacity-sample="'+key+'"]').style.setProperty('--rm-op-alpha',String(Number(number.value)/100));preview.querySelector('[data-opacity-value="'+key+'"]').textContent=number.value+'%';}};
+for(const button of preview.querySelectorAll('[data-opacity-theme]'))button.addEventListener('click',()=>{preview.dataset.theme=button.dataset.opacityTheme;for(const other of preview.querySelectorAll('[data-opacity-theme]'))other.setAttribute('aria-pressed',String(other===button));});
+for(const row of root.querySelectorAll('[data-rm-opacity-row]')){
+const range=row.querySelector('[data-rm-opacity-range]'),number=row.querySelector('[data-rm-opacity-number]');paint(range);
+range.addEventListener('input',()=>{number.value=range.value;paint(range);update();});
+number.addEventListener('input',()=>{if(number.validity.valid&&number.value!==''){range.value=number.value;paint(range);update();}});
+}
+root.querySelector('[data-rm-opacity-reset]').addEventListener('click',()=>{for(const row of root.querySelectorAll('[data-rm-opacity-row]')){const number=row.querySelector('[data-rm-opacity-number]'),range=row.querySelector('[data-rm-opacity-range]');number.value=number.dataset.default;range.value=number.value;paint(range);}update();});update();
+});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

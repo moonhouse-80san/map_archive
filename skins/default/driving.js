@@ -10,7 +10,36 @@
   const panel=document.createElement('div');panel.className='rm-driving-panel';panel.hidden=true;
   const modeButton=document.createElement('button');modeButton.type='button';modeButton.className='rm-route-mode';modeButton.hidden=!kakao;modeButton.setAttribute('aria-label','이동수단 변경');
   const text=document.createElement('span');text.setAttribute('role','status');
-  const close=document.createElement('button');close.type='button';close.textContent='경로 닫기';panel.append(modeButton,text,close);root.append(panel);
+  const close=document.createElement('button');close.type='button';close.textContent='×';close.classList.add('rm-close-icon');close.setAttribute('aria-label','경로 닫기');panel.append(modeButton,text,close);root.append(panel);
+  let drag=null,moved=false,offset={x:0,y:0};
+  const draggable=()=>matchMedia('(max-width:600px)').matches||matchMedia('(pointer:coarse)').matches;
+  const place=()=>{
+   if(panel.hidden)return;
+   const area=root.getBoundingClientRect(),box=panel.getBoundingClientRect(),view=window.visualViewport;
+   const left=Math.max(area.left,(view?.offsetLeft||0))+8,top=Math.max(area.top,(view?.offsetTop||0))+8;
+   const right=Math.min(area.right,(view?.offsetLeft||0)+(view?.width||innerWidth))-8;
+   const bottom=Math.min(area.bottom,(view?.offsetTop||0)+(view?.height||innerHeight))-8;
+   offset.x+=Math.max(left,Math.min(box.left,Math.max(left,right-box.width)))-box.left;
+   offset.y+=Math.max(top,Math.min(box.top,Math.max(top,bottom-box.height)))-box.top;
+   panel.style.translate=offset.x+'px '+offset.y+'px';
+  };
+  panel.addEventListener('pointerdown',event=>{
+   moved=false;if(!draggable()||event.button!==0||event.target.closest('button'))return;
+   event.stopPropagation();drag={id:event.pointerId,x:event.clientX,y:event.clientY,ox:offset.x,oy:offset.y};moved=false;
+   panel.setPointerCapture(event.pointerId);panel.classList.add('is-dragging');
+  });
+  panel.addEventListener('pointermove',event=>{
+   if(!drag||event.pointerId!==drag.id)return;event.preventDefault();event.stopPropagation();
+   if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>4)moved=true;
+   offset={x:drag.ox+event.clientX-drag.x,y:drag.oy+event.clientY-drag.y};panel.style.translate=offset.x+'px '+offset.y+'px';place();
+  });
+  const end=event=>{if(!drag||event.pointerId!==drag.id)return;event.stopPropagation();drag=null;panel.classList.remove('is-dragging');if(panel.hasPointerCapture(event.pointerId))panel.releasePointerCapture(event.pointerId);};
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])panel.addEventListener(type,end);
+  panel.addEventListener('click',event=>{if(moved){event.preventDefault();event.stopPropagation();moved=false;}},true);
+  for(const type of ['mousedown','touchstart'])panel.addEventListener(type,event=>event.stopPropagation());
+  window.addEventListener('resize',()=>{if(!draggable()){offset={x:0,y:0};panel.style.removeProperty('translate');}else place();});
+  window.visualViewport?.addEventListener('resize',place);
+  new ResizeObserver(()=>{if(offset.x||offset.y)place();}).observe(panel);
   const picker=document.createElement('div');picker.className='rm-route-picker';picker.hidden=true;picker.setAttribute('role','dialog');picker.setAttribute('aria-label','이동수단 선택');root.append(picker);
   const hide=()=>{picker.hidden=true;anchor?.setAttribute('aria-expanded','false');};
   const show=(button,record)=>{

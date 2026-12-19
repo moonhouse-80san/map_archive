@@ -2,12 +2,14 @@
 @load ('records-bulk.js', 'body')
 @load ('records-bulk.css')
 @include ('header')
+@load ('admin-redesign.css')
+@load ('list-redesign.css')
 @load ('record-authors.css')
 @load ('records-delete.css')
 @load ('records-delete.js', 'body')
 @load ('records-export.css')
 @load ('records-export.js', 'body')
-<div class="rm-admin rmv rmv-records"><div class="rmv-breadcrumb">모듈 관리 <span>›</span> 기록 목록</div><div class="rmv-pagehead"><div><h2>기록 목록</h2><p>선택한 지도의 기록을 검색하고 공개 범위와 위치를 확인합니다.</p></div><div class="rmv-pageactions"><a class="x_btn x_btn-primary" href="{{ getUrl('', 'module', 'admin', 'act', 'dispMap_archiveAdminForm', 'map_srl', $rm_map->module_srl) }}">+ 기록 등록</a></div></div><section class="rm-panel rmv-filter-panel"><form method="get" action="./" rx-autoform="false" class="rm-filter">
+<div class="rm-admin rmv rmv-records rm-admin-redesign rm-list-redesign"><div class="rmv-breadcrumb">모듈 관리 <span>›</span> 기록 목록</div><div class="rmv-pagehead"><div><h2>기록 목록</h2><p>선택한 지도의 기록을 검색하고 공개 범위와 위치를 확인합니다.</p></div><div class="rmv-pageactions"><a class="x_btn x_btn-primary" href="{{ getUrl('', 'module', 'admin', 'act', 'dispMap_archiveAdminForm', 'map_srl', $rm_map->module_srl) }}">+ 기록 등록</a></div></div><section class="rm-panel rmv-filter-panel"><form method="get" action="./" rx-autoform="false" class="rm-filter">
 <input type="hidden" name="module" value="admin"><input type="hidden" name="act" value="dispMap_archiveAdminRecords"><input type="hidden" name="map_srl" value="{{ $rm_map->module_srl }}">
 @if ($rm_author_srl)<input type="hidden" name="author_srl" value="{{ $rm_author_srl }}">@endif
 <label class="rm-author-search">검색어<span><select name="search_target" aria-label="검색 기준"><option value="content" @selected($rm_search_target === 'content')>기록 내용</option><option value="nickname" @selected($rm_search_target === 'nickname')>작성자 닉네임</option><option value="user_id" @selected($rm_search_target === 'user_id')>회원 아이디</option></select><input type="search" name="keyword" value="{{ $rm_keyword }}" maxlength="150" aria-label="검색어" placeholder="검색어 입력"></span></label>
@@ -51,11 +53,13 @@
 @if (($rm_popup ?? 'N') === 'Y')<input type="hidden" name="rm_popup" value="Y">@endif
 </form></div>
 
-<dialog class="ma-bulk-dialog" data-ma-bulk-dialog aria-label="선택 기록 설정"><header><h3>선택 기록 설정</h3><button type="button" data-ma-bulk-close>닫기</button></header><p data-ma-bulk-count></p><p>변경할 항목만 선택하세요. 나머지 설정은 유지됩니다.</p><form method="post" action="./" rx-autoform="false">@csrf
+<dialog class="ma-bulk-dialog" data-ma-bulk-dialog aria-label="선택 기록 설정"><header><h3>선택 기록 설정</h3><button type="button" data-ma-bulk-close aria-label="선택 기록 설정 닫기">×</button></header><p data-ma-bulk-count></p><p>변경할 항목만 선택하세요. 나머지 설정은 유지됩니다.</p><form method="post" action="./" rx-autoform="false">@csrf
 <input type="hidden" name="module" value="admin"><input type="hidden" name="act" value="procMap_archiveAdminBatchSettings"><input type="hidden" name="rm_popup" value="{{ $rm_popup }}"><input type="hidden" name="map_srl" value="{{ $rm_map->module_srl }}">
 <fieldset class="ma-bulk-picker" data-bulk-picker="style"><legend>핀 모양</legend><input type="hidden" name="batch_pin_style" value="keep"><div class="ma-bulk-choices" data-bulk-choices="style"></div></fieldset>
 <fieldset class="ma-bulk-picker" data-bulk-picker="color"><legend>핀 색상</legend><input type="hidden" name="batch_pin_color" value="keep"><div class="ma-bulk-choices" data-bulk-choices="color"></div></fieldset>
 <div class="ma-bulk-size"><label>핀 크기<select name="batch_pin_size"><option value="keep">변경 안 함</option><option value="">지도 기본값</option>@foreach (\Rhymix\Modules\Map_archive\Models\Config::markerSizes() as $size_key => $size_info)<option value="{{ $size_key }}" data-scale="{{ $size_info['scale'] }}">{{ $size_info['label'] }}</option>@endforeach</select></label>
-<div data-bulk-size-preview aria-label="선택 핀 크기 미리보기"></div></div><label class="ma-bulk-visibility">공개 범위<select name="batch_visibility"><option value="keep">변경 안 함</option><option value="public">전체 공개</option><option value="member">로그인 사용자 공개</option><option value="group">선택 그룹 공개</option><option value="admin">관리자 공개</option><option value="private">비공개</option></select></label>
+<div data-bulk-size-preview aria-label="선택 핀 크기 미리보기"></div></div><label class="ma-bulk-visibility">공개 범위<select name="batch_visibility"><option value="keep">변경 안 함</option><option value="public">전체 공개</option><option value="member">로그인 사용자 공개</option><option value="group">선택 그룹 공개</option><option value="private">비공개</option></select></label>
 <div data-ma-bulk-groups hidden>@foreach (\MemberModel::getGroups() as $group_key => $group_info)<label><input type="checkbox" name="batch_group_ids[]" value="{{ $group_key }}"> {{ $group_info->title }}</label>@endforeach</div>
 <footer><button type="submit" class="x_btn x_btn-primary">선택 기록에 적용</button></footer></form></dialog>
+
+

@@ -12,7 +12,7 @@
             dialog = document.createElement('dialog'); dialog.className = 'rm-manage-dialog'; dialog.setAttribute('aria-label',label);
             const header = document.createElement('div'); header.className = 'rm-manage-head';
             const title = document.createElement('h2'); title.textContent = label;
-            const button = document.createElement('button'); button.type = 'button'; button.textContent = '닫기'; button.setAttribute('aria-label',label + '창 닫기'); button.addEventListener('click', close);
+            const button = document.createElement('button'); button.type = 'button'; button.textContent = '×'; button.classList.add('rm-close-icon'); button.setAttribute('aria-label',label + '창 닫기'); button.addEventListener('click', close);
             const status = document.createElement('p'); status.className = 'rm-manage-state'; status.setAttribute('role','status'); status.textContent = settings ? '설정 화면을 불러오는 중입니다.' : '기록 목록을 불러오는 중입니다.';
             frame = document.createElement('iframe'); frame.title = '지도 아카이브'; frame.referrerPolicy = 'same-origin';
             const url = new URL(link.href, location.href); url.searchParams.set('rm_popup','Y');

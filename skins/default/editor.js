@@ -13,7 +13,7 @@
         const pickStatus = panel.querySelector('[data-rm-pick-status]');
         const pickSummary = panel.querySelector('[data-rm-pick-summary]');
         const pickDone = panel.querySelector('[data-rm-pick-done]');
-        let savedScroll = 0;
+        let savedScroll = 0;const editorScroll=panel.querySelector('.rm-editor-scroll')||panel;
         const mobile = () => window.recordingMapMobile?.phone() ?? innerWidth <= 600;
         const setPickStatus = text => { pickStatus.textContent = text; pickStatus.dataset.important = /확인할 수 없|못했습니다|초과|실패|허용|지원하지|찾을 수 없|다시 선택/.test(text) ? 'Y' : 'N'; if (pickSummary) pickSummary.textContent = text; };
         const groupBox = panel.querySelector('[data-rm-editor-groups]');
@@ -25,7 +25,7 @@
         let draft, picking = false, busy = false, loading = false, request, version = 0, opener;
         const setFeedback = (text, error = false) => { feedback.textContent = text; feedback.dataset.error = error ? 'Y' : 'N'; };
         const setPicking = value => {
-            if (mobile() && value && !picking) { savedScroll = panel.scrollTop; document.activeElement?.blur?.(); }
+            if (mobile() && value && !picking) { savedScroll = editorScroll.scrollTop; document.activeElement?.blur?.(); }
             if (!value) cancelLocation();
             picking = value;
             pickButton.setAttribute('aria-pressed', String(value));
@@ -34,7 +34,7 @@
             panel.classList.toggle('is-picking', value);
             root.classList.toggle('rm-location-picking', value);
             if (mobile()) {
-                panel.scrollTop = value ? 0 : savedScroll;
+                if(!value)editorScroll.scrollTop=savedScroll;
                 if (value) pickDone?.focus({preventScroll:true});
             }
             align();
@@ -160,7 +160,7 @@
                 if(field('media_public'))field('media_public').checked = row.media_public === 'Y';
                 window.recordingMapExtras.reset(form,data.photos || []);
                 window.recordingMapPins.sync(form,row.pin_style || '',row.pin_color || '',data.profile.pin_size || '',data.profile.pin_front===true);
-                window.recordingMapDateTime.sync(form, row.recorded_at || '');
+                window.recordingMapDateTime.sync(form, row.recorded_at || '',Boolean(id)&&!row.recorded_at);
                 const equipment = panel.querySelector('[data-rm-equipment]'); equipment.replaceChildren();
                 for (const [kind, title] of Object.entries({recorder:'레코더',microphone:'마이크',camera:'카메라',lens:'렌즈',other:'기타 장비'})) {
                     const items = data.equipment.filter(item => item.kind === kind);
@@ -276,8 +276,7 @@
                 const element=root.querySelector('.rm-canvas');
                 const offset={x:(canvas.left+canvas.width/2-(area.left+area.right)/2)*element.clientWidth/canvas.width,y:(canvas.top+canvas.height/2-(area.top+area.bottom)/2)*element.clientHeight/canvas.height};
                 adapter.focusPoint(position(),offset);
-                preview(false);form.dispatchEvent(new CustomEvent('recording-map-location'));
-                setPickStatus('사진의 GPS 위치입니다. 핀을 드래그하여 조정한 뒤 위치 선택을 완료해 주세요.');
+                preview(false);form.dispatchEvent(new CustomEvent('recording-map-location'));setPickStatus('사진의 GPS 위치입니다. 핀을 드래그하여 조정한 뒤 위치 선택을 완료해 주세요.');
             });
         });
         field('address').addEventListener('input', cancelLocation);
@@ -364,7 +363,7 @@
             } catch (error) { setFeedback(error.message || '삭제 결과를 확인하지 못했습니다. 목록을 새로 확인해 주세요.', true); }
             finally { busy = false; fields.disabled = false; panel.querySelector('[data-rm-close]').disabled = false; }
         });
-        const validateSimpleLocation=()=>{const simple=form.querySelector('[data-rm-simple-location]');if(!simple||simple.hidden||position())return true;simple.dispatchEvent(new Event('recording-map-location-required'));return false;};
+        const validateSimpleLocation=()=>{if(form.dataset.photoBatch==='Y')return true;const simple=form.querySelector('[data-rm-simple-location]');if(!simple||simple.hidden||position())return true;simple.dispatchEvent(new Event('recording-map-location-required'));return false;};
         form.addEventListener('click',event=>{const button=event.target.closest('button[type=submit]');if(button&&!validateSimpleLocation()){event.preventDefault();event.stopImmediatePropagation();}},true);
         form.addEventListener('submit',event=>{if(!validateSimpleLocation()){event.preventDefault();event.stopImmediatePropagation();}},true);
         form.addEventListener('submit', async event => {

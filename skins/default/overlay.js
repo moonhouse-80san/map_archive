@@ -1,5 +1,9 @@
 (() => {
     if(window.recordingMapOverlay)return;
+    const inputMode=keyboard=>{document.documentElement.dataset.rmKeyboardInput=keyboard?'Y':'N';};
+    inputMode(false);
+    document.addEventListener('pointerdown',()=>inputMode(false),true);
+    document.addEventListener('keydown',event=>{if(['Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(event.key)&&!event.altKey&&!event.ctrlKey&&!event.metaKey)inputMode(true);},true);
     const owners=new Set();let snapshot=null,guards=null,lastTouch=null;
     const active=()=>owners.size>0;
     const panelFor=target=>Array.from(owners).reverse().find(owner=>owner.panel.contains(target))?.panel;

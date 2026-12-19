@@ -17,8 +17,8 @@
         panel.addEventListener('click',event=>{if(event.target.closest('[data-rm-manage],button'))closeMenus();});
         const sheet=document.createElement('section');sheet.className='rm-mobile-sheet';sheet.hidden=true;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','기록 상세');
         const head=document.createElement('div');head.className='rm-mobile-sheet-head';
-        const close=make('닫기','기록 상세 닫기'),body=document.createElement('div');body.className='rm-mobile-sheet-body';
-        head.append(close);sheet.append(head,body);root.append(sheet);
+        const close=make('×','기록 상세 닫기'),body=document.createElement('div');body.className='rm-mobile-sheet-body';
+        close.classList.add('rm-close-icon');head.append(close);sheet.append(head,body);root.append(sheet);
         let content,position,opened=false,focusBefore;
         const fit=()=>requestAnimationFrame(()=>{
             if(sheet.hidden || !media.matches)return;

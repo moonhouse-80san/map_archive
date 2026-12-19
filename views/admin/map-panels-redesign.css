@@ -1,0 +1,59 @@
+.rm-admin.rm-panel-redesign .rm-form{max-width:none;display:block}
+.rm-admin.rm-panel-redesign .rmrd-card-heading{padding:16px 20px;border-bottom:1px solid var(--ds-border)}
+.rm-admin.rm-panel-redesign .rmrd-card-heading h2{font-size:14px;line-height:1.6;font-weight:700;margin:0;color:var(--ds-text)}
+.rm-admin.rm-panel-redesign .rmrd-card-body{padding:20px;min-width:0}
+.rm-admin.rm-panel-redesign .rmrd-section{margin-top:20px;padding-top:20px;border-top:1px solid var(--ds-border)}
+.rm-admin.rm-panel-redesign .rmrd-section:first-child{margin:0;padding:0;border:0}
+.rm-admin.rm-panel-redesign .rmrd-section h3,.rm-admin.rm-panel-redesign .rmrd-section-heading,.rm-admin.rm-panel-redesign .rmrd-preview-caption{font-size:14px;font-weight:700;margin:0 0 12px;color:var(--ds-text)}
+.rm-admin.rm-panel-redesign .rmrd-section-heading{margin-top:20px;padding-top:20px;border-top:1px solid var(--ds-border)}
+.rm-admin.rm-panel-redesign :is(.rmrd-card-footer,.ma-effects-save,.ma-banner-save){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;margin:0;border-top:1px solid var(--ds-border);font-size:12px;color:var(--ds-muted)}
+.rm-admin.rm-panel-redesign :is(.rmrd-card-footer,.ma-effects-save,.ma-banner-save)>.x_btn{margin-left:auto}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-grid>.rm-panel{padding:0;overflow:hidden}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option{border:0;min-height:44px;padding:8px 0;gap:12px}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option label{font-size:13px;color:var(--ds-text);gap:10px}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option select{height:38px;min-height:38px;border-radius:8px;font-size:14px;border-color:#cfd5de;min-width:80px}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option input[type=checkbox],.rm-admin.rm-panel-redesign.rmrd-banner label>input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:36px;height:20px;flex:none;margin:0;border:0;border-radius:10px;background:#8a93a3;cursor:pointer}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option input[type=checkbox]::after,.rm-admin.rm-panel-redesign.rmrd-banner label>input[type=checkbox]::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option input[type=checkbox]:checked,.rm-admin.rm-panel-redesign.rmrd-banner label>input[type=checkbox]:checked{background:var(--ds-primary)}
+.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option input[type=checkbox]:checked::after,.rm-admin.rm-panel-redesign.rmrd-banner label>input[type=checkbox]:checked::after{transform:translateX(16px)}
+.rm-admin.rm-panel-redesign .ma-airport-preview-picker{display:grid;gap:6px;margin:0 0 16px;font-size:12px}
+.rm-admin.rm-panel-redesign .ma-effects-preview{border:1px solid var(--ds-border);border-radius:10px;overflow:hidden}
+.rm-admin.rm-panel-redesign .ma-effects-preview-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.rm-admin.rm-panel-redesign .ma-effects-preview-tools p{font-size:12px;margin:0;color:var(--ds-muted)}
+.rm-admin.rm-panel-redesign.rmrd-map-view form{max-width:760px;padding:0;overflow:hidden}
+.rm-admin.rm-panel-redesign.rmrd-map-view .ma-map-view-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.rm-admin.rm-panel-redesign.rmrd-map-view .ma-map-view-fields label{font-size:12px;gap:6px;margin:0}
+.rm-admin.rm-panel-redesign.rmrd-map-view .rmrd-preview-caption{margin-top:20px}
+.rm-admin.rm-panel-redesign.rmrd-map-view .rm-actions{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.rm-admin.rm-panel-redesign.rmrd-map-view .ma-view-status{font-size:12px;line-height:1.6;color:var(--ds-muted);margin:10px 0 0}
+.rm-admin.rm-panel-redesign.rmrd-map-view .ma-view-map{border:1px solid var(--ds-border);border-radius:10px;overflow:hidden}
+.rm-admin.rm-panel-redesign .x_btn:disabled{opacity:.5;cursor:not-allowed}
+.rm-admin.rm-panel-redesign .ma-banner-settings{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.rm-admin.rm-panel-redesign .ma-banner-settings>form{padding:0;min-width:0;overflow:hidden}
+.rm-admin.rm-panel-redesign .ma-banner-tabs{display:flex;gap:0;margin:0;padding:0 20px;border:0;border-bottom:1px solid var(--ds-border);border-radius:0;background:#fff}
+.rm-admin.rm-panel-redesign .ma-banner-tabs [role=tab]{min-height:48px;margin:0;padding:12px 14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:#fff;color:var(--ds-muted);font:500 14px/1.5 system-ui,sans-serif;box-shadow:none}
+.rm-admin.rm-panel-redesign .ma-banner-tabs [aria-selected=true]{color:var(--ds-primary);border-bottom-color:var(--ds-primary);font-weight:700;background:#fff;box-shadow:none}
+.rm-admin.rm-panel-redesign [data-banner-panel]{padding:20px}
+.rm-admin.rm-panel-redesign .ma-banner-settings label{display:grid;gap:6px;font-size:12px;margin:0 0 16px;color:var(--ds-muted)}
+.rm-admin.rm-panel-redesign .ma-banner-settings label:has(>input[type=checkbox]){display:flex;align-items:center;gap:12px;min-height:36px;color:var(--ds-text);font-size:13px}
+.rm-admin.rm-panel-redesign .ma-banner-settings input[type=file]{height:auto;min-height:38px;padding:6px 10px;font-size:12px}
+.rm-admin.rm-panel-redesign .ma-banner-help{font-size:12px;line-height:1.6;margin:8px 0 16px;color:var(--ds-muted)}
+.rm-admin.rm-panel-redesign .ma-banner-advanced{padding:0;margin-top:20px;border:1px solid var(--ds-border);border-radius:10px;overflow:hidden}
+.rm-admin.rm-panel-redesign .ma-banner-advanced summary{padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ds-text)}
+.rm-admin.rm-panel-redesign .ma-banner-advanced[open] summary{border-bottom:1px solid var(--ds-border);background:var(--rmrd-soft);margin-bottom:16px}
+.rm-admin.rm-panel-redesign .ma-banner-advanced>label,.rm-admin.rm-panel-redesign .ma-banner-advanced>.ma-banner-help{margin-left:16px;margin-right:16px}
+.rm-admin.rm-panel-redesign .ma-settings-preview{position:sticky;top:20px;border:1px solid var(--ds-border);border-radius:14px;background:#fff;overflow:hidden;padding:0}
+.rm-admin.rm-panel-redesign .ma-settings-preview>summary{padding:16px 20px;border-bottom:1px solid var(--ds-border);font-size:14px;font-weight:700;background:#fff;color:var(--ds-text)}
+.rm-admin.rm-panel-redesign .ma-banner-preview{padding:20px;background:var(--rmrd-soft);border:0}
+.rm-admin.rm-panel-redesign .ma-list-options{gap:12px}
+.rm-admin.rm-panel-redesign .ma-participant-search{display:flex;gap:8px;min-width:0}
+.rm-admin.rm-panel-redesign .ma-participant-results{border-color:var(--ds-border);border-radius:8px}
+.rm-admin.rm-panel-redesign .ma-participant-results label>input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:16px;height:16px;accent-color:var(--ds-primary);border-radius:0}
+.rm-admin.rm-panel-redesign .ma-participant-results label>input[type=checkbox]::after{display:none}
+@media(max-width:1100px){.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-grid,.rm-admin.rm-panel-redesign .ma-banner-settings{grid-template-columns:minmax(0,1fr)}.rm-admin.rm-panel-redesign .ma-settings-preview{position:static}}
+@media(max-width:600px){.rm-admin.rm-panel-redesign .rmrd-card-heading,.rm-admin.rm-panel-redesign .rmrd-card-body,.rm-admin.rm-panel-redesign [data-banner-panel],.rm-admin.rm-panel-redesign .ma-banner-preview{padding:16px}.rm-admin.rm-panel-redesign .ma-list-options{grid-template-columns:1fr}.rm-admin.rm-panel-redesign .ma-effects-option{flex-wrap:wrap}.rm-admin.rm-panel-redesign .ma-map-view-fields{gap:12px}.rm-admin.rm-panel-redesign .rmrd-card-footer{align-items:flex-start}}
+@media(pointer:coarse){.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option select,.rm-admin.rm-panel-redesign .ma-banner-tabs [role=tab],.rm-admin.rm-panel-redesign .ma-banner-settings label:has(>input[type=checkbox]){min-height:44px}.rm-admin.rm-panel-redesign.ma-effects-settings .ma-effects-option>label:first-child{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.rm-admin.rm-panel-redesign input[type=checkbox]::after{transition:none!important}}
+.rm-admin.rm-panel-redesign .ma-banner-preview .ma-event-banner:not(:has(img)) .ma-banner-copy:empty::before{content:"행사 안내가 여기에 표시됩니다";display:block;padding:12px 0;font-size:13px;color:var(--ds-muted)}
+.rm-admin.rm-panel-redesign .ma-banner-preview::after{content:"지도 상단에 표시되는 모습입니다.";display:block;margin-top:14px;font-size:12px;color:var(--ds-muted);line-height:1.6}

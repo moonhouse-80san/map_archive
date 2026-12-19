@@ -5,8 +5,8 @@ const sections=[...panel.children],display=sections[0],pins=sections[1],fields=d
 panel.classList.add('rm-compact-display');
 const main=document.createElement('div');main.className='rm-display-main';panel.append(main);main.append(display,pins);
 const row=(title,nodes)=>{const wrap=document.createElement('div');wrap.className='rm-display-row';const label=document.createElement('strong');label.textContent=title;const body=document.createElement('div');body.className='rm-display-row-body';nodes.forEach(node=>body.append(node));wrap.append(label,body);return wrap;};
-const location=fields.querySelector('[name=latitude]').closest('.rm-config-coordinates'),height=fields.querySelector('[name=height]').closest('label'),sizes=fields.querySelector('[name=pin_size]').closest('.rm-config-coordinates');location.append(height);location.classList.add('rm-display-location');
-fields.replaceChildren(row('시작 위치 · 높이',[location]),row('표시 크기',[sizes]));
+const sizes=fields.querySelector('[name=pin_size]').closest('.rm-config-coordinates');
+fields.replaceChildren(row('표시 크기',[sizes]));
 const picker=pins.querySelector('[data-rm-pin-picker]'),designs=picker.querySelector('.rm-pin-styles'),colors=picker.querySelector('.rm-pin-colors'),result=picker.querySelector('.rm-pin-result');
 designs.querySelector('legend').hidden=true;colors.querySelector('legend').hidden=true;
 const hidden=[...picker.querySelectorAll(':scope>input')];picker.replaceChildren(...hidden,row('디자인',[designs]),row('색상',[colors]),result);result.style.display='none';

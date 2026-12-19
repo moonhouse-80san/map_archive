@@ -10,7 +10,7 @@ class Trash
 		$db = Repository::db();
 		if (StorageMigration::exists('map_archive_trash')) return;
 		$created = $db->createTable(dirname(__DIR__) . '/schemas/map_archive_trash.xml');
-		if (!$created->toBool()) throw new \RuntimeException('휴지통을 준비하지 못했습니다. (' . $created->getMessage() . ')');
+		if (!StorageMigration::exists('map_archive_trash')) throw new \RuntimeException('휴지통을 준비하지 못했습니다.');
 	}
 
 	/** Returns retained rows for one map. */

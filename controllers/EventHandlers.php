@@ -22,6 +22,7 @@ class EventHandlers extends Base
 			\Context::loadFile(['./modules/map_archive/views/admin/widget-form.js', 'body']);
 			return new \BaseObject();
 		}
+
 		if (\Context::get('act') !== 'dispFileAdminList' || (\Context::get('logged_info')->is_admin ?? 'N') !== 'Y') return new \BaseObject();
 		$files = \Context::get('file_list');
 		if (!is_array($files) || !$files) return new \BaseObject();

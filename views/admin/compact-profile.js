@@ -2,6 +2,22 @@
 	const init = () => document.querySelectorAll('.rm-compact-profile [data-rm-profile-form]').forEach(form => {
 		const field = name => form.elements.namedItem(name);
 		const profiles = JSON.parse(form.dataset.presets);
+		const preset = field('preset'), tabs = Array.from(form.querySelectorAll('[data-rm-preset]'));
+		const updateTabs = () => {
+			tabs.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.rmPreset === preset.value)));
+			form.querySelector('[data-rm-purpose-title]').textContent = profiles[preset.value].name + ' 용도 설정';
+		};
+		tabs.forEach(button => button.addEventListener('click', () => {
+			if (preset.value === button.dataset.rmPreset) return;
+			preset.value = button.dataset.rmPreset;
+			preset.dispatchEvent(new Event('change', {bubbles:true}));
+		}));
+		preset.addEventListener('change', updateTabs);
+		form.querySelector('.rmcp-preset-fallback').hidden = true;
+		updateTabs();
+		const defaultVisibility=field('default_visibility'),defaultGroups=form.querySelector('[data-default-visibility-groups]');
+		const syncDefaultGroups=()=>{defaultGroups.hidden=defaultVisibility.value!=='group';};
+		defaultVisibility.addEventListener('change',syncDefaultGroups);syncDefaultGroups();
 		const equipment = form.querySelector('.rmcp-equipment');
 		const pickers = [];
 		form.querySelectorAll('.rm-usage-design select').forEach((select, index) => {

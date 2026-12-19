@@ -7,9 +7,10 @@
 @load ('photo-log.js', 'body')
 @load ('compact-editor.css')
 @load ('compact-editor.js', 'body')
-<aside class="rm-editor rm-compact-editor" role="dialog" aria-label="기록 입력" aria-modal="false" hidden data-rm-editor data-endpoint="{{ getNotEncodedUrl('', 'mid', $rm_map->mid, 'act', 'dispMap_archiveEditorData') }}"@if ($rm_admin) data-move-maps="{{ json_encode(\Rhymix\Modules\Map_archive\Models\Repository::moveTargets($rm_map->module_srl), JSON_UNESCAPED_UNICODE) }}"@endif>
+@load ('entry-redesign.css')
+<aside class="rm-editor rm-compact-editor rm-entry-redesign" role="dialog" aria-label="기록 입력" aria-modal="false" hidden data-rm-editor data-endpoint="{{ getNotEncodedUrl('', 'mid', $rm_map->mid, 'act', 'dispMap_archiveEditorData') }}"@if ($rm_admin) data-move-maps="{{ json_encode(\Rhymix\Modules\Map_archive\Models\Repository::moveTargets($rm_map->module_srl), JSON_UNESCAPED_UNICODE) }}"@endif>
 <div class="rm-pick-bar"><div><strong>위치 선택</strong><p data-rm-pick-summary role="status"></p></div><div class="rm-pick-actions"><button type="button" data-rm-use-current aria-label="현재 위치 사용" title="현재 위치 사용"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button><button type="button" data-rm-pick-done>위치 선택 완료</button></div></div>
-<div class="rm-editor-head"><h2 data-rm-editor-title>기록 등록</h2><button type="button" data-rm-close aria-label="기록 입력창 닫기">닫기</button></div>
+<div class="rm-editor-head"><h2 data-rm-editor-title>기록 등록</h2><button type="button" data-rm-close class="rm-close-icon" aria-label="기록 입력창 닫기">×</button></div>
 @if (!$rm_admin)<p class="rm-editor-help">등록 후 수정과 삭제는 관리자만 할 수 있습니다. 비공개로 저장한 기록은 관리자에게만 표시됩니다.</p>@endif
 <p class="rm-editor-feedback" role="status" data-rm-editor-feedback></p>
 <form method="post" action="{{ getNotEncodedUrl('', 'mid', $rm_map->mid) }}" rx-autoform="false" data-rm-editor-form enctype="multipart/form-data">
@@ -17,8 +18,8 @@
 <input type="hidden" name="act" value="procMap_archiveEditorSave"><input type="hidden" name="map_srl" value="{{ $rm_map->module_srl }}"><input type="hidden" name="record_id"><input type="hidden" name="revision">
 <div class="rm-editor-scroll"><fieldset data-rm-editor-fields>
 @include ('profile-fields')
-<label><input name="title" maxlength="150" required aria-label="기록명" placeholder="기록명 *"></label>
-<label class="rm-tag-hint-field"><input name="text_tags" maxlength="40" aria-label="태그 (선택), 쉼표로 구분, 최대 3개, 각각 12자" placeholder="태그(선택) · 최대 3개 · 각 12자" title="쉼표로 구분하여 입력해 주세요. 최대 3개, 각각 12자"></label>
+<label><span class="rm-entry-caption">기록명 *</span><input name="title" maxlength="150" required aria-label="기록명" placeholder=""></label>
+<label class="rm-tag-hint-field"><span class="rm-entry-caption">태그 (선택)</span><input name="text_tags" maxlength="40" aria-label="태그 (선택), 쉼표로 구분, 최대 3개, 각각 12자" placeholder="최대 3개 / 각 12자" title="쉼표로 구분하여 입력해 주세요. 최대 3개, 각각 12자"></label>
 @include ('record-fields')
 <section class="rm-editor-location"><div class="rm-editor-location-head"><h3>기록 위치</h3><button type="button" data-rm-pick aria-pressed="false">지도에서 선택</button></div><p data-rm-pick-status>GPS를 입력하거나 지도에서 위치를 선택해 주세요.</p>
 <div class="rm-location-grid"><div class="rm-location-actions"><button type="button" data-rm-use-current aria-label="현재 위치 사용" title="현재 위치 사용"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>
@@ -45,3 +46,5 @@
 </fieldset></div>
 <div class="rm-editor-actions"><button type="button" data-rm-move hidden>다른 지도로 이동</button><button type="button" data-rm-delete hidden>삭제</button><button type="button" data-rm-cancel>취소</button><button type="submit" class="rm-editor-primary">저장</button></div>
 </form></aside>
+
+

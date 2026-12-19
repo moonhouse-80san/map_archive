@@ -67,10 +67,12 @@
     const openWindow = (source, title, preview = false, owner = null) => {
         stopAll(); returnFocus = document.activeElement;
         const panel = document.createElement('aside'); panel.className = 'rm-media-window'; panel.dataset.kind = source.type;
+        const opacityRoot = owner?.closest('.recording-map') || document.querySelector('.recording-map');
+        if (opacityRoot) for (const key of ['--rm-youtube-opacity','--rm-sound-opacity']) panel.style.setProperty(key,getComputedStyle(opacityRoot).getPropertyValue(key).trim());
         panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','false'); panel.setAttribute('aria-label',source.type === 'youtube' ? '유튜브 재생' : '음원 재생 확인');
         const head = document.createElement('div'); head.className = 'rm-media-window-head';
         const heading = document.createElement('h2'); heading.textContent = title || '음원 재생';
-        const close = document.createElement('button'); close.type = 'button'; close.textContent = '닫기'; close.setAttribute('aria-label','재생 창 닫기'); close.addEventListener('click',()=>closeFloating());
+        const close = document.createElement('button'); close.type = 'button'; close.textContent = '×'; close.classList.add('rm-close-icon'); close.setAttribute('aria-label','재생 창 닫기'); close.addEventListener('click',()=>closeFloating());
         head.append(heading,close); panel.append(head); document.body.append(panel); floating = panel;
         if (source.type === 'drive') {
             heading.hidden = true; close.textContent = '×'; close.title = '재생 창 닫기';

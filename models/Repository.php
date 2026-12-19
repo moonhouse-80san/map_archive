@@ -8,6 +8,12 @@ class Repository
 		return \Rhymix\Framework\DB::getInstance('master');
 	}
 
+	public static function moveTargets($current): array
+	{
+		$rows = array_filter(self::maps(), static fn($map) => (int)$map->module_srl !== (int)$current);
+		return array_values(array_map(static fn($map) => ['id' => (int)$map->module_srl, 'title' => $map->browser_title ?: $map->mid], $rows));
+	}
+
 	public static function maps(): array
 	{
 		return self::db()->query('SELECT module_srl, site_srl, mid, browser_title FROM modules WHERE module = ? ORDER BY module_srl', 'map_archive')->fetchAll(\PDO::FETCH_OBJ);
@@ -37,12 +43,6 @@ class Repository
 	public static function record(int $map, string $id, array $access = ['1=1', []]): ?object
 	{
 		return self::db()->query(\Rhymix\Modules\Map_archive\Models\StorageMigration::sql('SELECT * FROM map_archive_records WHERE module_srl = ? AND record_id = ? AND ') . $access[0], array_merge([$map, $id], $access[1]))->fetch(\PDO::FETCH_OBJ) ?: null;
-	}
-
-	public static function moveTargets($current): array
-	{
-		$rows = array_filter(self::maps(), static fn($map) => (int)$map->module_srl !== (int)$current);
-		return array_values(array_map(static fn($map) => ['id' => (int)$map->module_srl, 'title' => $map->browser_title ?: $map->mid], $rows));
 	}
 
 	public static function equipment(int $map): array

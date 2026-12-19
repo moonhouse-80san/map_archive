@@ -70,9 +70,11 @@
         const controller=new AbortController(),options={signal:controller.signal};
         const backdrop=document.createElement('div');backdrop.className='rm-photo-viewer';backdrop.setAttribute('role','dialog');backdrop.setAttribute('aria-modal','true');backdrop.setAttribute('aria-label',title+' 사진 확대');
         const panel=document.createElement('div');panel.className='rm-photo-viewer-panel';
+        const mapRoot=opener?.closest('.recording-map')||document.querySelector('.recording-map[data-provider]');
+        if(mapRoot){backdrop.dataset.rmMapPhoto='Y';const alpha=getComputedStyle(mapRoot).getPropertyValue('--rm-compact-opacity').trim();if(alpha)panel.style.setProperty('--rm-compact-opacity',alpha);}
         const head=document.createElement('div');head.className='rm-photo-viewer-head';
         const text=document.createElement('span');text.textContent=title;
-        const close=document.createElement('button');close.type='button';close.textContent='닫기';close.setAttribute('aria-label','확대 사진 닫기');close.addEventListener('click',closePhoto);
+        const close=document.createElement('button');close.type='button';close.textContent='×';close.classList.add('rm-close-icon');close.setAttribute('aria-label','확대 사진 닫기');close.addEventListener('click',closePhoto);
         const stage=document.createElement('div');stage.className='rm-photo-stage';
         const image=document.createElement('img');image.draggable=false;
         const status=document.createElement('p');status.className='rm-photo-status';status.setAttribute('role','status');stage.append(image,status);
@@ -250,17 +252,21 @@
             catch(error){if(states.get(box)===state && state.generation===generation){restore();status.textContent=error.message || '사진을 처리하지 못했습니다.';renderPhotos(box);}}
             finally{if(states.get(box)===state && state.generation===generation){state.busy=false;input.disabled=false;}}
         });
-        const camera=box.querySelector('[data-rm-photo-camera]');
-        if(camera)camera.addEventListener('change',()=>{
-            const file=camera.files[0];camera.value='';if(!file)return;
-            if(input.disabled){status.textContent='사진 처리가 끝난 뒤 다시 촬영해 주세요.';return;}
-            const transfer=new DataTransfer();transfer.items.add(file);input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
-        });
         form.addEventListener('submit',event=>{if(states.get(box).busy){event.preventDefault();event.stopImmediatePropagation();status.textContent='사진 최적화가 끝난 뒤 저장해 주세요.';}},true);
     };
     const mountAddress = box => {
         const form=box.closest('form'),input=form.elements.namedItem('address'),button=box.querySelector('[data-rm-address-search]'),results=box.querySelector('[data-rm-address-results]'),status=box.querySelector('[data-rm-address-status]');
         const latitude=form.elements.namedItem('latitude'),longitude=form.elements.namedItem('longitude');let sequence=0,timer=0,timeout=0;
+        if(form.closest('[data-rm-editor]')){
+            const popup=document.createElement('dialog');popup.className='rm-editor-option-dialog rm-address-dialog';popup.setAttribute('aria-label','주소 검색');
+            const head=document.createElement('div');head.className='rm-editor-option-head';const title=document.createElement('h2');title.textContent='주소 검색';const close=document.createElement('button');close.type='button';close.textContent='×';close.classList.add('rm-close-icon');close.setAttribute('aria-label','주소 검색 닫기');close.onclick=()=>popup.close();head.append(title,close);popup.append(head);form.append(popup);
+            let anchor=null,opener=null,wasHidden=false,disabled=[];
+            form.addEventListener('recording-map-open-address',()=>{if(popup.open)return;opener=document.activeElement;anchor=document.createComment('address');box.before(anchor);wasHidden=box.hidden;disabled=[...box.querySelectorAll('input,button')].map(e=>[e,e.disabled]);box.hidden=false;for(const [e]of disabled)e.disabled=false;popup.append(box);results.replaceChildren();status.textContent='';popup.showModal();input.focus();});
+            popup.addEventListener('close',()=>{if(anchor){anchor.replaceWith(box);anchor=null;box.hidden=wasHidden;for(const [e,value]of disabled)e.disabled=value;}opener?.focus({preventScroll:true});});
+            popup.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target===input){event.preventDefault();button.click();}});
+            form.addEventListener('recording-map-address-selected',()=>{if(popup.open)popup.close();});
+            form.addEventListener('recording-map-editor-closed',()=>{if(popup.open)popup.close();});
+        }
         const cancel=()=>{sequence++;clearTimeout(timer);clearTimeout(timeout);box.dataset.lookupPending='N';};
         input.addEventListener('input',()=>{cancel();results.replaceChildren();status.textContent='';});
         box.querySelector('[data-rm-address-clear]')?.addEventListener('click',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus({preventScroll:true});});
@@ -297,12 +303,18 @@
                 }
             }catch(error){button.disabled=false;if(current===sequence)status.textContent=error.message;}
         });
+        const camera=box.querySelector('[data-rm-photo-camera]');
+        if(camera)camera.addEventListener('change',()=>{
+            const file=camera.files[0];camera.value='';if(!file)return;
+            if(input.disabled){status.textContent='사진 처리가 끝난 뒤 다시 촬영해 주세요.';return;}
+            const transfer=new DataTransfer();transfer.items.add(file);input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+        });
     };
     const syncDisplayLabels=form=>{for(const [key,suffix] of [['environment','설명'],['notes','메모']]){const label=form.querySelector('[data-rm-display-label="'+key+'"]'),input=form.elements.namedItem('label_'+key);if(label&&input)label.textContent=(input.value.trim()||suffix)+' ('+suffix+')';}};
     const init = () => {
         document.querySelectorAll('[data-rm-photos]').forEach(mountPhotos);document.querySelectorAll('[data-rm-address]').forEach(mountAddress);
         document.querySelectorAll('[data-rm-profile-form]').forEach(form=>{syncDisplayLabels(form);for(const key of ['environment','notes'])form.elements.namedItem('label_'+key).addEventListener('input',()=>syncDisplayLabels(form));form.elements.namedItem('preset').addEventListener('change',()=>{const profile=JSON.parse(form.dataset.presets)[form.elements.namedItem('preset').value];for(const field of ['heading','date','environment','notes'])form.elements.namedItem('label_'+field).value=profile[field];form.querySelectorAll('[name="display_fields[]"]').forEach(input=>{input.checked=profile.fields?.[input.value]??(input.value==='equipment'?profile.equipment:input.value==='media'?profile.media:true);});form.elements.namedItem('use_equipment').checked=profile.equipment;form.elements.namedItem('use_media').checked=profile.media;form.querySelectorAll('[name="equipment_kinds[]"]').forEach(input=>{input.checked=Object.hasOwn(profile.kinds || {},input.value);});form.elements.namedItem('location_mode').value=profile.location_mode || 'gps';syncDisplayLabels(form);});});
     };
-    window.recordingMapExtras={optimize,reset,gallery,closePhoto,firstPhoto:form=>{const state=states.get(form.querySelector('[data-rm-photos]'));return state && !state.old.length ? originals.get(state.files[0]) || state.files[0] || null : null;}};window.addEventListener('pagehide',closePhoto);
+    window.recordingMapExtras={lookupAddress:(form,point)=>{const box=form.querySelector('[data-rm-address]');if(!box)return Promise.reject(new Error('주소 조회 설정을 확인해 주세요.'));return addressRequest(box,point);},optimize,reset,gallery,closePhoto,firstPhoto:form=>{const state=states.get(form.querySelector('[data-rm-photos]'));return state && !state.old.length ? originals.get(state.files[0]) || state.files[0] || null : null;}};window.addEventListener('pagehide',closePhoto);
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

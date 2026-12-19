@@ -23,24 +23,26 @@
                 const frame=popupContent.closest('.rm-kakao-popup,.gm-style-iw-c') || popupContent;
                 const box=frame.getBoundingClientRect();if(!box.width || !box.height)return;
                 const menu=root.querySelector('.rm-usage-filter'),participantsMenu=root.querySelector('.ma-participants:not([hidden])');
-                const left=Math.max(area.left+12,menu?.getBoundingClientRect().right+10 || 0,participantsMenu?.getBoundingClientRect().right+10 || 0);
-                const topControls=[...root.querySelectorAll('.rm-toolbar,.rm-map-type-control,.rm-fullscreen-control,.ma-event-banner')].filter(node=>node.getClientRects().length && getComputedStyle(node).visibility!=='hidden');
+                const searchPanel=matchMedia('(min-width:601px)').matches&&!root.querySelector('.rm-search-list')?.hidden?root.querySelector('.rm-search-results:not([hidden])'):null;
+                const left=Math.max(area.left+12,searchPanel?.getBoundingClientRect().right+10 || 0,menu?.getBoundingClientRect().right+10 || 0,participantsMenu?.getBoundingClientRect().right+10 || 0);
+                const topControls=[...root.querySelectorAll('.rm-toolbar,.rm-map-type-control,.rm-fullscreen-control,.ma-event-banner'),...(matchMedia('(max-width:600px)').matches?[...root.querySelectorAll('.rm-search.is-open')]:[])].filter(node=>node.getClientRects().length && getComputedStyle(node).visibility!=='hidden');
                 const top=Math.max(area.top+12,...topControls.map(node=>node.getBoundingClientRect().bottom+10));
-                const right=area.right-12,bottom=area.bottom-12;
+                const grouped=!!popupContent.querySelector('.rm-cluster-grid')&&matchMedia('(min-width:601px)').matches;const viewport=window.visualViewport;const viewTop=viewport?.offsetTop||0;const right=area.right-12,bottom=grouped?Math.min(area.bottom-8,viewTop+(viewport?.height||innerHeight)-8):area.bottom-12;const effectiveTop=grouped?Math.max(area.top+8,viewTop+8,...topControls.map(node=>node.getBoundingClientRect().bottom+6)):top;
+                if(grouped){const cardCount=popupContent.querySelectorAll('.rm-cluster-card').length;const columns=cardCount===4?2:Math.min(3,cardCount||3);popupContent.style.setProperty('--rm-group-columns',columns);const usable=Math.max(180,bottom-effectiveTop-54);popupContent.classList.add('rm-group-desktop');popupContent.style.width=Math.max(240,Math.min(columns===2?320:480,right-Math.max(area.left+8,viewport?.offsetLeft||0)-32))+'px';popupContent.style.setProperty('--rm-group-image',Math.max(24,Math.min(112,Math.floor((usable-110)/3)-68))+'px');}
                 popupContent.style.maxWidth=Math.max(80,right-left-36)+'px';
-                popupContent.style.maxHeight=Math.max(80,bottom-top-64)+'px';
+                popupContent.style.maxHeight=Math.max(80,bottom-effectiveTop-(grouped?54:64))+'px';
                 const updated=frame.getBoundingClientRect();
                 const dx=updated.left<left?left-updated.left:updated.right>right?right-updated.right:0;
-                const dy=updated.top<top?top-updated.top:updated.bottom>bottom?bottom-updated.bottom:0;
+                const dy=updated.top<effectiveTop?effectiveTop-updated.top:updated.bottom>bottom?bottom-updated.bottom:0;
                 if(Math.abs(dx)>.5 || Math.abs(dy)>.5){lastPopupPan=Date.now();adapter.panPopup?.(dx,dy);}
             });
-            map.addListener('idle',avoidControls);
-            let participants;
-            const usageFilter=window.recordingMapUsageFilter.create(root,()=>{detailSerial++;popup.close();window.recordingMapMedia.stopPopup();window.recordingMapExtras.closePhoto();markers.forEach(marker=>{marker.map=null;});markers=[];tags.clear();occluded.clear();participants?.refresh();update();});
+            map.addListener('idle',avoidControls);window.addEventListener('resize',avoidControls);window.addEventListener('scroll',avoidControls,{passive:true});window.visualViewport?.addEventListener('resize',avoidControls);
+            let participants,search;
+            const usageFilter=window.recordingMapUsageFilter.create(root,()=>{detailSerial++;popup.close();window.recordingMapMedia.stopPopup();window.recordingMapExtras.closePhoto();markers.forEach(marker=>{marker.map=null;});markers=[];tags.clear();occluded.clear();participants?.refresh();search?.refresh();update();});
             let effects = {saved:()=>{},motion:()=>{},refresh:()=>{}};
             try { effects = window.recordingMapEffects?.create(root, JSON.parse(root.dataset.rmEffects || '{}'), adapter) || effects; } catch (error) { console.error('map_archive effects',error); }
             window.recordingMapLocation(root, adapter);
-            window.recordingMapSearch?.(root, adapter);
+        window.recordingMapPlaceSearch?.(root, adapter);
             let markers = [], controller, timer, serial = 0, detailSerial = 0;
             popup.addListener('closeclick', () => { detailSerial++; window.recordingMapMedia.stopPopup(); window.recordingMapExtras.closePhoto(); });
             const fetchData = async (endpoint, values, signal) => {
@@ -62,8 +64,8 @@
                 popup.setContent(box);
                 popup.setPosition(anchor.position);
                 try {
-                    const params = Number(point.count) === 1 ? {record_id:point.record_id} : {south:point.south, north:point.north, west:point.west, east:point.east, page};
-                    if(Number(point.count)>1)params.usage_filter=usageFilter.value();
+                    const params = Number(point.count) === 1 ? {record_id:point.record_id} : {south:point.south, north:point.north, west:point.west, east:point.east, page, page_size:matchMedia('(min-width:601px)').matches?9:10};
+                    if(Number(point.count)>1){params.usage_filter=usageFilter.value();params.q=search?.value()||'';}
                     const data = await fetchData(root.dataset.detail, params);
                     if (version !== detailSerial) return;
                     box.replaceChildren();
@@ -126,17 +128,17 @@
                     });
                     }
                     if (!data.records.length) box.textContent = '열람할 수 있는 기록이 없습니다.';
-                    if (data.total > 10) {
+                    if (data.total > (data.page_size || 10)) {
                         const nav = document.createElement('div');
                         nav.className = 'rm-popup-nav';
                         for (const [label, next] of [['이전',data.page - 1],['다음',data.page + 1]]) {
                             const button = document.createElement('button');
                             button.type = 'button'; button.textContent = label;
-                            button.disabled = next < 1 || next > Math.ceil(data.total / 10);
+                            button.disabled = next < 1 || next > Math.ceil(data.total / (data.page_size || 10));
                             button.addEventListener('click', () => showDetails(point, anchor, next));
                             nav.append(button);
                         }
-                        box.append(nav);
+                        const pageLabel=document.createElement('span');pageLabel.textContent=data.page+' / '+Math.ceil(data.total/(data.page_size||10));nav.insertBefore(pageLabel,nav.lastChild);box.append(nav);
                     }
                     popup.open({map}); popup.refresh?.(); avoidControls(); box.querySelectorAll('img').forEach(image=>image.addEventListener('load',()=>{popup.refresh?.();avoidControls();},{once:true}));
                 } catch (error) { if (version === detailSerial) { box.textContent = '기록을 불러오지 못했습니다.'; popup.open({map}); popup.refresh?.(); } }
@@ -150,7 +152,7 @@
                 const version = ++serial;
                 try {
                     const sw = bounds.getSouthWest(), ne = bounds.getNorthEast();
-                    const data = await fetchData(root.dataset.endpoint, {usage_filter:usageFilter.value(),south:sw.lat().toFixed(8),north:ne.lat().toFixed(8),west:sw.lng().toFixed(8),east:ne.lng().toFixed(8),zoom:map.getZoom(),width:root.querySelector('.rm-canvas').clientWidth,height:root.querySelector('.rm-canvas').clientHeight}, controller.signal);
+                    const data = await fetchData(root.dataset.endpoint, {q:search?.value()||'',usage_filter:usageFilter.value(),south:sw.lat().toFixed(8),north:ne.lat().toFixed(8),west:sw.lng().toFixed(8),east:ne.lng().toFixed(8),zoom:map.getZoom(),width:root.querySelector('.rm-canvas').clientWidth,height:root.querySelector('.rm-canvas').clientHeight}, controller.signal);
                     if (version !== serial) return;
                     markers.forEach(marker => { marker.map = null; });
                     const tagRecords=[];
@@ -163,6 +165,7 @@
                         if (Number(point.count) === 1) options.content = window.recordingMapPins.marker(point.pin_style || root.dataset.pinStyle, point.pin_color || root.dataset.pinColor, point.pin_size || '', point.pin_thumbnail || '');
 
                         if(Number(point.count)===1)options.content=window.recordingMapPins.counted(options.content);
+                        if(search?.value())options.content?.classList.add('rm-search-match');
                         if (options.content) {
                             options.content.dataset.rmEffectRecord = point.record_id;
                             if (Number(point.count) > 1) options.content.dataset.rmEffectBounds = JSON.stringify({south:Number(point.south),north:Number(point.north),west:Number(point.west),east:Number(point.east)});
@@ -175,10 +178,11 @@
                                 options.content.getAnimations().forEach(animation => animation.cancel());
                                 options.content.animate([{translate:'0 0'},{translate:'0 -12px',offset:0.3},{translate:'0 0',offset:0.65},{translate:'0 -4px',offset:0.82},{translate:'0 0'}],{duration:440,easing:'ease-out'});
                             }
-                            showDetails(point, marker);
+                            search?.collapseMobile?.();if(Number(point.count)===1)search?.select(point);showDetails(point, marker);
                         });
                         return marker;
                     });
+                    search?.markers?.(tagRecords);
                     tags.refresh(tagRecords);
                     occluded.refresh(tagRecords);
                     message('');
@@ -188,13 +192,14 @@
             const editor = window.recordingMapEditor?.(root, adapter, {refresh:update, saved:rows=>effects.saved(rows), closeDetails:()=>{ detailSerial++; popup.close(); window.recordingMapMedia.stopPopup(); window.recordingMapExtras.closePhoto(); }});
             if(root.dataset.adminEditor==='Y')requestAnimationFrame(()=>editor?.open(root.dataset.adminRecordId || ''));
             participants=window.recordingMapParticipants?.create(root,adapter,row=>{const position={lat:Number(row.latitude),lng:Number(row.longitude)};map.setCenter(position);showDetails({count:1,record_id:row.record_id},{position});},()=>usageFilter.value());
-            manageActions.refresh = update;
+            search=window.recordingMapSearch?.create(root,adapter,{filter:()=>usageFilter.value(),changed:()=>{detailSerial++;popup.close();update();},close:()=>{detailSerial++;popup.close();window.recordingMapMedia.stopPopup();window.recordingMapExtras.closePhoto();},open:(row,anchor)=>showDetails({count:1,record_id:row.record_id},anchor)});
+            manageActions.refresh = ()=>{search?.refresh();update();};
             manageActions.beforeOpen = () => {editor?.close(false);detailSerial++;popup.close();window.recordingMapMedia.stopPopup();window.recordingMapExtras.closePhoto();};
             root.addEventListener('recording-map-pinchstart', () => {detailSerial++;popup.close();window.recordingMapMedia.stopPopup(); window.recordingMapExtras.closePhoto();controller?.abort();clearTimeout(timer);});
             root.addEventListener('recording-map-rider-follow-stop',()=>{clearTimeout(timer);timer=setTimeout(()=>{timer=0;update();},180);});
             map.addListener('idle', () => { effects.motion(false); if(root.dataset.maRiderFollowing==='Y'){if(!timer)timer=setTimeout(()=>{timer=0;update();},5000);}else{clearTimeout(timer);timer=setTimeout(()=>{timer=0;update();},180);} });
             map.addListener('zoom_changed', () => effects.motion(true));
-            map.addListener('dragstart', () => { effects.motion(true); detailSerial++; popup.close(); window.recordingMapMedia.stopPopup(); window.recordingMapExtras.closePhoto(); });
+            map.addListener('dragstart', () => { search?.interact?.();search?.collapseMobile?.();effects.motion(true); detailSerial++; popup.close(); window.recordingMapMedia.stopPopup(); window.recordingMapExtras.closePhoto(); });
             const focus={lat:Number(root.dataset.focusLat),lng:Number(root.dataset.focusLng)};
             if(root.dataset.focusRecord && root.dataset.focusLat!=='' && root.dataset.focusLng!=='' && Number.isFinite(focus.lat) && Number.isFinite(focus.lng)){
                 const openFocus=()=>showDetails({count:1,record_id:root.dataset.focusRecord},{position:focus});

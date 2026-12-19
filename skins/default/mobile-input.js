@@ -6,8 +6,9 @@
     };
     const editable = element => element?.matches?.('textarea,select,input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=file])');
     const reveal = (scroller, element, header = null) => {
-        if (!editable(element) || !scroller.contains(element)) return;
+        if (!scroller || !editable(element) || !scroller.contains(element)) return;
         const view=viewport();
+        if (!scroller) return;
         const rect = scroller===document.scrollingElement ? {top:view.top,bottom:view.top+view.height} : scroller.getBoundingClientRect(),head = header?.getBoundingClientRect().height || 0;
         const top = rect.top + head + 12,bottom = rect.bottom - 16;
         const label = element.closest('label'),candidate = label && label.getBoundingClientRect().height < bottom-top ? label : element;
@@ -34,10 +35,14 @@
             host.classList.toggle('is-selecting',picking);panel.classList.toggle('rm-mobile-expanded',!picking);
             if (picking) { release?.();release=null;delete root.dataset.rmInputMode; }
             else { root.dataset.rmInputMode='Y';release ||= window.recordingMapOverlay.acquire(panel); }
-            const view=viewport(),height=Math.max(120,view.height-16);
-            Object.assign(panel.style,{width:Math.max(0,view.width-16)+'px',left:view.left+8+'px',right:'auto',top:picking?'auto':view.top+8+'px',bottom:picking?Math.max(8,innerHeight-view.top-view.height+8)+'px':'auto',height:picking?'auto':height+'px',maxHeight:height+'px'});
+            const view=viewport(),bounds=(root.querySelector('.rm-canvas') || root).getBoundingClientRect();
+            const available=Math.max(0,view.height-16),minimum=Math.min(480,available);
+            const bottom=Math.min(view.top+view.height-8,Math.max(bounds.bottom-16,view.top+8+minimum));
+            const top=Math.max(view.top+8,Math.min(bounds.top+16,bottom-minimum));
+            const height=Math.max(0,bottom-top);
+            Object.assign(panel.style,{width:Math.max(0,view.width-16)+'px',left:view.left+8+'px',right:'auto',top:picking?'auto':top+'px',bottom:picking?Math.max(8,innerHeight-view.top-view.height+8)+'px':'auto',height:picking?'auto':height+'px',maxHeight:height+'px'});
             panel.style.setProperty('--rm-editor-room',Math.max(64,height-140)+'px');
-            if (!picking) reveal(panel,document.activeElement,panel.querySelector('.rm-editor-head'));
+            if (!picking) reveal(panel.querySelector('.rm-editor-scroll'),document.activeElement,panel.querySelector('.rm-editor-head'));
             return true;
         };
         const schedule = () => {
@@ -53,7 +58,7 @@
         const html=document.documentElement;
         const sync=()=>{
             const active=phone() && root.isConnected;html.classList.toggle('rm-map-mobile-page',active);root.classList.toggle('rm-mobile-surface',active);
-            if(active){const top=root.getBoundingClientRect().top+window.scrollY;root.style.setProperty('--rm-map-phone-height',Math.max(240,innerHeight-Math.max(0,top)-12)+'px');}
+            if(active && !editable(document.activeElement)){const top=root.getBoundingClientRect().top+window.scrollY;root.style.setProperty('--rm-map-phone-height',Math.max(240,innerHeight-Math.max(0,top)-12)+'px');}
         };
         const stop=event=>{
             if(!phone() || !root.isConnected || !html.classList.contains('rm-map-mobile-page'))return;

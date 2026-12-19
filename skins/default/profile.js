@@ -20,7 +20,7 @@
         const field=name=>form.elements.namedItem(name),profile=boxes.get(box);
         const equipment=field('record_use_equipment').checked,media=field('record_use_media').checked;
         const visible=profile.fields || {},title=field('title'),optional=profile.preset==='photo'||visible.title===false;
-        if(title){title.required=!optional;title.placeholder=optional?'기록명 (선택)':'';}
+        if(title){title.required=!optional;title.placeholder=optional?'기록명 (선택)':'기록명 *';}
         form.querySelectorAll('[data-rm-title-required]').forEach(item=>{item.hidden=optional;});
         form.querySelectorAll('[data-rm-required-note]').forEach(item=>{item.textContent=optional?'위치는 필수 입력입니다. 기록명은 비워도 저장할 수 있습니다.':'기록명과 위치는 필수 입력입니다.';});
 
@@ -58,7 +58,7 @@
             const current=make('현재위치','M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0',()=>form.querySelector('.rm-editor-location [data-rm-use-current]').click());
             const pick=make('지도에서 선택','M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',()=>form.querySelector('[data-rm-pick]').click());
             const status=document.createElement('p');status.className='rm-simple-location-status';status.setAttribute('role','status');
-            const alert=document.createElement('div');alert.className='rm-simple-location-alert';alert.setAttribute('role','alert');alert.hidden=true;alert.textContent='현재위치 또는 지도에서 선택 버튼으로 위치를 선택해 주세요.';simple.addEventListener('recording-map-location-required',()=>{simple.dataset.error='Y';alert.hidden=false;for(const button of [current,pick])button.setAttribute('aria-invalid','true');simple.scrollIntoView({block:'nearest'});current.focus({preventScroll:true});});actions.append(current,pick);simple.append(label,actions,alert,status);form.querySelector('[data-rm-address]').before(simple);
+            const alert=document.createElement('div');alert.className='rm-simple-location-alert';alert.setAttribute('role','alert');alert.hidden=true;alert.textContent='현재위치 또는 지도에서 선택 버튼으로 위치를 선택해 주세요.';simple.addEventListener('recording-map-location-required',()=>{simple.dataset.error='Y';alert.hidden=false;for(const button of [current,pick])button.setAttribute('aria-invalid','true');simple.scrollIntoView({block:'nearest'});current.focus({preventScroll:true});});const search=make('주소 검색','M21 21l-6-6M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',()=>form.dispatchEvent(new Event('recording-map-open-address')));actions.append(current,pick,search);simple.append(label,actions,alert,status);form.querySelector('[data-rm-address]').before(simple);
             const original=form.querySelector('[data-rm-pick]');const refresh=()=>{pick.setAttribute('aria-pressed',original.getAttribute('aria-pressed')||'false');const lat=Number(field('latitude').value),lng=Number(field('longitude').value);if(field('latitude').value&&field('longitude').value&&field('latitude').checkValidity()&&field('longitude').checkValidity()){delete simple.dataset.error;alert.hidden=true;for(const button of [current,pick])button.removeAttribute('aria-invalid');}status.textContent=field('latitude').value&&field('longitude').value&&Number.isFinite(lat)&&Number.isFinite(lng)?'선택한 위치가 지도 핀으로 표시됩니다.':'';};
             new MutationObserver(refresh).observe(original,{attributes:true,attributeFilter:['aria-pressed']});form.addEventListener('recording-map-location',refresh);form.addEventListener('recording-map-photo-position',refresh);form.addEventListener('recording-map-profile-updated',refresh);
         }

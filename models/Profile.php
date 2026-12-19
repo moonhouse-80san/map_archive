@@ -265,6 +265,16 @@ class Profile
 			$config->usage_filters=(array)($config->usage_filters ?? []);
 			$config->usage_filters[(string)$map]=['enabled'=>($vars->usage_filter_enabled ?? '')==='Y','items'=>array_values(array_unique($items))];
 		}
+		if (($vars->search_form ?? '')==='Y') {
+            $search=[];
+            foreach(['desktop'=>20,'mobile'=>10] as $key=>$maximum) {
+                $value=$vars->{'search_'.$key} ?? '';
+                if(!is_scalar($value) || !preg_match('/^[0-9]{1,2}$/D',(string)$value) || (int)$value<1 || (int)$value>$maximum) throw new \InvalidArgumentException('검색 표시 개수를 확인해 주세요.');
+                $search[$key]=(int)$value;
+            }
+            $search['enabled']=($vars->search_enabled ?? '')==='Y';$search['auto']=($vars->search_auto ?? '')==='Y';$search['follow']=($vars->search_follow ?? '')==='Y';
+            $config->record_search=(array)($config->record_search ?? []);$config->record_search[(string)$map]=$search;
+        }
 		if (isset($vars->default_visibility))
 		{
 			$visibility=(string)$vars->default_visibility;
@@ -278,7 +288,6 @@ class Profile
 		$config->profiles = (array)($config->profiles ?? []); $config->profiles[(string)$map] = $profile;
 		return \Rhymix\Modules\Map_archive\Models\Config::persist($config);
 	}
-
 	public static function saveRecordDefaults(int $map, object $vars): object
 	{
 		$visibility = (string)($vars->default_visibility ?? '');

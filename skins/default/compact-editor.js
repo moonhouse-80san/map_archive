@@ -2,7 +2,7 @@
     const mount = panel => {
         const form = panel.querySelector('form');
         const clearControls=[];
-        const splitNames={title:'기록명 *',text_tags:'태그(선택)',latitude:'위도 *',longitude:'경도 *'};
+        const splitNames={};
         for(const input of form.querySelectorAll('input:not([type]),input[type=text],input[type=url],input[type=number],input[type=date],textarea')){
             if(input.readOnly || input.closest('[data-rm-pin-picker]'))continue;
             const name=input.name,label=splitNames[name];
@@ -58,6 +58,7 @@
     const init = () => document.querySelectorAll('.rm-compact-editor').forEach(mount);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+
 
 
 

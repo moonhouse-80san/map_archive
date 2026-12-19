@@ -3,26 +3,22 @@ namespace Rhymix\Modules\Map_archive\Models;
 
 class Config
 {
-	public static function persist(object $config): object
-	{
-		$current = self::get();
-		if (self::canonical($current) === self::canonical($config)) return new \BaseObject();
-		return \ModuleController::getInstance()->insertModuleConfig('map_archive', $config);
-	}
+    public static function persist(object $config): object
+    {
+        $current=self::get();
+        if (self::canonical($current)===self::canonical($config)) return new \BaseObject();
+        return \ModuleController::getInstance()->insertModuleConfig('map_archive',$config);
+    }
 
-	private static function canonical($value): string
-	{
-		$normalize = static function ($item) use (&$normalize) {
-			if (is_object($item)) $item = (array)$item;
-			if (is_array($item))
-			{
-				if ($item && array_keys($item) !== range(0, count($item) - 1)) ksort($item);
-				foreach ($item as $key => $child) $item[$key] = $normalize($child);
-			}
-			return $item;
-		};
-		return serialize($normalize($value));
-	}
+    private static function canonical($value): string
+    {
+        $normalize=static function($item) use (&$normalize) {
+            if (is_object($item)) $item=(array)$item;
+            if (is_array($item)) { if ($item && array_keys($item) !== range(0, count($item) - 1)) ksort($item); foreach($item as $key=>$child)$item[$key]=$normalize($child); }
+            return $item;
+        };
+        return serialize($normalize($value));
+    }
 
 	public static function markerSizes(): array
 	{
@@ -34,9 +30,20 @@ class Config
 	{
 		return (float)(self::markerSizes()[$size]['scale'] ?? 1);
 	}
+	public static function opacityDefaults(): array
+	{
+		return ['popup_compact_opacity'=>50,'popup_detail_opacity'=>55,'youtube_opacity'=>40,'sound_opacity'=>55];
+	}
+
+	public static function opacity($value): int
+	{
+		if ((!is_int($value) && !is_string($value)) || !preg_match('/^(?:[0-9]{1,2}|100)$/D', (string)$value)) throw new \InvalidArgumentException('팝업 불투명도는 0~100 사이의 정수로 입력해 주세요.');
+		return (int)$value;
+	}
+
 	public static function get(): object
 	{
-		return (object)array_merge(['freesound_api_key'=>'','kakao_route_enabled'=>'N','kakao_route_key'=>'','kakao_route_modes'=>['car','trn','wlk','bik'],'driving_enabled'=>'N', 'driving_secret'=>'', 'naver_address_enabled'=>'N', 'naver_search_enabled'=>'N', 'naver_search_id'=>'', 'naver_search_secret'=>'', 'kakao_search_enabled'=>'N', 'google_search_enabled'=>'N', 'google_address_enabled'=>'N', 'naver_gray_style'=>'', 'naver_dark_style'=>'', 'naver_client_id'=>'', 'naver_zoom'=>10, 'naver_daily_limit'=>190000, 'naver_monthly_limit'=>5890000, 'pin_size' => 'normal', 'cluster_size' => 'normal', 'pin_style' => 'original', 'pin_color' => 'coral', 'provider' => 'google', 'kakao_key' => '', 'kakao_level' => 12, 'kakao_daily_limit'=>300000, 'kakao_monthly_limit'=>3000000, 'google_daily_limit' => 300, 'google_monthly_limit' => 10000, 'api_key' => '', 'map_id' => '', 'latitude' => 36.4, 'longitude' => 127.8, 'zoom' => 7, 'height' => 760], (array)\ModuleModel::getModuleConfig('map_archive'));
+		return (object)array_merge(self::opacityDefaults(), ['freesound_api_key'=>'','kakao_route_enabled'=>'N','kakao_route_key'=>'','kakao_route_modes'=>['car','trn','wlk','bik'],'driving_enabled'=>'N', 'driving_secret'=>'', 'naver_address_enabled'=>'N', 'naver_search_enabled'=>'N','naver_search_id'=>'','naver_search_secret'=>'','kakao_search_enabled'=>'N','google_search_enabled'=>'N', 'google_address_enabled'=>'N', 'naver_gray_style'=>'', 'naver_dark_style'=>'', 'naver_client_id'=>'', 'naver_zoom'=>10, 'naver_daily_limit'=>190000, 'naver_monthly_limit'=>5890000, 'pin_size' => 'normal', 'cluster_size' => 'normal', 'pin_style' => 'original', 'pin_color' => 'coral', 'provider' => 'google', 'kakao_key' => '', 'kakao_level' => 12, 'kakao_daily_limit'=>300000, 'kakao_monthly_limit'=>3000000, 'google_daily_limit' => 300, 'google_monthly_limit' => 10000, 'api_key' => '', 'map_id' => '', 'latitude' => 36.4, 'longitude' => 127.8, 'zoom' => 7, 'height' => 760], (array)\ModuleModel::getModuleConfig('map_archive'));
 	}
 
 	public static function limit($value): int
@@ -151,6 +158,7 @@ class Config
 		if(!preg_match('/^[A-Za-z0-9_-]{0,100}$/D',$data->naver_client_id) || ($data->provider==='naver' && $data->naver_client_id==='')) throw new \InvalidArgumentException('네이버 지도 Client ID를 확인해 주세요.');
 		if($data->naver_daily_limit>190000 || $data->naver_monthly_limit>5890000) throw new \InvalidArgumentException('무료 이용 보호를 위해 네이버 한도는 하루 190,000회, 월 5,890,000회 이하로 설정해 주세요.');
 		if ($data->kakao_daily_limit>300000 || $data->kakao_monthly_limit>3000000) throw new \InvalidArgumentException('카카오맵 보호 한도는 하루 300,000회, 월 3,000,000회 이하로 설정해 주세요.');
+		foreach (self::opacityDefaults() as $key=>$default) $data->$key=self::opacity($vars->$key ?? $current->$key);
 		$data = (object)array_merge((array)$current, (array)$data);
 		$data=MapView::freeze($data);
 		$data->map_providers = (array)($current->map_providers ?? []);

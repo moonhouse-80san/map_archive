@@ -4,6 +4,8 @@
 @load ('../../skins/default/pins.css')
 @load ('../../skins/default/pins.js', 'body')
 @load ('admin.css')
+@load ('range-control.css')
+@load ('range-control.js', 'body')
 @load ('admin.js', 'body')
 @load ('console.css')
 @load ('console.js', 'body')

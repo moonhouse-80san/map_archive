@@ -54,7 +54,7 @@
         const draftMarker = options => {
             const image = document.createElement('img'); image.src = draftImage(options.label); image.width = 100; image.height = 66; image.alt = options.label || '선택위치'; image.draggable = false; image.style.display = 'block';
             const {label, ...markerOptions} = options;
-            const pin = new AdvancedMarkerElement({...markerOptions, content:image, gmpDraggable:true, zIndex:100});
+            const pin = new AdvancedMarkerElement({...markerOptions, content:image, gmpDraggable:true, zIndex:100000});
             return {setLabel:label=>{image.src=draftImage(label);image.alt=label;pin.title=label+' 핀, 드래그하여 이동';},set map(value){pin.map = value;}, addListener:(name,callback)=>pin.addListener(name,()=>{
                 const position = pin.position;
                 callback({latLng:{lat:()=>Number(typeof position.lat === 'function' ? position.lat() : position.lat),lng:()=>Number(typeof position.lng === 'function' ? position.lng() : position.lng)}});
@@ -118,7 +118,7 @@
         const closeListeners=[];
         const frame=document.createElement('div'); frame.className='rm-kakao-popup';frame.style.visibility='hidden';
         for (const name of ['wheel','mousedown','mouseup','click','dblclick','pointerdown','pointerup','touchstart','touchmove','touchend','contextmenu','keydown']) frame.addEventListener(name,event=>{sdk.event.preventMap();event.stopPropagation();},{passive:true});
-        const close=document.createElement('button'); close.type='button'; close.className='rm-kakao-close'; close.textContent='닫기'; close.setAttribute('aria-label','기록 팝업 닫기');
+        const close=document.createElement('button'); close.type='button'; close.className='rm-kakao-close'; close.textContent='×';close.classList.add('rm-close-icon'); close.setAttribute('aria-label','기록 팝업 닫기');
         const body=document.createElement('div');frame.append(close,body);overlay.setContent(frame);
         let opened=false, queued=0, entrance=null;
         const hide=()=>{opened=false;entrance?.cancel();entrance=null;frame.style.visibility='hidden';cancelAnimationFrame(queued);queued=0;overlay.setMap(null);};
@@ -136,8 +136,7 @@
             const padding=(parseFloat(getComputedStyle(frame).paddingTop)+parseFloat(getComputedStyle(frame).paddingBottom)+2)*scale;
             const content=body.querySelector('.rm-map-popup');
             if(content){content.style.maxHeight=Math.max(48,Math.min(360,(bounds.bottom-bounds.top-padding)/scale))+'px';content.style.maxWidth=Math.max(80,(bounds.right-bounds.left-padding)/scale)+'px';}
-            overlay.setContent(frame);
-            if(frame.parentElement)frame.parentElement.style.pointerEvents='none';
+            // Keep the existing overlay DOM mounted while positioning; remounting can cancel pointer clicks.
             frame.style.pointerEvents='auto';
             const box=frame.getBoundingClientRect(),w=box.width,h=box.height;
             const px=box.left+w/2,py=box.bottom+parseFloat(getComputedStyle(frame).marginBottom)*scale;
@@ -153,7 +152,7 @@
                 if(!best || score<best.score)best={direction,left,top,score};
             }
             frame.style.translate=((best.left-box.left)/scale)+'px '+((best.top-box.top)/scale)+'px';frame.dataset.placement=best.direction;frame.dispatchEvent(new Event('recording-map-popup-position'));
-            if(frame.style.visibility==='hidden' || frame.style.opacity==='0'){frame.style.visibility='visible';frame.style.opacity='1';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)entrance=frame.animate([{opacity:0},{opacity:1}],{duration:130,easing:'ease-out'});}
+            if(frame.style.visibility==='hidden'){frame.style.visibility='visible';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)entrance=frame.animate([{opacity:0},{opacity:1}],{duration:130,easing:'ease-out'});}
         };
         const schedule=()=>{if(opened && !queued)queued=requestAnimationFrame(()=>{queued=0;refresh();});};
         const observer=new ResizeObserver(schedule);observer.observe(frame);observer.observe(canvas);
@@ -164,7 +163,7 @@
         const popup={
             setContent:content=>{body.replaceChildren(content);schedule();},
             setPosition:position=>{overlay.setPosition(coordinates(position));schedule();},
-            open:()=>{opened=true;frame.style.visibility='hidden';frame.style.opacity='0';overlay.setMap(original);requestAnimationFrame(()=>{refresh();schedule();});},
+            open:()=>{opened=true;frame.style.visibility='hidden';overlay.setMap(original);refresh();schedule();},
             close:hide,
             refresh,
             addListener:(name,callback)=>{if(name==='closeclick')closeListeners.push(callback);}
@@ -179,7 +178,7 @@
         const draftMarker = options => {
             const imageFor = label => new sdk.MarkerImage(draftImage(label),new sdk.Size(100,66),{offset:new sdk.Point(50,66),alt:(label || '선택위치')+' 핀, 드래그하여 이동'});
             const image = imageFor(options.label);
-            const pin = new sdk.Marker({map:original,position:coordinates(options.position),image,draggable:true,title:options.title,zIndex:100});
+            const pin = new sdk.Marker({map:original,position:coordinates(options.position),image,draggable:true,title:options.title,zIndex:100000});
             return {setLabel:label=>{pin.setImage(imageFor(label));pin.setTitle(label+' 핀, 드래그하여 이동');},set map(value){pin.setMap(value?original:null);},addListener:(name,callback)=>sdk.event.addListener(pin,name,()=>callback({latLng:plain(pin.getPosition())}))};
         };
         const currentMarker = options => {
@@ -250,12 +249,12 @@
             managed.add(marker);
             return {set zIndex(value){marker.setZIndex(value);},position:options.position,set map(value){marker.setMap(value?native:null);if(value)managed.add(marker);else managed.delete(marker);},setLabel:label=>{if(content)content.src=draftImage(label);},addListener:(name,fn)=>name==='click'?button.addEventListener('click',fn):sdk.Event.addListener(marker,name,()=>fn({latLng:marker.getPosition()}))};
         };
-        const frame=document.createElement('div');frame.className='rm-kakao-popup';const close=document.createElement('button');close.type='button';close.className='rm-kakao-close';close.textContent='닫기';close.setAttribute('aria-label','기록 팝업 닫기');frame.append(close);
+        const frame=document.createElement('div');frame.className='rm-kakao-popup';const close=document.createElement('button');close.type='button';close.className='rm-kakao-close';close.textContent='×';close.classList.add('rm-close-icon');close.setAttribute('aria-label','기록 팝업 닫기');frame.append(close);
         const info=new sdk.InfoWindow({content:frame,borderWidth:0,backgroundColor:'transparent',disableAnchor:true,pixelOffset:new sdk.Point(0,-28),maxWidth:360});const listeners=[];
         close.onclick=()=>{info.close();listeners.forEach(fn=>fn());};
         const popup={setContent:content=>{frame.replaceChildren(close,content);},setPosition:p=>info.setPosition(coord(p)),open:()=>info.open(native,info.getPosition()),close:()=>info.close(),refresh:()=>{},addListener:(name,fn)=>{if(name==='closeclick')listeners.push(fn);}};
         setupSwitch();
-        return {map,popup,drawDriving:path=>{drivingLine?.setMap(null);drivingLine=path?new sdk.Polyline({map:native,path:path.map(p=>coord({lat:p[1],lng:p[0]})),strokeColor:'#2676ed',strokeWeight:6,strokeOpacity:.9}):null;},panPopup:(dx,dy)=>{const projection=native.getProjection(),center=projection.fromCoordToOffset(native.getCenter());native.panTo(projection.fromOffsetToCoord(new sdk.Point(center.x-dx,center.y-dy)));},followPoint:(p,offset)=>{const projection=native.getProjection(),pixel=projection.fromCoordToOffset(coord(p));native.setCenter(projection.fromOffsetToCoord(new sdk.Point(pixel.x,pixel.y-offset)));},minZoom:6,maxZoom:20,pixelAt:p=>{const projection=native.getProjection(),point=projection.fromCoordToOffset(coord(p)),center=projection.fromCoordToOffset(native.getCenter());return {x:point.x-center.x+canvas.clientWidth/2,y:point.y-center.y+canvas.clientHeight/2};},pointAt:(x,y)=>{const projection=native.getProjection(),center=projection.fromCoordToOffset(native.getCenter());return projection.fromOffsetToCoord(new sdk.Point(center.x+x-canvas.clientWidth/2,center.y+y-canvas.clientHeight/2));},focusPoint:(p,offset)=>{native.setCenter(coord(p));native.panBy(new sdk.Point(offset.x,offset.y));},marker:options=>createMarker(options),draftMarker:options=>{const img=document.createElement('img');img.src=draftImage(options.label);img.width=100;img.height=66;return createMarker(options,true,img);},currentMarker:options=>{const img=document.createElement('img');img.src=locationImage;img.width=40;img.height=56;return createMarker(options,false,img);}};
+        return {map,popup,drawDriving:path=>{drivingLine?.setMap(null);drivingLine=path?new sdk.Polyline({map:native,path:path.map(p=>coord({lat:p[1],lng:p[0]})),strokeColor:'#2676ed',strokeWeight:6,strokeOpacity:.9}):null;},panPopup:(dx,dy)=>{const projection=native.getProjection(),center=projection.fromCoordToOffset(native.getCenter());native.panTo(projection.fromOffsetToCoord(new sdk.Point(center.x-dx,center.y-dy)));},followPoint:(p,offset)=>{const projection=native.getProjection(),pixel=projection.fromCoordToOffset(coord(p));native.setCenter(projection.fromOffsetToCoord(new sdk.Point(pixel.x,pixel.y-offset)));},minZoom:6,maxZoom:20,pixelAt:p=>{const projection=native.getProjection(),point=projection.fromCoordToOffset(coord(p)),center=projection.fromCoordToOffset(native.getCenter());return {x:point.x-center.x+canvas.clientWidth/2,y:point.y-center.y+canvas.clientHeight/2};},pointAt:(x,y)=>{const projection=native.getProjection(),center=projection.fromCoordToOffset(native.getCenter());return projection.fromOffsetToCoord(new sdk.Point(center.x+x-canvas.clientWidth/2,center.y+y-canvas.clientHeight/2));},focusPoint:(p,offset)=>{native.setCenter(coord(p));native.panBy(new sdk.Point(offset.x,offset.y));},marker:options=>createMarker(options),draftMarker:options=>{const img=document.createElement('img');img.src=draftImage(options.label);img.width=100;img.height=66;return createMarker({...options,zIndex:100000},true,img);},currentMarker:options=>{const img=document.createElement('img');img.src=locationImage;img.width=40;img.height=56;return createMarker(options,false,img);}};
     };
 
     window.recordingMapProviders={ready:provider=>pending[provider],create:async root=>{

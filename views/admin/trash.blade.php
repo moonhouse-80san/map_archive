@@ -1,6 +1,8 @@
 @include ('header')
+@load ('admin-redesign.css')
+@load ('list-redesign.css')
 @load ('trash.js', 'body')
-<div class="rm-admin rmv rmv-trash"><div class="rmv-breadcrumb">모듈 관리 <span>›</span> 휴지통</div><div class="rmv-pagehead"><div><h2>휴지통</h2><p>삭제한 기록을 확인하고 필요한 기록을 복원합니다.</p></div><div class="rmv-pageactions"></div></div><section class="rm-panel">
+<div class="rm-admin rmv rmv-trash rm-admin-redesign rm-list-redesign"><div class="rmv-breadcrumb">모듈 관리 <span>›</span> 휴지통</div><div class="rmv-pagehead"><div><h2>휴지통</h2><p>삭제한 기록을 확인하고 필요한 기록을 복원합니다.</p></div><div class="rmv-pageactions"></div></div><section class="rm-panel">
 <div class="rm-panel-heading rmv-trash-count"><h2>삭제한 기록</h2><span class="rm-count">총 {{ number_format($rm_trash_count) }}건</span></div>
 <p class="rm-notice">삭제한 기록과 첨부 사진은 자동으로 삭제되지 않습니다. 수동으로 휴지통을 비우기 전까지 보관되며, 복구하면 원래 지도에 다시 표시됩니다.</p>
 @if ($rm_trash_count)
@@ -41,3 +43,4 @@
 </form></details>
 @endif
 </section></div>
+

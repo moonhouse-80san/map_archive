@@ -1,0 +1,28 @@
+.rm-admin.rm-list-redesign #rmv-equipment-dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--ds-border);border-radius:14px;background:#fff;box-shadow:0 16px 60px #17212f33}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog::backdrop{background:#17212f55}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rmv-dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#fff}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rmv-dialog-head h2{font-size:16px;color:var(--ds-text)}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-close{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;min-height:32px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;color:#3b4452;font:400 24px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-close:focus:not(:focus-visible){outline:none}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rmv-dialog-body{padding:20px}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rmv-equipment-form{display:grid;gap:16px;max-width:none}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog label{font-size:12px;color:var(--ds-muted);margin:0;gap:6px}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-model-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog textarea{box-sizing:border-box;width:100%;min-height:76px;height:76px;resize:vertical}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog label:has(>input[name=active]){display:flex;align-items:center;gap:10px;min-height:30px;color:var(--ds-text);font-size:13px}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog input[name=active]{appearance:none;-webkit-appearance:none;position:relative;width:36px;height:20px;flex:none;margin:0;border:0;border-radius:10px;background:#8a93a3;cursor:pointer}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog input[name=active]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog input[name=active]:checked{background:var(--ds-primary)}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog input[name=active]:checked::after{transform:translateX(16px)}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rmv-save-actions{padding-top:16px;gap:8px}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-secondary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--ds-border)}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-secondary form{margin:0}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-secondary .x_btn-danger{background:#fff;color:#b42318;border-color:#edc9c5}
+@media(max-width:480px){.rm-admin.rm-list-redesign #rmv-equipment-dialog .rmv-dialog-head,.rm-admin.rm-list-redesign #rmv-equipment-dialog .rmv-dialog-body{padding:16px}}
+@media(max-width:360px){.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-model-row{grid-template-columns:1fr}}
+@media(pointer:coarse){.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-close{width:44px;height:44px;min-height:44px}.rm-admin.rm-list-redesign #rmv-equipment-dialog label:has(>input[name=active]){min-height:44px}}
+@media(prefers-reduced-motion:reduce){.rm-admin.rm-list-redesign #rmv-equipment-dialog input[name=active]::after{transition:none}}
+
+.rm-admin.rm-list-redesign #rmv-equipment-dialog:focus{outline:none}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-close{line-height:0;vertical-align:middle}
+.rm-admin.rm-list-redesign #rmv-equipment-dialog .rm-equipment-close svg{display:block;flex:none;width:24px;height:24px;margin:0;pointer-events:none}

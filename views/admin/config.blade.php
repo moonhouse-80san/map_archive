@@ -1,7 +1,11 @@
 @include ('header')
 @load ('compact-display.css')
+@load ('opacity-settings.css')
+@load ('opacity-settings.js', 'body')
 @load ('compact-display.js', 'body')
-<div class="rm-admin rm-console-config rmv rmv-config">
+@load ('admin-redesign.css')
+@load ('admin-redesign.js', 'body')
+<div class="rm-admin rm-console-config rmv rmv-config rm-admin-redesign">
 <div class="rmv-breadcrumb">모듈 관리 <span>›</span> 지도 설정</div><div class="rmv-pagehead"><div><h2>지도 설정</h2><p>API 연결과 사용 한도, 기본 화면 표시를 관리합니다. 지도별 제공자는 지도 관리에서 선택합니다.</p></div><div class="rmv-pageactions"><a class="x_btn" href="{{ getUrl('', 'module', 'admin', 'act', 'dispMap_archiveAdminFileProtection') }}">사진 보호</a><button type="submit" form="rmv-config-form" class="x_btn x_btn-primary">설정 저장</button></div></div>
 <form method="post" action="./" rx-autoform="false" id="rmv-config-form" class="rm-form rm-config-form" data-rm-provider-settings>
 @csrf
@@ -74,7 +78,12 @@
 </select></label><label>그룹 숫자 원 크기<select name="cluster_size" data-rm-size-preview="cluster">
 @foreach (\Rhymix\Modules\Map_archive\Models\Config::markerSizes() as $size_key => $size_option)<option value="{{ $size_key }}" @selected($rm_config->cluster_size === $size_key)>{{ $size_option['label'] }}</option>@endforeach
 </select></label></div><p class="rm-form-note">현재 크기가 기본값입니다. 핀은 19.2 × 26.4px, 그룹 원은 21px 기준이며 각각 60%부터 300%까지 20% 간격으로 선택할 수 있습니다. 모든 기록 지도에 적용됩니다.</p>
-</div></section>
+</div><div class="rm-opacity-settings" data-rm-opacity-settings><h3>팝업 불투명도</h3><p class="rm-form-note">값이 높을수록 진하게 표시됩니다. 모든 지도의 라이트 모드와 다크 모드에 공통 적용됩니다.</p>
+<div class="rm-opacity-grid">
+@foreach (['popup_compact_opacity'=>'핀 간단보기','popup_detail_opacity'=>'핀 자세히 보기','youtube_opacity'=>'유튜브 재생 프레임','sound_opacity'=>'사운드 재생창'] as $opacity_key=>$opacity_label)
+<div class="rm-opacity-row" data-rm-opacity-row><label for="rm-{{ $opacity_key }}">{{ $opacity_label }}</label><input type="range" min="0" max="100" step="1" value="{{ $rm_config->$opacity_key }}" aria-label="{{ $opacity_label }} 불투명도" data-rm-opacity-range><div class="rm-opacity-number"><input id="rm-{{ $opacity_key }}" type="number" name="{{ $opacity_key }}" min="0" max="100" step="1" required value="{{ $rm_config->$opacity_key }}" data-rm-opacity-number data-default="{{ \Rhymix\Modules\Map_archive\Models\Config::opacityDefaults()[$opacity_key] }}"><span>%</span></div></div>
+@endforeach
+</div><p class="rm-form-note">유튜브는 프레임 배경에, 사운드는 버튼과 글자를 포함한 재생창 전체에 적용됩니다. 0%에서는 해당 배경 또는 재생창이 보이지 않습니다.</p><div class="rm-opacity-footer"><button type="button" class="x_btn" data-rm-opacity-reset>기본값 복원</button><span class="rm-form-note">변경 후 설정 저장을 눌러 적용해 주세요.</span></div></div></section>
 </div>
 <section class="rm-panel"><h2>모듈 기본 핀</h2><p class="rm-form-note">기본 설정을 사용하는 모든 기록에 적용됩니다. 기록에서 디자인과 색상을 개별 변경할 수 있습니다.</p><div data-rm-pin-picker data-default="Y" data-style="{{ $rm_config->pin_style }}" data-color="{{ $rm_config->pin_color }}"></div></section>
 <div class="rm-actions rm-config-save"><button type="submit" class="x_btn x_btn-primary">설정 저장</button></div>
@@ -83,7 +92,7 @@
 <div class="rm-panel-heading"><h2>등록된 지도 API 목록</h2><button type="button" class="x_btn" data-rm-usage-refresh>새로고침</button></div>
 <p class="rm-form-note">자체 집계 / 지도 표시는 이 모듈의 지도 페이지 요청, 주소 검색·좌표의 주소 조회·길찾기는 외부 호출 전 사용량 예약 기준입니다. 차단된 요청은 외부 API를 호출하지 않습니다. SDK 취소나 연결 실패가 집계에 포함될 수 있으며, 집계 시작 전 사용량과 다른 서비스의 호출은 포함하지 않습니다. 공식 콘솔 수치와 다를 수 있습니다. 각 제공자별로 모든 기록 지도의 사용량을 합산해 설정한 제한량을 적용합니다.</p>
 @foreach (['naver'=>'네이버 지도', 'kakao'=>'카카오맵', 'google'=>'Google Maps'] as $rm_usage_provider => $rm_usage_name)
-<section class="rmv-api-group" aria-label="{{ $rm_usage_name }} 사용량"><div class="rmv-api-group-head"><h3>{{ $rm_usage_name }}</h3><span class="rm-badge">{{ $rm_config->provider === $rm_usage_provider ? '현재 사용중' : '대기' }}</span></div>
+<section class="rmv-api-group" aria-label="{{ $rm_usage_name }} 사용량"><div class="rmv-api-group-head"><h3>{{ $rm_usage_name }}</h3><span class="rm-badge" data-state="{{ $rm_config->provider === $rm_usage_provider ? 'Y' : 'N' }}">{{ $rm_config->provider === $rm_usage_provider ? '현재 사용중' : '대기' }}</span></div>
 <div class="rm-table"><table><thead><tr><th>API</th><th>당일 사용량</th><th>당월 사용량</th><th>마지막 사용 / 집계 시작</th></tr></thead><tbody>
 @foreach ($rm_api_usage['rows'] as $usage)
 @if (in_array($usage['provider'], [$rm_usage_provider, $rm_usage_provider . '_geo', $rm_usage_provider . '_rev', $rm_usage_provider . '_car', $rm_usage_provider . '_trn', $rm_usage_provider . '_wlk', $rm_usage_provider . '_bik'], true))
@@ -99,5 +108,6 @@
 </section>
 @include ('api-help')
 </div>
+
 
 

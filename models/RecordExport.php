@@ -21,17 +21,6 @@ class RecordExport
 		return $date;
 	}
 
-	/** PHP 7.4 fputcsv() has no eol argument, so the record terminator is swapped to CRLF here. */
-	private static function _putCsv($stream, array $row)
-	{
-		$buffer = fopen('php://temp', 'r+');
-		if (fputcsv($buffer, $row, ',', '"', '') === false) { fclose($buffer); return false; }
-		rewind($buffer);
-		$line = stream_get_contents($buffer);
-		fclose($buffer);
-		return fwrite($stream, substr($line, 0, -1) . "\r\n");
-	}
-
 	public static function write($stream, iterable $records, string $format, \DateTimeZone $zone): int
 	{
 		if (!in_array($format, ['gpx', 'csv'], true)) throw new \InvalidArgumentException('내보내기 형식을 확인해 주세요.');
@@ -40,7 +29,7 @@ class RecordExport
 		if ($format === 'csv')
 		{
 			fwrite($stream, "\xEF\xBB\xBF");
-			self::_putCsv($stream, ['record_id','title','recorded_at','timezone','latitude','longitude','address','visibility','media_url','environment','notes']);
+			fputcsv($stream, ['record_id','title','recorded_at','timezone','latitude','longitude','address','visibility','media_url','environment','notes'], ',', '"', '', "\r\n");
 		}
 		else
 		{
@@ -67,7 +56,7 @@ class RecordExport
 					$text = (string)$value;
 					return preg_match('/^[\s\x00-\x20]*[=+@-]/u', $text) && !is_numeric($text) ? "'" . $text : $text;
 				}, $row);
-				if (self::_putCsv($stream, $row) === false) throw new \RuntimeException('CSV 저장에 실패했습니다.');
+				if (fputcsv($stream, $row, ',', '"', '', "\r\n") === false) throw new \RuntimeException('CSV 저장에 실패했습니다.');
 			}
 			else
 			{

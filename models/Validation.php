@@ -41,8 +41,10 @@ class Validation
 		$selected = array_values(array_unique(array_map('intval', (array)($vars->group_ids ?? []))));
 		$selected = array_values(array_intersect($selected, array_map('intval', array_keys($groups))));
 		if ($visibility === 'group' && !$selected) throw new \InvalidArgumentException('공개할 그룹을 선택해 주세요.');
-		$date = self::text($vars->recorded_at ?? '', 19);
-		if ($date === '' && $defaultDate) $date = date('Y-m-d H:i');
+		$omit=$vars->record_date_omitted ?? '';
+        if(!is_string($omit)||!in_array($omit,['','Y','N'],true)) throw new \InvalidArgumentException('일시 기록 선택을 확인해 주세요.');
+        $date = $omit==='Y' ? '' : self::text($vars->recorded_at ?? '', 19);
+		if ($date === '' && $defaultDate && $omit!=='Y') $date = date('Y-m-d H:i');
 		if ($date !== '')
 		{
 			$date = str_replace('T', ' ', $date);

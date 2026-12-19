@@ -6,12 +6,12 @@
         const compact=panel.querySelector('[data-rm-compact-pin]');compact.hidden=true;visibility.hidden=true;form.append(visibility,compact);
         const trigger=node('button',null,'rm-visibility-trigger');trigger.type='button';trigger.setAttribute('aria-haspopup','dialog');const privacySection=node('section',null,'rm-privacy-section'),caption=node('div','공개 범위','rm-usage-caption');privacySection.append(caption,trigger);location.closest('.rm-usage-section').after(privacySection);
         location.parentElement.querySelector('.rm-usage-caption').textContent='위치 입력 기준';
-        const row=node('div',null,'rm-pin-apply-row');note.before(row);const change=node('button','변경','rm-pin-change');change.type='button';change.setAttribute('aria-label','기록 핀 변경');change.setAttribute('aria-haspopup','dialog');row.append(note,change);const optionsRow=node('div',null,'rm-privacy-pin-row');privacySection.before(optionsRow);optionsRow.append(privacySection,row);
+        const row=node('div',null,'rm-pin-apply-row');note.before(row);const change=node('button','변경','rm-pin-change');change.type='button';change.setAttribute('aria-label','기록 핀 변경');change.setAttribute('aria-haspopup','dialog');row.append(note,change);const optionsRow=node('div',null,'rm-privacy-pin-row');privacySection.before(optionsRow);const pinGroup=node('div',null,'rm-entry-pin-group');pinGroup.append(node('div','핀','rm-usage-caption'),row);optionsRow.append(privacySection,pinGroup);
         const labels={public:'전체 공개',member:'로그인 사용자',group:'선택 그룹',admin:'관리자 공개',private:'비공개'};
         let active=null,opener=null;
         const dialog=(title,kind)=>{
             const popup=node('dialog',null,'rm-editor-option-dialog '+kind);popup.setAttribute('aria-label',title);
-            const head=node('div',null,'rm-editor-option-head'),close=node('button','닫기');close.type='button';close.setAttribute('aria-label',title+' 닫기');close.onclick=()=>popup.close();head.append(node('h2',title),close);popup.append(head);form.append(popup);
+            const head=node('div',null,'rm-editor-option-head'),close=node('button','×');close.type='button';close.classList.add('rm-close-icon');close.setAttribute('aria-label',title+' 닫기');close.onclick=()=>popup.close();head.append(node('h2',title),close);popup.append(head);form.append(popup);
             popup.addEventListener('click',event=>{if(event.target!==popup)return;const b=popup.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)popup.close();});
             popup.addEventListener('cancel',event=>event.stopPropagation());return popup;
         };
@@ -28,7 +28,7 @@
         }
         trigger.onclick=()=>open(privacy,trigger);change.onclick=()=>open(pins,change);
         const update=()=>{
-            const count=form.querySelectorAll('[name="group_ids[]"]:checked').length;trigger.textContent=(labels[visibility.value] || '공개 범위')+(visibility.value==='group'?' '+count:'')+' ⌄';trigger.setAttribute('aria-label','공개 범위: '+(labels[visibility.value] || '')+' 변경');
+            const count=form.querySelectorAll('[name="group_ids[]"]:checked').length;trigger.textContent=(labels[visibility.value] || '공개 범위')+(visibility.value==='group'?' '+count:'');trigger.setAttribute('aria-label','공개 범위: '+(labels[visibility.value] || '')+' 변경');
             list.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.visibility===visibility.value)));
         };
         form.addEventListener('change',update);form.addEventListener('recording-map-profile-updated',update);form.addEventListener('recording-map-editor-closed',()=>{active?.close();update();});
@@ -38,3 +38,4 @@
     const init=()=>requestAnimationFrame(()=>document.querySelectorAll('.rm-compact-editor').forEach(mount));
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
